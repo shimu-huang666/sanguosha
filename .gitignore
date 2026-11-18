@@ -5,3 +5,6 @@
 
 # Local game settings
 /noname.config.txt
+
+# Deployment packages
+/deploy/
