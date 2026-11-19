@@ -1,0 +1,222 @@
+[
+  {
+    "id": "caopi",
+    "name": "曹丕",
+    "group": "wei",
+    "hp": 3,
+    "pack": "lin",
+    "portrait": "caopi.jpg",
+    "skills": [
+      {
+        "id": "xingshang",
+        "name": "行殇",
+        "original": "当有角色死亡后，你可以获得该角色的所有牌。",
+        "plain": "有人死后，可以把他剩下的手牌和装备牌全拿走。",
+        "source": "character/shenhua.js#xingshang_info"
+      },
+      {
+        "id": "fangzhu",
+        "name": "放逐",
+        "original": "当你受到伤害后，你可令一名其他角色摸X张牌（X为你已损失的体力值），然后该角色将武将牌翻面。",
+        "plain": "挨打后可让别人摸与你已损失体力一样多的牌，然后把他的武将牌翻面。",
+        "source": "character/shenhua.js#fangzhu_info"
+      },
+      {
+        "id": "songwei",
+        "name": "颂威",
+        "original": "主公技，其他魏势力的角色的判定牌结果为黑色且生效后，其可以令你摸一张牌。",
+        "plain": "你当主公时，其他魏势力角色的判定结果为黑色，可以选择让你摸1张牌。",
+        "source": "character/shenhua.js#songwei_info"
+      }
+    ]
+  },
+  {
+    "id": "re_xuhuang",
+    "name": "徐晃",
+    "group": "wei",
+    "hp": 4,
+    "pack": "lin",
+    "portrait": "re_xuhuang.jpg",
+    "skills": [
+      {
+        "id": "duanliang",
+        "name": "断粮",
+        "original": "你可以将一张黑色基本牌或装备牌当做【兵粮寸断】使用；若一名角色的手牌数大于或等于你的手牌数，则你对其使用【兵粮寸断】没有距离限制。",
+        "plain": "黑色的基本牌或装备牌可以当【兵粮寸断】，对方手牌不少于你时还能无视距离。",
+        "source": "character/shenhua.js#duanliang_info"
+      },
+      {
+        "id": "jiezi",
+        "name": "截辎",
+        "original": "锁定技，其他角色跳过摸牌阶段后，你摸一张牌。",
+        "plain": "别人跳过摸牌阶段后，你就摸1张牌。",
+        "source": "character/shenhua.js#jiezi_info"
+      }
+    ]
+  },
+  {
+    "id": "menghuo",
+    "name": "孟获",
+    "group": "shu",
+    "hp": 4,
+    "pack": "lin",
+    "portrait": "menghuo.jpg",
+    "skills": [
+      {
+        "id": "huoshou",
+        "name": "祸首",
+        "original": "锁定技，【南蛮入侵】对你无效；你视为所有【南蛮入侵】的伤害来源。",
+        "plain": "【南蛮入侵】伤不到你，别人放的【南蛮入侵】若打伤人，也算你造成的伤害。",
+        "source": "character/shenhua.js#huoshou_info"
+      },
+      {
+        "id": "zaiqixx",
+        "name": "再起",
+        "original": "摸牌阶段，若你已受伤，则你可以改为亮出牌堆顶的X张牌（X为你已损失的体力值+1），并回复X点体力（X为其中♥牌的数目）。然后你将这些♥牌置入弃牌堆，并获得其余的牌。",
+        "plain": "受伤时，摸牌可以改为翻“已掉血数加1”张牌，红桃每张回1血，其余牌收入手牌。",
+        "source": "character/shenhua.js#zaiqixx_info"
+      },
+      {
+        "id": "twqiushou",
+        "name": "酋首",
+        "original": "主公技，锁定技，当一张【南蛮入侵】结算结束后，若此牌造成的伤害大于3点或有角色因此死亡，所有蜀势力和群势力角色各摸一张牌。",
+        "plain": "你当主公时，一张【南蛮入侵】累计造成超过3点伤害或杀死过人，结算后所有蜀、群角色各摸1张。",
+        "source": "character/tw.js#twqiushou_info"
+      }
+    ]
+  },
+  {
+    "id": "zhurong",
+    "name": "祝融",
+    "group": "shu",
+    "hp": 4,
+    "pack": "lin",
+    "portrait": "zhurong.jpg",
+    "skills": [
+      {
+        "id": "juxiang",
+        "name": "巨象",
+        "original": "锁定技。①【南蛮入侵】对你无效。②其他角色使用的【南蛮入侵】结算结束后，你获得此牌对应的所有实体牌。",
+        "plain": "【南蛮入侵】对你无效，别人使用的【南蛮入侵】结算完后，实体牌还能归你。",
+        "source": "character/shenhua.js#juxiang_info"
+      },
+      {
+        "id": "lieren",
+        "name": "烈刃",
+        "original": "当你使用【杀】造成伤害后，可与受到该伤害的角色进行拼点；若你赢，你获得对方的一张牌。",
+        "plain": "用【杀】打伤别人后可以和他拼点，赢了就拿走他一张手牌或装备牌。",
+        "source": "character/shenhua.js#lieren_info"
+      }
+    ]
+  },
+  {
+    "id": "re_lusu",
+    "name": "鲁肃",
+    "group": "wu",
+    "hp": 3,
+    "pack": "lin",
+    "portrait": "re_lusu.jpg",
+    "skills": [
+      {
+        "id": "haoshi",
+        "name": "好施",
+        "original": "摸牌阶段，你可以额外摸两张牌。若此时你的手牌数多于五张，你须将一半(向下取整)的手牌交给场上除你外手牌数最少的一名角色。",
+        "plain": "摸牌时可多摸2张，但摸完手牌超过5张，就得把一半（向下取整）送给手牌最少的另一人。",
+        "source": "character/shenhua.js#haoshi_info"
+      },
+      {
+        "id": "dimeng",
+        "name": "缔盟",
+        "original": "出牌阶段限一次，你可以选择其他两名角色，你弃置等同于这两名角色手牌数量之差的牌，然后交换他们的手牌。",
+        "plain": "每个出牌阶段一次，选其他两人，弃掉他们手牌数差额那么多张牌，就能让他们交换全部手牌。",
+        "source": "character/shenhua.js#dimeng_info"
+      }
+    ]
+  },
+  {
+    "id": "sunjian",
+    "name": "孙坚",
+    "group": "wu",
+    "hp": 4,
+    "pack": "lin",
+    "portrait": "sunjian.jpg",
+    "skills": [
+      {
+        "id": "gzyinghun",
+        "name": "英魂",
+        "original": "准备阶段开始时，若你已受伤，你可令一名其他角色执行一项：摸X张牌，然后弃置一张牌；或摸一张牌，然后弃置X张牌（X为你已损失的体力值）。",
+        "plain": "受伤后的准备阶段，能让别人“按你已掉的血摸牌再弃1张”，或“摸1张再按你掉的血弃牌”，两种由你选。",
+        "source": "character/shenhua.js#gzyinghun_info"
+      }
+    ]
+  },
+  {
+    "id": "dongzhuo",
+    "name": "董卓",
+    "group": "qun",
+    "hp": 8,
+    "pack": "lin",
+    "portrait": "dongzhuo.jpg",
+    "skills": [
+      {
+        "id": "jiuchi",
+        "name": "酒池",
+        "original": "你可以将一张♠手牌当作【酒】使用。",
+        "plain": "黑桃手牌可以当【酒】，用来加强下一张【杀】，或在自己濒死时自救。",
+        "source": "character/shenhua.js#jiuchi_info"
+      },
+      {
+        "id": "roulin",
+        "name": "肉林",
+        "original": "锁定技。你对女性角色、女性角色对你使用【杀】时，都需连续使用两张【闪】才能抵消。",
+        "plain": "你杀女性、女性杀你时，受击一方都得出两张【闪】才能躲过。",
+        "source": "character/shenhua.js#roulin_info"
+      },
+      {
+        "id": "benghuai",
+        "name": "崩坏",
+        "original": "锁定技。结束阶段，若你的体力不为全场最少，你失去1点体力或减1点体力上限。",
+        "plain": "回合结束时，只要有人体力比你少，你就必须掉1血或减1点体力上限。",
+        "source": "character/shenhua.js#benghuai_info"
+      },
+      {
+        "id": "baonue",
+        "name": "暴虐",
+        "original": "主公技，其他群雄角色造成伤害后，可进行一次判定，若为♠，你回复1点体力。",
+        "plain": "你当主公时，其他群势力角色打伤人后可以判定，黑桃就让你回1血。",
+        "source": "character/shenhua.js#baonue_info"
+      }
+    ]
+  },
+  {
+    "id": "jiaxu",
+    "name": "贾诩",
+    "group": "qun",
+    "hp": 3,
+    "pack": "lin",
+    "portrait": "jiaxu.jpg",
+    "skills": [
+      {
+        "id": "luanwu",
+        "name": "乱武",
+        "original": "限定技，出牌阶段，你可令除你外的所有角色依次对与其距离最近的另一名角色使用一张【杀】，否则失去1点体力。",
+        "plain": "一局限一次，令其他所有人依次对离自己最近的人用【杀】，谁不出就掉1血。",
+        "source": "character/shenhua.js#luanwu_info"
+      },
+      {
+        "id": "wansha",
+        "name": "完杀",
+        "original": "锁定技，你的回合内，除你以外，不处于濒死状态的角色不能使用【桃】。",
+        "plain": "你的回合里，只有你和正在濒死的角色能用【桃】，其他人不能帮忙救。",
+        "source": "character/shenhua.js#wansha_info"
+      },
+      {
+        "id": "weimu",
+        "name": "帷幕",
+        "original": "锁定技，你不能成为黑色锦囊牌的目标。",
+        "plain": "黑色锦囊不能把你选为目标，比如黑色的【决斗】、【顺手牵羊】和【兵粮寸断】。",
+        "source": "character/shenhua.js#weimu_info"
+      }
+    ]
+  }
+]
