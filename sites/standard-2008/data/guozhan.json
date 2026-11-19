@@ -1,0 +1,1347 @@
+[
+  {
+    "id": "gz_caocao",
+    "name": "曹操",
+    "group": "wei",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "caocao.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_jianxiong",
+        "name": "奸雄",
+        "original": "当你受到伤害后，你可以摸一张牌或获得对你造成伤害的牌。",
+        "plain": "挨打后，可以选摸1张牌，或者把造成这次伤害的牌拿到手里。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_jianxiong_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_simayi",
+    "name": "司马懿",
+    "group": "wei",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "simayi.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "guicai",
+        "name": "鬼才",
+        "original": "一名角色的判定牌生效前，你可以打出一张牌代替之。",
+        "plain": "任何人的判定生效前，你都可以用一张手牌或装备牌替换判定牌。",
+        "source": "character/standard.js#guicai_info_guozhan"
+      },
+      {
+        "id": "fankui",
+        "name": "反馈",
+        "original": "当你受到伤害后，你可以获得伤害来源的一张牌。",
+        "plain": "挨打后，可以从打你的人那里拿走一张手牌或装备牌。",
+        "source": "character/standard.js#fankui_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_xiahoudun",
+    "name": "夏侯惇",
+    "group": "wei",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "xiahoudun.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_ganglie",
+        "name": "刚烈",
+        "original": "当你受到伤害后，你可进行判定，若结果为：红色，你对伤害来源造成1点伤害；黑色，你弃置伤害来源一张牌。",
+        "plain": "挨打后可以判定，红色就反打伤害来源1点，黑色就弃掉他1张牌。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_ganglie_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhangliao",
+    "name": "张辽",
+    "group": "wei",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "zhangliao.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_tuxi",
+        "name": "突袭",
+        "original": "摸牌阶段摸牌时，你可以少摸至多两张牌，然后获得等量的角色的各一张手牌。",
+        "plain": "摸牌时可以少摸1或2张，改从等量的其他角色手里各拿1张。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_tuxi_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_xuzhu",
+    "name": "许褚",
+    "group": "wei",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "xuzhu.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_luoyi",
+        "name": "裸衣",
+        "original": "摸牌阶段结束时，你可弃置一张牌，然后你于本回合内造成渠道为【杀】或【决斗】的伤害+1。",
+        "plain": "正常摸完牌后，可以弃1张手牌或装备牌，让自己本回合用【杀】或【决斗】造成的伤害加1。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_luoyi_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_guojia",
+    "name": "郭嘉",
+    "group": "wei",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_guojia.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "tiandu",
+        "name": "天妒",
+        "original": "当你的判定牌生效后，你可以获得之。",
+        "plain": "你的判定结算后，可以把那张判定牌收入手牌。",
+        "source": "character/standard.js#tiandu_info"
+      },
+      {
+        "id": "gz_yiji",
+        "name": "遗计",
+        "original": "当你受到伤害后，你可以观看牌堆顶的两张牌，并将其交给任意角色。",
+        "plain": "每次挨打后，可以看牌堆顶2张牌再分给自己或别人，一次受到多点伤害也只发动一次。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_yiji_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhenji",
+    "name": "甄宓",
+    "group": "wei",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_zhenji.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "luoshen",
+        "name": "洛神",
+        "original": "准备阶段，你可以判定。若结果为黑色，则可以继续判定，直到出现红色的判定牌。然后你获得所有黑色的判定牌。（判定结果为黑色的牌在此过程中不会进入弃牌堆）",
+        "plain": "准备阶段可以连续判定，黑色结果先留着，翻到红色或你主动停下时，再一次拿走所有黑色判定牌。",
+        "source": "character/standard.js#luoshen_info_guozhan"
+      },
+      {
+        "id": "qingguo",
+        "name": "倾国",
+        "original": "你可以将一张黑色手牌当做【闪】使用或打出。",
+        "plain": "手里的黑色牌都可以当【闪】用。",
+        "source": "character/standard.js#qingguo_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_xiahouyuan",
+    "name": "夏侯渊",
+    "group": "wei",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "gz_xiahouyuan.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_shensu",
+        "name": "神速",
+        "original": "①判定阶段开始时，你可跳过此阶段和摸牌阶段，视为使用一张【杀】（无距离限制）。②出牌阶段开始时，你可跳过此阶段并弃置一张装备牌，视为使用一张【杀】（无距离限制）。③弃牌开始时，你可跳过此阶段并失去1点体力，视为使用一张【杀】（无距离限制）。",
+        "plain": "可以跳过判定和摸牌、弃装备跳出牌、或掉1血跳弃牌来各换一次无距离限制的【杀】，同回合可选多项。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_shensu_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhanghe",
+    "name": "张郃",
+    "group": "wei",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "zhanghe.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_qiaobian",
+        "name": "巧变",
+        "original": "你可以弃置一张手牌并跳过自己的一个阶段（准备阶段和结束阶段除外）。若你以此法跳过了摸牌阶段，则你可以获得至多两名其他角色的各一张手牌；若你以此法跳过了出牌阶段，则你可以移动场上的一张牌。",
+        "plain": "每次可弃1张手牌跳过判定、摸牌、出牌或弃牌阶段，跳摸牌能从最多两人手里各拿1张，跳出牌能移动场上一张牌。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_qiaobian_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_xuhuang",
+    "name": "徐晃",
+    "group": "wei",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "xuhuang.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_duanliang",
+        "name": "断粮",
+        "original": "出牌阶段，你可以将一张黑色基本牌或黑色装备牌当做【兵粮寸断】使用。你使用【兵粮寸断】没有距离限制。若你对距离超过2的角色发动了〖断粮〗，则本回合不能再发动〖断粮〗。",
+        "plain": "你放【兵粮寸断】不限距离，也能用黑色基本牌或装备牌代替，一旦对距离超过2的人发动断粮，本回合就不能再发动它。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_duanliang_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_caoren",
+    "name": "曹仁",
+    "group": "wei",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "caoren.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_jushou",
+        "name": "据守",
+        "original": "结束阶段，你可以摸X张牌（X为亮明势力数），然后弃置一张手牌。若以此法弃置的牌为装备牌，则改为使用此牌。若X大于2，则你将武将牌叠置。",
+        "plain": "结束阶段按已亮明的势力数摸牌，再弃1张手牌（若是装备则改为装上），势力数大于2时还要翻面。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_jushou_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_dianwei",
+    "name": "典韦",
+    "group": "wei",
+    "hp": 5,
+    "pack": "guozhan",
+    "portrait": "gz_dianwei.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_qiangxi",
+        "name": "强袭",
+        "original": "出牌阶段对每名其他角色限一次，你可以选择一项：1. 失去1点体力并对你攻击范围内的一名其他角色造成1点伤害；2. 弃置一张武器牌并对你攻击范围内的一名其他角色造成1点伤害。",
+        "plain": "出牌时，每名其他角色各限一次，掉1血或弃1张武器，就能让你攻击范围内的该角色受1点伤害。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_qiangxi_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_xunyu",
+    "name": "荀彧",
+    "group": "wei",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "xunyu.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_quhu",
+        "name": "驱虎",
+        "original": "出牌阶段限一次，你可以与一名体力值大于你的角色拼点，若你赢，则该角色对其攻击范围内另一名由你指定的角色造成1点伤害。若你没赢，该角色对你造成1点伤害。",
+        "plain": "每个出牌阶段一次，和比你血多的人拼点，赢了让他打你指定的、在他攻击范围内的另一人1点伤害，没赢就由他打你1点。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_quhu_info"
+      },
+      {
+        "id": "gz_jieming",
+        "name": "节命",
+        "original": "当你受到伤害后，你可以令一名角色将手牌摸至X张（X为其体力上限且最多为5）。",
+        "plain": "每次挨打后，可让一人把手牌补到其体力上限的张数，最多补到5张。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_jieming_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_caopi",
+    "name": "曹丕",
+    "group": "wei",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_caopi.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_xingshang",
+        "name": "行殇",
+        "original": "当有角色死亡后，你可以获得该角色的所有牌。",
+        "plain": "有人死后，可以把他剩下的手牌和装备牌全拿走。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_xingshang_info"
+      },
+      {
+        "id": "gz_fangzhu",
+        "name": "放逐",
+        "original": "当你受到伤害后，你可以令一名其他角色选择一项：⒈摸X张牌并将武将牌叠置；⒉弃置X张牌并失去1点体力（X为你已损失的体力值）。",
+        "plain": "挨打后，可让别人二选一：按你已损失的体力摸牌并翻面，或弃等量的牌再掉1血。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_fangzhu_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_yuejin",
+    "name": "乐进",
+    "group": "wei",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "gz_yuejin.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_xiaoguo",
+        "name": "骁果",
+        "original": "一名其他角色的准备阶段，你可以弃置任意张基本牌，然后弃置其装备区等量的牌，若其装备区的牌数小于你弃置的牌数，则你对其造成1点伤害。",
+        "plain": "别人准备阶段，你可弃若干张基本牌来拆他等量的装备，若装备数不足则对他造成1点伤害。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_xiaoguo_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_liubei",
+    "name": "刘备",
+    "group": "shu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "liubei.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_rende",
+        "name": "仁德",
+        "original": "出牌阶段，你可以将至少一张手牌交给其他角色，然后你于此阶段内不能再以此法交给该角色牌；若你于此阶段内给出的牌首次达到两张，你可以视为使用一张基本牌。",
+        "plain": "出牌时能给每名其他角色送一次手牌，累计送到2张时可免费视为使用1张基本牌。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_rende_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_guanyu",
+    "name": "关羽",
+    "group": "shu",
+    "hp": 5,
+    "pack": "guozhan",
+    "portrait": "gz_guanyu.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_wusheng",
+        "name": "武圣",
+        "original": "你可以将一张红色牌当做【杀】使用或打出。你使用的方片【杀】没有距离限制。",
+        "plain": "红色牌都能当【杀】，你使用的方片【杀】还不受距离限制。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_wusheng_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhangfei",
+    "name": "张飞",
+    "group": "shu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "zhangfei.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_paoxiao",
+        "name": "咆哮",
+        "original": "锁定技，你使用【杀】无数量限制；当你于一回合内使用第二张【杀】时，摸一张牌。",
+        "plain": "【杀】不限制使用次数，同一回合用到第2张【杀】时还能摸1张牌。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_paoxiao_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhugeliang",
+    "name": "诸葛亮",
+    "group": "shu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_zhugeliang.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "guanxing",
+        "name": "观星",
+        "original": "准备阶段，你可以观看牌堆顶的X张牌，并将其以任意顺序置于牌堆顶或牌堆底。（X为存活角色数且至多为5）",
+        "plain": "准备阶段看与存活人数相同、最多5张的牌，自己决定它们的顺序和放在牌堆顶还是底。",
+        "source": "character/standard.js#guanxing_info"
+      },
+      {
+        "id": "gz_kongcheng",
+        "name": "空城",
+        "original": "锁定技，若你没有手牌，1.当你成为【杀】或【决斗】的目标时，取消之；2.你的回合外，其他角色交给你牌后，你将这些牌置于你的武将牌上。摸牌阶段开始时，你获得武将牌上的这些牌。",
+        "plain": "你空手时，【杀】和【决斗】会把你移出目标，回合外别人交来的牌先存到武将牌上，到摸牌阶段再拿回。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_kongcheng_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhaoyun",
+    "name": "赵云",
+    "group": "shu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "zhaoyun.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_longdan",
+        "name": "龙胆",
+        "original": "你可以将【杀】当【闪】，【闪】当【杀】使用或打出。当你发动〖龙胆〗使用的【杀】被【闪】抵消时，你可以对另一名角色造成1点伤害；当你发动〖龙胆〗使用的【闪】抵消了【杀】时，你可以令一名其他角色回复1点体力（不能是【杀】的使用者）。",
+        "plain": "【杀】【闪】可互换，用龙胆的【杀】被闪掉可另打1点伤害，用龙胆的【闪】挡住【杀】可让出杀者以外的另一人回1血。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_longdan_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_machao",
+    "name": "马超",
+    "group": "shu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "machao.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_mashu",
+        "name": "马术",
+        "original": "锁定技，你计算与其他角色的距离时-1。",
+        "plain": "你到其他人的距离自动减1，更容易够到目标。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_mashu_info"
+      },
+      {
+        "id": "gz_tieji",
+        "name": "铁骑",
+        "original": "当你使用【杀】指定目标后，你可以令其一张明置的武将牌上的非锁定技于本回合内失效，然后你进行判定，除非该角色弃置与结果花色相同的一张牌，否则其不能使用【闪】响应此【杀】。",
+        "plain": "出【杀】后，可让目标一张已明置武将牌上的非锁定技在本回合失效，再判定，对方不弃同花色牌就不能用【闪】响应。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_tieji_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_huangyueying",
+    "name": "黄月英",
+    "group": "shu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_huangyueying.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_jizhi",
+        "name": "集智",
+        "original": "当你使用非转化的普通锦囊牌时，你可以摸一张牌。",
+        "plain": "使用普通锦囊时可摸1张，但把别的牌转化成锦囊使用时不算。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_jizhi_info"
+      },
+      {
+        "id": "qicai",
+        "name": "奇才",
+        "original": "锁定技，你使用锦囊牌无距离限制。",
+        "plain": "用锦囊时不受距离限制，例如【顺手牵羊】也能对远处的人用。",
+        "source": "character/standard.js#qicai_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_huangzhong",
+    "name": "黄忠",
+    "group": "shu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "gz_huangzhong.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_liegong",
+        "name": "烈弓",
+        "original": "①你对手牌数不大于你的角色使用【杀】不受距离关系的限制。②当你使用【杀】指定目标后，若其体力值不小于你，则你可以选择一项：⒈令此【杀】对其的伤害值基数+1。⒉令其不可响应此【杀】。",
+        "plain": "对方手牌更少时，你可无视距离对其出【杀】，若他体力不少于你，还能在伤害加1和不能响应之间选一项。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_liegong_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_weiyan",
+    "name": "魏延",
+    "group": "shu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "weiyan.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_kuanggu",
+        "name": "狂骨",
+        "original": "当你造成1点伤害后，若受伤角色受到此伤害时你与其的距离不大于1，则你可以回复1点体力或摸一张牌。",
+        "plain": "你每对距离1以内的人造成1点伤害，就可以在回1血和摸1张牌中选一个。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_kuanggu_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_pangtong",
+    "name": "庞统",
+    "group": "shu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "pangtong.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_lianhuan",
+        "name": "连环",
+        "original": "你可以将♣手牌当作【铁索连环】使用或重铸。",
+        "plain": "梅花手牌可以当【铁索连环】使用，也可以重铸，弃掉它再摸一张。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_lianhuan_info"
+      },
+      {
+        "id": "gz_niepan",
+        "name": "涅槃",
+        "original": "限定技，当你处于濒死状态时，你可以弃置你区域内的所有牌并复原你的武将牌，然后摸三张牌并将体力回复至3点。",
+        "plain": "一局限一次，濒死时可以丢掉自己区域内所有牌、解除横置和翻面，再摸3张牌并把体力回到3点。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_niepan_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_sp_zhugeliang",
+    "name": "卧龙",
+    "group": "shu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_sp_zhugeliang.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "huoji",
+        "name": "火计",
+        "original": "你可以将一张红色手牌当作【火攻】使用。",
+        "plain": "红色手牌可以当【火攻】，让对方展示一张手牌，再由你弃同花色手牌来造成1点火焰伤害。",
+        "source": "character/shenhua.js#huoji_info"
+      },
+      {
+        "id": "bazhen",
+        "name": "八阵",
+        "original": "锁定技，若你的防具栏内没有牌且没有被废除，则你视为装备着【八卦阵】。",
+        "plain": "防具栏空着且没有被废除时，自带【八卦阵】效果，需要【闪】时可以判定，红色就相当于出了一张【闪】。",
+        "source": "character/shenhua.js#bazhen_info"
+      },
+      {
+        "id": "kanpo",
+        "name": "看破",
+        "original": "你可以将你的任意一张黑色手牌当做【无懈可击】使用。",
+        "plain": "黑色手牌可以当【无懈可击】，抵消一张锦囊对某个目标的一次效果。",
+        "source": "character/shenhua.js#kanpo_info"
+      }
+    ],
+    "alias": "诸葛亮"
+  },
+  {
+    "id": "gz_liushan",
+    "name": "刘禅",
+    "group": "shu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "liushan.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "xiangle",
+        "name": "享乐",
+        "original": "锁定技，当你成为一名角色使用【杀】的目标后，该角色需弃置一张基本牌，否则此【杀】对你无效。",
+        "plain": "别人用【杀】打你，除了这张【杀】，还得再弃一张基本牌，否则这张【杀】对你无效。",
+        "source": "character/shenhua.js#xiangle_info"
+      },
+      {
+        "id": "fangquan",
+        "name": "放权",
+        "original": "你可跳过你的出牌阶段，若如此做，回合结束时，你可以弃置一张手牌并令一名其他角色进行一个额外的回合。",
+        "plain": "跳过本回合的出牌阶段，回合结束时再弃1张手牌，就能让别人多行动一个完整回合。",
+        "source": "character/shenhua.js#fangquan_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_menghuo",
+    "name": "孟获",
+    "group": "shu",
+    "doubleGroup": ["shu", "qun"],
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "menghuo.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "huoshou",
+        "name": "祸首",
+        "original": "锁定技，【南蛮入侵】对你无效；你视为所有【南蛮入侵】的伤害来源。",
+        "plain": "【南蛮入侵】伤不到你，别人放的【南蛮入侵】若打伤人，也算你造成的伤害。",
+        "source": "character/shenhua.js#huoshou_info"
+      },
+      {
+        "id": "rezaiqi",
+        "name": "再起",
+        "original": "结束阶段，你可以令至多X名角色选择一项：1.摸一张牌，2.令你回复1点体力（X为本回合进入过弃牌堆的红色牌数）。",
+        "plain": "结束阶段，本回合进过弃牌堆几张红牌，就能选至多几人，让他们各选摸1张或帮你回1血。",
+        "source": "character/refresh.js#rezaiqi_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhurong",
+    "name": "祝融",
+    "group": "shu",
+    "doubleGroup": ["shu", "qun"],
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "zhurong.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "juxiang",
+        "name": "巨象",
+        "original": "锁定技。①【南蛮入侵】对你无效。②其他角色使用的【南蛮入侵】结算结束后，你获得此牌对应的所有实体牌。",
+        "plain": "【南蛮入侵】对你无效，别人使用的【南蛮入侵】结算完后，实体牌还能归你。",
+        "source": "character/shenhua.js#juxiang_info"
+      },
+      {
+        "id": "lieren",
+        "name": "烈刃",
+        "original": "当你使用【杀】造成伤害后，可与受到该伤害的角色进行拼点；若你赢，你获得对方的一张牌。",
+        "plain": "用【杀】打伤别人后可以和他拼点，赢了就拿走他一张手牌或装备牌。",
+        "source": "character/shenhua.js#lieren_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_ganfuren",
+    "name": "甘夫人",
+    "group": "shu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_ganfuren.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_shushen",
+        "name": "淑慎",
+        "original": "当你回复1点体力后，你可令一名其他角色摸一张牌（若其没有手牌则改为摸两张牌）。",
+        "plain": "你每回1血，可让别人摸1张牌，若他空手就改摸2张。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_shushen_info"
+      },
+      {
+        "id": "shenzhi",
+        "name": "神智",
+        "original": "准备阶段开始时，你可以弃置所有手牌。若你以此法弃置的牌数不小于X，你回复1点体力（X为你的体力值）。",
+        "plain": "准备阶段可把手牌全弃，若弃牌数至少等于当前体力，就回1血。",
+        "source": "character/sp.js#shenzhi_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_sunquan",
+    "name": "孙权",
+    "group": "wu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "sunquan.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_zhiheng",
+        "name": "制衡",
+        "original": "出牌阶段限一次，你可以弃置至多X张牌（X为你的体力上限），然后摸等量的牌。",
+        "plain": "每个出牌阶段一次，可弃掉不超过体力上限数量的牌，再摸同样多的牌。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_zhiheng_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_ganning",
+    "name": "甘宁",
+    "group": "wu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "ganning.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "qixi",
+        "name": "奇袭",
+        "original": "你可以将一张黑色牌当做【过河拆桥】使用。",
+        "plain": "黑色的手牌或装备牌可以当【过河拆桥】，用来拆别人一张手牌、装备牌或判定区的牌。",
+        "source": "character/standard.js#qixi_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_lvmeng",
+    "name": "吕蒙",
+    "group": "wu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "lvmeng.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_keji",
+        "name": "克己",
+        "original": "锁定技，若你没有在出牌阶段内使用过颜色不同的牌，则你本回合的手牌上限+4。",
+        "plain": "出牌阶段没用过两种不同颜色的牌，这回合手牌上限就加4，仍照常进入弃牌阶段。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_keji_info"
+      },
+      {
+        "id": "gz_mouduan",
+        "name": "谋断",
+        "original": "结束阶段，若你于本回合内使用过四种花色或三种类别的牌，则你可以移动场上的一张牌。",
+        "plain": "结束阶段，若这回合用过4种花色或基本、锦囊、装备三类牌，就能移动场上一张牌。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_mouduan_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_huanggai",
+    "name": "黄盖",
+    "group": "wu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "huanggai.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_kurou",
+        "name": "苦肉",
+        "original": "出牌阶段限一次，你可以弃置一张牌并失去1点体力，然后摸三张牌并令你本回合出牌阶段使用【杀】的次数+1。",
+        "plain": "每个出牌阶段一次，弃1张牌并掉1血，换摸3张牌，且本回合出牌阶段还能多用1张【杀】。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_kurou_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhouyu",
+    "name": "周瑜",
+    "group": "wu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_zhouyu.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "reyingzi",
+        "name": "英姿",
+        "original": "锁定技，摸牌阶段摸牌时，你额外摸一张牌；你的手牌上限为你的体力上限。",
+        "plain": "摸牌时固定多摸1张，手牌上限按体力上限计算，受伤也不会因此少留牌。",
+        "source": "character/refresh.js#reyingzi_info"
+      },
+      {
+        "id": "refanjian",
+        "name": "反间",
+        "original": "出牌阶段限一次，你可以展示一张手牌并将此牌交给一名其他角色。然后该角色选择一项：展示其手牌并弃置所有与此牌花色相同的牌，或失去1点体力。",
+        "plain": "每个出牌阶段一次，亮出并送给别人1张手牌，让他选展示手牌并弃掉手牌、装备中同花色的牌，或直接掉1血。",
+        "source": "character/refresh.js#refanjian_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_daqiao",
+    "name": "大乔",
+    "group": "wu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "daqiao.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "guose",
+        "name": "国色",
+        "original": "你可以将一张方片牌当做【乐不思蜀】使用。",
+        "plain": "方片牌可以当【乐不思蜀】用，给别人挂上后，他若判定不是红桃，就跳过出牌阶段。",
+        "source": "character/standard.js#guose_info"
+      },
+      {
+        "id": "liuli",
+        "name": "流离",
+        "original": "当你成为【杀】的目标时，你可以弃置一张牌并将此【杀】转移给攻击范围内的一名其他角色（不能是此【杀】的使用者）。",
+        "plain": "别人用【杀】打你时，可以弃一张手牌或装备牌，把这张【杀】转给你攻击范围内的另一人，但不能转回出杀者。",
+        "source": "character/standard.js#liuli_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_luxun",
+    "name": "陆逊",
+    "group": "wu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_luxun.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_qianxun",
+        "name": "谦逊",
+        "original": "锁定技，当你成为【顺手牵羊】的目标时，或有【乐不思蜀】进入你的判定区时，取消之。",
+        "plain": "【顺手牵羊】指定你时会被取消，把【乐不思蜀】放进你判定区也会被取消。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_qianxun_info"
+      },
+      {
+        "id": "gz_duoshi",
+        "name": "度势",
+        "original": "出牌阶段开始时，你可以视为使用【以逸待劳】。",
+        "plain": "出牌阶段一开始，可以直接视为使用一张【以逸待劳】，让同势力角色各摸2张再弃2张。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_duoshi_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_sunshangxiang",
+    "name": "孙尚香",
+    "group": "wu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_sunshangxiang.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "jieyin",
+        "name": "结姻",
+        "original": "出牌阶段限一次，你可以弃置两张手牌并选择一名已经受伤的男性角色。你与其各回复1点体力。",
+        "plain": "每个出牌阶段一次，弃两张手牌，找一个受伤的男性角色，你和他各回1点体力。",
+        "source": "character/standard.js#jieyin_info"
+      },
+      {
+        "id": "gz_xiaoji",
+        "name": "枭姬",
+        "original": "当你失去装备区里的牌后，你可以摸一张牌。若你不是当前回合角色，则你改为摸三张牌。",
+        "plain": "每次失去装备区里的牌，轮到你时摸1张，别人的回合摸3张，单次失去多张装备也只结算一次。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_xiaoji_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_sunjian",
+    "name": "孙坚",
+    "group": "wu",
+    "hp": 5,
+    "pack": "guozhan",
+    "portrait": "gz_sunjian.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "yinghun",
+        "name": "英魂",
+        "original": "准备阶段开始时，你可令一名其他角色执行一项：摸X张牌，然后弃置一张牌；或摸一张牌，然后弃置X张牌（X为你已损失的体力值）。",
+        "plain": "准备阶段可让别人“摸你已损失体力数的牌再弃1张”，或“摸1张再弃你已损失体力数的牌”，满血也能用。",
+        "source": "character/shenhua.js#yinghun_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_xiaoqiao",
+    "name": "小乔",
+    "group": "wu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_xiaoqiao.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_tianxiang",
+        "name": "天香",
+        "original": "每回合限一次。当你受到伤害时，你可以弃置一张红桃手牌，防止此次伤害并选择一名其他角色，然后你选择一项：1.令其受到伤害来源对其造成的1点伤害，然后摸X张牌（X为其已损失体力值且至多为5）；2.令其失去1点体力，然后获得你弃置的牌。",
+        "plain": "每个回合一次，弃红桃手牌免伤后，选一人受1点伤害并按已损失体力摸牌（最多5张），或让其失去1血并拿走弃牌。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_tianxiang_info"
+      },
+      {
+        "id": "gz_hongyan",
+        "name": "红颜",
+        "original": "锁定技。①你区域内的黑桃牌和黑桃判定牌的花色视为红桃。②若你的装备区内有红桃牌，则你的手牌上限+1。",
+        "plain": "你的黑桃牌和黑桃判定按红桃算，装备区只要有红桃牌，手牌上限就加1，多张也只加1。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_hongyan_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_re_taishici",
+    "name": "太史慈",
+    "group": "wu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "re_taishici.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "tianyi",
+        "name": "天义",
+        "original": "出牌阶段限一次，你可以和一名其他角色拼点。若你赢，你获得以下技能效果直到回合结束：你使用【杀】没有距离限制；可额外使用一张【杀】；使用【杀】时可额外指定一个目标。若你没赢，你不能使用【杀】直到回合结束。",
+        "plain": "每个出牌阶段一次，和人拼点，赢了本回合【杀】不限距离、可多用一张且每张多选一人，没赢则本回合不能使用【杀】。",
+        "source": "character/shenhua.js#tianyi_info"
+      },
+      {
+        "id": "gz_hanzhan",
+        "name": "酣战",
+        "original": "有你参与的拼点事件结束后，没赢的角色可以获得对方装备区的一张牌。",
+        "plain": "你参加拼点后，没赢的人可以拿走对方装备区1张牌。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_hanzhan_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhoutai",
+    "name": "周泰",
+    "group": "wu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "zhoutai.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "buqu",
+        "name": "不屈",
+        "original": "锁定技，当你处于濒死状态时，你亮出牌堆顶的一张牌并置于你的武将牌上，称之为“创”。若此牌的点数与你武将牌上已有的“创”点数均不同，则你回复至1体力。若点数相同，则将此牌置入弃牌堆。",
+        "plain": "濒死时翻1张牌存为“创”，点数与已有创都不同就直接回到1血，重复则丢掉新牌并继续求救。",
+        "source": "character/shenhua.js#buqu_info_guozhan"
+      },
+      {
+        "id": "new_fenji",
+        "name": "奋激",
+        "original": "一名角色的回合结束后，若其没有手牌，你可以令其摸两张牌，然后你失去1点体力。",
+        "plain": "一个角色回合结束后若空手，你可让他摸2张，然后自己掉1血。",
+        "source": "character/shenhua.js#new_fenji_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_re_lusu",
+    "name": "鲁肃",
+    "group": "wu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "re_lusu.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "haoshi",
+        "name": "好施",
+        "original": "摸牌阶段，你可以额外摸两张牌。若此时你的手牌数多于五张，你须将一半(向下取整)的手牌交给场上除你外手牌数最少的一名角色。",
+        "plain": "摸牌时可多摸2张，但摸完手牌超过5张，就得把一半（向下取整）送给手牌最少的另一人。",
+        "source": "character/shenhua.js#haoshi_info"
+      },
+      {
+        "id": "dimeng",
+        "name": "缔盟",
+        "original": "出牌阶段限一次，你可以选择其他两名角色，你弃置等同于这两名角色手牌数量之差的牌，然后交换他们的手牌。",
+        "plain": "每个出牌阶段一次，选其他两人，弃掉他们手牌数差额那么多张牌，就能让他们交换全部手牌。",
+        "source": "character/shenhua.js#dimeng_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhangzhang",
+    "name": "张昭张纮",
+    "group": "wu",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "zhangzhang.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "zhijian",
+        "name": "直谏",
+        "original": "出牌阶段，你可以将手牌中的一张装备牌置于一名其他角色装备区里（不得替换原装备），然后摸一张牌。",
+        "plain": "把手里的一张装备直接装给别人（对应位置须空着），然后你摸1张牌。",
+        "source": "character/shenhua.js#zhijian_info"
+      },
+      {
+        "id": "guzheng",
+        "name": "固政",
+        "original": "其他角色的弃牌阶段结束时，你可以令其获得本阶段内进入弃牌堆的牌中的一张，然后你获得其余的牌。",
+        "plain": "别人弃牌阶段结束时，可以让他拿回本阶段进入弃牌堆的1张牌，其余的牌归你。",
+        "source": "character/shenhua.js#guzheng_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_dingfeng",
+    "name": "丁奉",
+    "group": "wu",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "gz_dingfeng.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_duanbing",
+        "name": "短兵",
+        "original": "①你使用【杀】可以额外指定一名距离为1或以内的目标。②当你使用【杀】指定唯一目标后，你令目标角色需要额外使用一张【闪】响应此【杀】。",
+        "plain": "出【杀】时可以额外选1名距离不大于1的目标，若只选了1人，他得额外再出1张【闪】。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_duanbing_info"
+      },
+      {
+        "id": "fenxun",
+        "name": "奋迅",
+        "original": "出牌阶段限一次，你可以弃置一张牌并选择一名其他角色，你于本回合内至其的距离视为1。",
+        "plain": "每个出牌阶段一次，弃1张牌选另一人，本回合你到他的距离视为1。",
+        "source": "character/sp.js#fenxun_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_huatuo",
+    "name": "华佗",
+    "group": "qun",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "huatuo.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "new_chuli",
+        "name": "除疠",
+        "original": "出牌阶段限一次，若你有牌，你可以选择至多三名势力各不相同或未确定势力的其他角色，你弃置你和这些角色的各一张牌。然后所有以此法弃置过黑桃牌的角色各摸一张牌。",
+        "plain": "每个出牌阶段一次，选至多3名势力各异或未明势力的人，弃掉自己和他们各1张牌，谁被弃了黑桃就摸1张。",
+        "source": "mode/guozhan/src/translate/rest.js#new_chuli_info"
+      },
+      {
+        "id": "jijiu",
+        "name": "急救",
+        "original": "你的回合外，你可以将一张红色牌当做【桃】使用。",
+        "plain": "你的回合外，红色的手牌或装备牌都可以当【桃】，用来救濒死的人。",
+        "source": "character/standard.js#jijiu_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_lvbu",
+    "name": "吕布",
+    "group": "qun",
+    "hp": 5,
+    "pack": "guozhan",
+    "portrait": "gz_lvbu.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_wushuang",
+        "name": "无双",
+        "original": "锁定技。①当你使用【杀】指定一名角色为目标后，其需使用两张【闪】才能抵消；②当你使用【决斗】指定其他角色为目标后，或成为其他角色使用【决斗】的目标后，其每次响应需打出两张【杀】。③当你使用非转化的【决斗】选择目标后，你可为此【决斗】增加两个目标。",
+        "plain": "你的【杀】要2张【闪】才能躲，与你【决斗】每次要出2张【杀】，使用非转化的【决斗】还能多选2个目标。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_wushuang_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_diaochan",
+    "name": "貂蝉",
+    "group": "qun",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_diaochan.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "lijian",
+        "name": "离间",
+        "original": "出牌阶段限一次，你可以弃置一张牌，视为一名男性角色对另一名男性角色使用一张【决斗】（不可被【无懈可击】响应）。",
+        "plain": "每个出牌阶段一次，弃一张手牌或装备牌，让一名男性对另一名男性发起【决斗】，而且这次决斗不能被【无懈可击】取消。",
+        "source": "character/standard.js#lijian_info"
+      },
+      {
+        "id": "biyue",
+        "name": "闭月",
+        "original": "结束阶段，你可以摸一张牌。",
+        "plain": "结束阶段可以额外摸一张牌。",
+        "source": "character/standard.js#biyue_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_re_yuanshao",
+    "name": "袁绍",
+    "group": "qun",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "gz_re_yuanshao.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_luanji",
+        "name": "乱击",
+        "original": "你可以将两张与你本回合以此法转化的花色均不相同的手牌当【万箭齐发】使用。当一名与你势力相同的角色因响应此牌而打出【闪】时，该角色摸一张牌。",
+        "plain": "只要两张手牌的花色本回合都没被乱击用过，就能当【万箭齐发】，同势力角色为它出【闪】时还能摸1张。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_luanji_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_yanwen",
+    "name": "颜良文丑",
+    "group": "qun",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "yanwen.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_shuangxiong",
+        "name": "双雄",
+        "original": "①摸牌阶段，你可以放弃摸牌并进行判定，本回合你可以将一张与此牌颜色不同的手牌当作【决斗】使用。②当你的判定牌于回合内生效后，你获得此牌。",
+        "plain": "摸牌时可改判定，并把本回合与结果颜色不同的手牌当【决斗】，你的回合内判定牌生效后都能拿走。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_shuangxiong_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_jiaxu",
+    "name": "贾诩",
+    "group": "qun",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "gz_jiaxu.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "wansha",
+        "name": "完杀",
+        "original": "锁定技，你的回合内，除你以外，不处于濒死状态的角色不能使用【桃】。",
+        "plain": "你的回合里，只有你和正在濒死的角色能用【桃】，其他人不能帮忙救。",
+        "source": "character/shenhua.js#wansha_info"
+      },
+      {
+        "id": "luanwu",
+        "name": "乱武",
+        "original": "限定技，出牌阶段，你可令除你外的所有角色依次对与其距离最近的另一名角色使用一张【杀】，否则失去1点体力。",
+        "plain": "一局限一次，令其他所有人依次对离自己最近的人用【杀】，谁不出就掉1血。",
+        "source": "character/shenhua.js#luanwu_info"
+      },
+      {
+        "id": "gz_weimu",
+        "name": "帷幕",
+        "original": "锁定技，当你成为黑色普通锦囊牌的目标时，或有黑色延时锦囊牌进入你的判定区时，取消之。",
+        "plain": "黑色普通锦囊选中你时会被取消，黑色延时锦囊进入判定区时也会被取消。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_weimu_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_pangde",
+    "name": "庞德",
+    "group": "qun",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "pangde.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_pd_mashu",
+        "name": "马术",
+        "original": "锁定技，你计算与其他角色的距离时-1。",
+        "plain": "你到其他人的距离自动减1，更容易够到目标。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_mashu_info",
+        "inheritedFrom": "gz_mashu"
+      },
+      {
+        "id": "jianchu",
+        "name": "鞬出",
+        "original": "当你使用【杀】指定一名角色为目标后，你可以弃置其一张牌，若以此法弃置的牌为装备牌，此【杀】不可被【闪】响应，若不为装备牌，该角色获得此【杀】。",
+        "plain": "你用【杀】指定目标后可拆他1张牌，拆到装备则他不能用【闪】，否则他拿走这张【杀】，攻击继续结算。",
+        "source": "character/shenhua.js#jianchu_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zhangjiao",
+    "name": "张角",
+    "group": "qun",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "zhangjiao.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "leiji",
+        "name": "雷击",
+        "original": "当你使用或打出一张【闪】时，你可令任意一名角色进行一次判定。若结果为黑桃，其受到2点雷电伤害。",
+        "plain": "你用或打出【闪】时，可让一人判定，只有黑桃结果才会对他造成2点雷电伤害。",
+        "source": "character/shenhua.js#leiji_info"
+      },
+      {
+        "id": "guidao",
+        "name": "鬼道",
+        "original": "一名角色的判定牌生效前，你可以打出一张黑色牌替换之。",
+        "plain": "你可以用一张黑色手牌或装备牌换掉任何人的判定牌，并拿走原判定牌。",
+        "source": "character/shenhua.js#guidao_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_caiwenji",
+    "name": "蔡琰",
+    "group": "qun",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "caiwenji.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "beige",
+        "name": "悲歌",
+        "original": "当有角色受到【杀】造成的伤害后，你可以弃一张牌，并令其进行一次判定，若判定结果为：♥该角色回复1点体力；♦︎该角色摸两张牌；♣伤害来源弃两张牌；♠伤害来源将其武将牌翻面。",
+        "plain": "有人被【杀】打伤后，你可弃1张牌让伤者判定：红桃回1血、方片摸2张、梅花让伤害来源弃2张、黑桃让来源翻面。",
+        "source": "character/shenhua.js#beige_info"
+      },
+      {
+        "id": "gz_duanchang",
+        "name": "断肠",
+        "original": "锁定技，当你死亡时，你令杀死你的角色失去一张武将牌上的所有技能。",
+        "plain": "你死亡时，杀你的人必须失去一张武将牌上的全部技能，具体失去哪张由你选。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_duanchang_info"
+      }
+    ],
+    "alias": "蔡文姬"
+  },
+  {
+    "id": "gz_mateng",
+    "name": "马腾",
+    "group": "qun",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "mateng.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_mt_mashu",
+        "name": "马术",
+        "original": "锁定技，你计算与其他角色的距离时-1。",
+        "plain": "你到其他人的距离自动减1，更容易够到目标。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_mashu_info",
+        "inheritedFrom": "gz_mashu"
+      },
+      {
+        "id": "xiongyi",
+        "name": "雄异",
+        "original": "限定技，出牌阶段，你可以令与你势力相同的所有角色各摸三张牌，然后若你的势力是角色最少的势力（或之一），则你回复1点体力。",
+        "plain": "一局限一次，让己方所有同势力角色各摸3张，若己方人数是最少的势力之一，你再回1血。",
+        "source": "character/sp.js#xiongyi_info_guozhan"
+      }
+    ]
+  },
+  {
+    "id": "gz_kongrong",
+    "name": "孔融",
+    "group": "qun",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "kongrong.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_mingshi",
+        "name": "名士",
+        "original": "锁定技，当你受到伤害时，若伤害来源有暗置的武将牌，此伤害-1。",
+        "plain": "伤害来源只要还有暗置的武将牌，你受到的这次伤害就减1。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_mingshi_info"
+      },
+      {
+        "id": "lirang",
+        "name": "礼让",
+        "original": "当你的牌因弃置而置入弃牌堆后，你可以将其中的任意张牌交给其他角色。",
+        "plain": "你的牌因弃置进了弃牌堆后，可以把其中任意张改送给别人。",
+        "source": "character/sp.js#lirang_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_jiling",
+    "name": "纪灵",
+    "group": "qun",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "jiling.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "shuangren",
+        "name": "双刃",
+        "original": "出牌阶段开始时，你可以与一名角色拼点。若你赢，你视为对其或与其势力相同的另一名角色使用一张【杀】（不计入出牌阶段的次数限制）；若你没赢，你本回合内不能对其他角色使用牌。",
+        "plain": "出牌阶段开始可拼点，赢了可对对方或其同势力另一人用一张不计次数的【杀】，没赢则本回合不能对别人用牌。",
+        "source": "character/sp.js#shuangren_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_tianfeng",
+    "name": "田丰",
+    "group": "qun",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "tianfeng.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "sijian",
+        "name": "死谏",
+        "original": "当你失去最后的手牌时，你可以弃置一名其他角色的一张牌。",
+        "plain": "手里最后一张牌失去时，可以拆掉另一人1张手牌或装备牌。",
+        "source": "character/sp.js#sijian_info"
+      },
+      {
+        "id": "gz_suishi",
+        "name": "随势",
+        "original": "锁定技，其他角色进入濒死状态时，若伤害来源与你势力相同，你摸一张牌；其他角色死亡时，若其与你势力相同，你失去1点体力或弃置所有手牌。",
+        "plain": "别人被同势力角色打到濒死时你摸1张，同势力的其他人死亡时，你必须在自己掉1血和弃光手牌之间选一项。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_suishi_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_panfeng",
+    "name": "潘凤",
+    "group": "qun",
+    "hp": 4,
+    "pack": "guozhan",
+    "portrait": "gz_panfeng.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_kuangfu",
+        "name": "狂斧",
+        "original": "出牌阶段限一次。当你使用【杀】指定目标后，你可获得目标角色装备区内的一张牌。然后若此【杀】未造成伤害，则你弃置两张手牌。",
+        "plain": "每个出牌阶段一次，用【杀】指定目标后可拿走他1张装备，但这张【杀】若没打出伤害，你就要弃2张手牌。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_kuangfu_info"
+      }
+    ]
+  },
+  {
+    "id": "gz_zoushi",
+    "name": "邹氏",
+    "group": "qun",
+    "hp": 3,
+    "pack": "guozhan",
+    "portrait": "zoushi.jpg",
+    "source": "mode/guozhan/src/character/normal.js",
+    "skills": [
+      {
+        "id": "gz_huoshui",
+        "name": "祸水",
+        "original": "锁定技。你的回合内，①其他角色不能明置武将牌。②当你使用【杀】或【万箭齐发】指定目标后，若目标角色与你势力不同且有暗置武将牌，则其不能使用或出【闪】直到此牌结算结束。",
+        "plain": "你的回合内别人不能明置武将牌，且你用【杀】或【万箭齐发】指定与你势力不同、有暗将的目标时，他不能用【闪】。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_huoshui_info"
+      },
+      {
+        "id": "gz_qingcheng",
+        "name": "倾城",
+        "original": "出牌阶段，你可以弃置一张黑色牌并选择一名武将牌均明置的其他角色，然后你暗置其一张武将牌。若你以此法弃置的牌为装备牌，则你可以暗置另一名武将牌均明置的角色的一张武将牌。",
+        "plain": "出牌时弃1张黑色牌，就能暗置一名双将都亮出角色的一张武将牌，若弃的是装备，还能再暗置另一名双将都亮出角色的一张武将牌。",
+        "source": "mode/guozhan/src/translate/skill/character/normal.js#gz_qingcheng_info"
+      }
+    ]
+  }
+]

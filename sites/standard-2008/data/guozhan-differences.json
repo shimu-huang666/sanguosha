@@ -1,0 +1,963 @@
+[
+  {
+    "characterId": "gz_caocao",
+    "baselineId": "caocao",
+    "status": "changed",
+    "summary": "奸雄可改为摸牌，移除主公技护驾。",
+    "removedSkills": [
+      "护驾"
+    ],
+    "skillChanges": {
+      "gz_jianxiong": {
+        "kind": "changed",
+        "text": "增加“摸1张牌”的选项，可与获得伤害牌二选一。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_simayi",
+    "baselineId": "simayi",
+    "status": "changed",
+    "summary": "鬼才可用装备区的牌改判，反馈不变。",
+    "removedSkills": [],
+    "skillChanges": {
+      "guicai": {
+        "kind": "changed",
+        "text": "改判可使用装备区的牌，不再只限手牌。"
+      },
+      "fankui": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_xiahoudun",
+    "baselineId": "xiahoudun",
+    "status": "changed",
+    "summary": "刚烈改按红黑直接反伤或弃牌。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_ganglie": {
+        "kind": "changed",
+        "text": "改为红色判定直接反伤1点、黑色弃来源1张手牌或装备；不再由来源选择弃2张手牌或受伤。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhangliao",
+    "baselineId": "zhangliao",
+    "status": "changed",
+    "summary": "突袭改为少摸等量牌，保留剩余摸牌。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_tuxi": {
+        "kind": "changed",
+        "text": "少摸几张便从几名角色各取1张手牌，至多2张；可只少摸1张，剩余摸牌保留。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_xuzhu",
+    "baselineId": "xuzhu",
+    "status": "changed",
+    "summary": "裸衣改为摸牌结束后弃1张牌发动。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_luoyi": {
+        "kind": "changed",
+        "text": "代价由摸牌时少摸1张，改为摸牌阶段结束时弃1张手牌或装备牌；本回合杀、决斗伤害+1保留。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_guojia",
+    "baselineId": "guojia",
+    "status": "changed",
+    "summary": "遗计由按伤害点数改为每次伤害一次。",
+    "removedSkills": [],
+    "skillChanges": {
+      "tiandu": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "gz_yiji": {
+        "kind": "changed",
+        "text": "由每受到1点伤害发动一次，改为每次受到伤害后发动一次；一次受多点伤害仍只分配2张牌。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhenji",
+    "baselineId": "zhenji",
+    "status": "changed",
+    "summary": "洛神改为判定结束后统一获得黑牌。",
+    "removedSkills": [],
+    "skillChanges": {
+      "luoshen": {
+        "kind": "changed",
+        "text": "黑色判定牌不再逐张入手，改为连续判定结束后统一获得，过程中不进入弃牌堆。"
+      },
+      "qingguo": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_xiahouyuan",
+    "baselineId": "re_xiahouyuan",
+    "status": "changed",
+    "summary": "神速第三项由翻面改为失去1点体力。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_shensu": {
+        "kind": "changed",
+        "text": "第三项跳过弃牌阶段的代价，由翻面改为失去1点体力；前两项不变。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhanghe",
+    "baselineId": "zhanghe",
+    "status": "same",
+    "summary": "与现有身份版技能一致。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_qiaobian": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_xuhuang",
+    "baselineId": "re_xuhuang",
+    "status": "changed",
+    "summary": "断粮距离与次数限制改变，移除截辎。",
+    "removedSkills": [
+      "截辎"
+    ],
+    "skillChanges": {
+      "gz_duanliang": {
+        "kind": "changed",
+        "text": "兵粮寸断始终无距离限制，不再比较手牌数；但用断粮指定距离超过2的目标后，本回合不能再发动断粮。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_caoren",
+    "baselineId": "old_caoren",
+    "status": "changed",
+    "summary": "据守按亮明势力数摸牌，并有条件翻面。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_jushou": {
+        "kind": "changed",
+        "text": "摸牌数由固定3改为亮明势力数，再处理1张手牌（装备则改为使用）；仅势力数大于2时翻面。"
+      }
+    },
+    "notes": [
+      "“叠置”在当前项目中调用turnOver，与翻面对应；名称不同不单独计作变化。"
+    ]
+  },
+  {
+    "characterId": "gz_dianwei",
+    "baselineId": "dianwei",
+    "status": "changed",
+    "summary": "强袭次数、距离限制改变；武将牌体力由4改为5。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_qiangxi": {
+        "kind": "changed",
+        "text": "由每阶段最多2次且目标不重复，改为每名其他角色各限1次、不设总2次上限；新增攻击范围限制。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_xunyu",
+    "baselineId": "xunyu",
+    "status": "changed",
+    "summary": "节命由按伤害点数改为每次伤害一次。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_quhu": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "gz_jieming": {
+        "kind": "changed",
+        "text": "由每受到1点伤害发动一次，改为每次受到伤害后发动一次；一次受多点伤害也只补牌一次。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_caopi",
+    "baselineId": "caopi",
+    "status": "changed",
+    "summary": "放逐增加目标的弃牌掉血选项，移除主公技颂威。",
+    "removedSkills": [
+      "颂威"
+    ],
+    "skillChanges": {
+      "gz_xingshang": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "gz_fangzhu": {
+        "kind": "changed",
+        "text": "改由目标在“摸X张并翻面”和“弃X张并失去1点体力”中选择，不再必然摸牌翻面。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_yuejin",
+    "baselineId": null,
+    "status": "unmatched",
+    "summary": "现有身份页无同名对照，仅展示国战技能。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_xiaoguo": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_liubei",
+    "baselineId": "liubei",
+    "status": "changed",
+    "summary": "仁德给牌与奖励规则改变，移除主公技激将。",
+    "removedSkills": [
+      "激将"
+    ],
+    "skillChanges": {
+      "gz_rende": {
+        "kind": "changed",
+        "text": "每个出牌阶段只能给同一角色一次牌；首次累计给满2张改为视为使用1张基本牌，累计按阶段而非回合。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_guanyu",
+    "baselineId": "guanyu",
+    "status": "changed",
+    "summary": "新增方片杀无距离限制；武将牌体力由4改为5。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_wusheng": {
+        "kind": "changed",
+        "text": "新增你使用的方片杀无距离限制；红牌转杀保留。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhangfei",
+    "baselineId": "zhangfei",
+    "status": "changed",
+    "summary": "咆哮新增每回合第二张杀摸1张牌。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_paoxiao": {
+        "kind": "changed",
+        "text": "保留使用杀无次数限制，新增每回合使用第二张杀时摸1张牌。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhugeliang",
+    "baselineId": "zhugeliang",
+    "status": "changed",
+    "summary": "空城改为取消目标，并新增回合外受赠牌暂存。",
+    "removedSkills": [],
+    "skillChanges": {
+      "guanxing": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "gz_kongcheng": {
+        "kind": "changed",
+        "text": "由不能成为杀、决斗目标改为成为目标时取消；新增回合外空手时受赠牌先存于武将牌、摸牌阶段再取回。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhaoyun",
+    "baselineId": "zhaoyun",
+    "status": "changed",
+    "summary": "龙胆新增杀、闪抵消后的伤害或回复收益。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_longdan": {
+        "kind": "changed",
+        "text": "新增龙胆杀被闪抵消时可伤害另一角色1点，龙胆闪抵消杀时可为另一名其他角色回复1血（不能是出杀者）。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_machao",
+    "baselineId": "machao",
+    "status": "changed",
+    "summary": "铁骑增加封技能，并改为弃同花色牌解除禁闪。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_mashu": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "gz_tieji": {
+        "kind": "changed",
+        "text": "新增令目标一张明置武将牌上的非锁定技本回合失效；禁闪改为目标不弃同判定花色的牌便不能出闪，不再只看红色判定。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_huangyueying",
+    "baselineId": "huangyueying",
+    "status": "changed",
+    "summary": "集智仅限非转化的普通锦囊。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_jizhi": {
+        "kind": "changed",
+        "text": "增加“非转化”限制，技能转化出的普通锦囊不再触发摸牌。"
+      },
+      "qicai": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_huangzhong",
+    "baselineId": "re_huangzhong",
+    "status": "changed",
+    "summary": "烈弓远距条件改变，加伤与不可响应改为二选一。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_liegong": {
+        "kind": "changed",
+        "text": "远距条件由按杀的点数计算距离改为比较双方手牌；目标体力不低于你时，加伤与不可响应改为二选一，不能同时获得。",
+        "notes": [
+          "当前项目提示与实现有差别：提示写目标手牌数“不大于”你时无距离限制，代码实际判断为严格“小于”。"
+        ]
+      }
+    }
+  },
+  {
+    "characterId": "gz_weiyan",
+    "baselineId": "re_weiyan",
+    "status": "changed",
+    "summary": "狂骨不变，移除奇谋。",
+    "removedSkills": [
+      "奇谋"
+    ],
+    "skillChanges": {
+      "gz_kuanggu": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_pangtong",
+    "baselineId": "pangtong",
+    "status": "same",
+    "summary": "与现有身份版技能一致。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_lianhuan": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "gz_niepan": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_sp_zhugeliang",
+    "baselineId": "sp_zhugeliang",
+    "status": "same",
+    "summary": "与现有身份版技能一致。",
+    "removedSkills": [],
+    "skillChanges": {
+      "huoji": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "bazhen": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "kanpo": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_liushan",
+    "baselineId": "liushan",
+    "status": "changed",
+    "summary": "享乐、放权不变，移除主公技若愚。",
+    "removedSkills": [
+      "若愚"
+    ],
+    "skillChanges": {
+      "xiangle": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "fangquan": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_menghuo",
+    "baselineId": "menghuo",
+    "status": "changed",
+    "summary": "再起改在结束阶段发动，移除主公技酋首。",
+    "removedSkills": [
+      "酋首"
+    ],
+    "skillChanges": {
+      "huoshou": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "rezaiqi": {
+        "kind": "changed",
+        "text": "由受伤时替代摸牌、翻红桃回血，改为结束阶段按本回合进入弃牌堆的红牌数选人，让其摸1或令你回复1血。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhurong",
+    "baselineId": "zhurong",
+    "status": "same",
+    "summary": "与现有身份版技能一致。",
+    "removedSkills": [],
+    "skillChanges": {
+      "juxiang": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "lieren": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_ganfuren",
+    "baselineId": null,
+    "status": "unmatched",
+    "summary": "现有身份页无同名对照，仅展示国战技能。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_shushen": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      },
+      "shenzhi": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_sunquan",
+    "baselineId": "sunquan",
+    "status": "changed",
+    "summary": "制衡限至多体力上限张，移除主公技救援。",
+    "removedSkills": [
+      "救援"
+    ],
+    "skillChanges": {
+      "gz_zhiheng": {
+        "kind": "changed",
+        "text": "每次弃牌、摸牌的张数增加体力上限限制，不再能任意多换牌。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_ganning",
+    "baselineId": "ganning",
+    "status": "same",
+    "summary": "与现有身份版技能一致。",
+    "removedSkills": [],
+    "skillChanges": {
+      "qixi": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_lvmeng",
+    "baselineId": "lvmeng",
+    "status": "changed",
+    "summary": "克己改为有条件增加手牌上限，新增谋断。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_keji": {
+        "kind": "changed",
+        "text": "由出牌阶段没用或打出杀便可跳过弃牌，改为没使用过不同颜色的牌时本回合手牌上限+4，仍进入弃牌阶段。"
+      },
+      "gz_mouduan": {
+        "kind": "added",
+        "text": "相对现有身份版新增：本回合用过四种花色或三种类别的牌，结束阶段可移动场上1张牌。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_huanggai",
+    "baselineId": "huanggai",
+    "status": "changed",
+    "summary": "苦肉增加次数和弃牌限制，摸牌及出杀次数增加。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_kurou": {
+        "kind": "changed",
+        "text": "增加每阶段限1次和弃1张牌的代价，摸2改为摸3，并增加本回合出牌阶段1次杀的使用次数。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhouyu",
+    "baselineId": "zhouyu",
+    "status": "changed",
+    "summary": "英姿改为锁定并增加手牌上限，反间重写。",
+    "removedSkills": [],
+    "skillChanges": {
+      "reyingzi": {
+        "kind": "changed",
+        "text": "额外摸1张由可选改为锁定，并新增手牌上限按体力上限计算。"
+      },
+      "refanjian": {
+        "kind": "changed",
+        "text": "由猜花色、猜错受伤，改为明示并交给目标1张手牌；目标选择弃尽同花色牌或失去1点体力。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_daqiao",
+    "baselineId": "daqiao",
+    "status": "same",
+    "summary": "与现有身份版技能一致。",
+    "removedSkills": [],
+    "skillChanges": {
+      "guose": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "liuli": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_luxun",
+    "baselineId": "luxun",
+    "status": "changed",
+    "summary": "谦逊改为取消流程；移除连营，新增度势。",
+    "removedSkills": [
+      "连营"
+    ],
+    "skillChanges": {
+      "gz_qianxun": {
+        "kind": "changed",
+        "text": "由不能成为顺手牵羊、乐不思蜀的目标，改为被顺手牵羊指定时取消、乐不思蜀进入判定区时取消。"
+      },
+      "gz_duoshi": {
+        "kind": "added",
+        "text": "相对现有身份版新增：出牌阶段开始时，可视为使用1张以逸待劳。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_sunshangxiang",
+    "baselineId": "sunshangxiang",
+    "status": "changed",
+    "summary": "枭姬改按失去装备的事件和所处回合摸牌。",
+    "removedSkills": [],
+    "skillChanges": {
+      "jieyin": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "gz_xiaoji": {
+        "kind": "changed",
+        "text": "由每失去1张装备摸2，改为每次失去装备只发动一次；自己回合摸1，回合外摸3。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_sunjian",
+    "baselineId": "sunjian",
+    "status": "changed",
+    "summary": "英魂满血也能发动；武将牌体力由4改为5。",
+    "removedSkills": [],
+    "skillChanges": {
+      "yinghun": {
+        "kind": "changed",
+        "text": "取消“已受伤”门槛；满血时X为0，仍可令目标摸1不弃，或不摸弃1。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_xiaoqiao",
+    "baselineId": "xiaoqiao",
+    "status": "changed",
+    "summary": "天香每回合限1次，红颜增加手牌上限效果。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_tianxiang": {
+        "kind": "changed",
+        "text": "新增每回合限1次；防止伤害及后续两项选择不变。"
+      },
+      "gz_hongyan": {
+        "kind": "changed",
+        "text": "保留黑桃视为红桃，新增装备区有红桃牌时手牌上限+1。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_re_taishici",
+    "baselineId": "taishici",
+    "status": "changed",
+    "summary": "天义不变，新增拼点后拿装备的酣战。",
+    "removedSkills": [],
+    "skillChanges": {
+      "tianyi": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "gz_hanzhan": {
+        "kind": "added",
+        "text": "相对现有身份版新增：你参与的拼点结束后，没赢的角色可获得对方装备区1张牌。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhoutai",
+    "baselineId": "old_zhoutai",
+    "status": "changed",
+    "summary": "不屈改为濒死判创回血，新增奋激。",
+    "removedSkills": [],
+    "skillChanges": {
+      "buqu": {
+        "kind": "changed",
+        "text": "改为锁定技，濒死时添1张“创”，点数不重复就回复至1血；不再扣血逐点添创、回血移创。",
+        "notes": [
+          "这里对照的是old_zhoutai的旧不屈。国战不屈没有按“创”数量计算手牌上限的效果；该效果也不属于这份旧版身份对照。"
+        ]
+      },
+      "new_fenji": {
+        "kind": "added",
+        "text": "相对现有身份版新增：任一角色回合结束后若空手，可令其摸2张牌，然后你失去1点体力。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_re_lusu",
+    "baselineId": "re_lusu",
+    "status": "same",
+    "summary": "与现有身份版技能一致。",
+    "removedSkills": [],
+    "skillChanges": {
+      "haoshi": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "dimeng": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhangzhang",
+    "baselineId": "zhangzhang",
+    "status": "same",
+    "summary": "与现有身份版技能一致。",
+    "removedSkills": [],
+    "skillChanges": {
+      "zhijian": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "guzheng": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_dingfeng",
+    "baselineId": null,
+    "status": "unmatched",
+    "summary": "现有身份页无同名对照，仅展示国战技能。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_duanbing": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      },
+      "fenxun": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_huatuo",
+    "baselineId": "huatuo",
+    "status": "changed",
+    "summary": "急救不变；移除青囊，新增除疠。",
+    "removedSkills": [
+      "青囊"
+    ],
+    "skillChanges": {
+      "new_chuli": {
+        "kind": "added",
+        "text": "相对现有身份版新增：弃自己及至多3名势力各异或未定势力角色各1张牌，弃到黑桃者摸1张。"
+      },
+      "jijiu": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_lvbu",
+    "baselineId": "lvbu",
+    "status": "changed",
+    "summary": "无双新增决斗扩目标；武将牌体力由4改为5。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_wushuang": {
+        "kind": "changed",
+        "text": "保留双闪、双杀要求，新增使用非转化决斗时可额外指定至多2名目标。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_diaochan",
+    "baselineId": "diaochan",
+    "status": "same",
+    "summary": "与现有身份版技能一致。",
+    "removedSkills": [],
+    "skillChanges": {
+      "lijian": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "biyue": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_re_yuanshao",
+    "baselineId": "re_yuanshao",
+    "status": "changed",
+    "summary": "乱击用牌花色及同势力收益改变，移除主公技血裔。",
+    "removedSkills": [
+      "血裔"
+    ],
+    "skillChanges": {
+      "gz_luanji": {
+        "kind": "changed",
+        "text": "两张牌不必同花色，但其花色本回合都须尚未被乱击使用；同势力角色出闪响应此牌时额外摸1张。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_yanwen",
+    "baselineId": "yanwen",
+    "status": "changed",
+    "summary": "双雄新增自己回合内其他判定牌也可获得。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_shuangxiong": {
+        "kind": "changed",
+        "text": "获得判定牌的范围，由双雄这次判定扩为自己回合内的所有判定；异色手牌转决斗的主效果保留。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_jiaxu",
+    "baselineId": "jiaxu",
+    "status": "changed",
+    "summary": "帷幕改为触发后取消，完杀、乱武不变。",
+    "removedSkills": [],
+    "skillChanges": {
+      "wansha": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "luanwu": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "gz_weimu": {
+        "kind": "changed",
+        "text": "由不能成为黑色锦囊目标，改为成为黑色普通锦囊目标时取消、黑色延时锦囊进入判定区时取消。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_pangde",
+    "baselineId": "re_pangde",
+    "status": "same",
+    "summary": "与现有身份版技能一致。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_pd_mashu": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "jianchu": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zhangjiao",
+    "baselineId": "sp_zhangjiao",
+    "status": "changed",
+    "summary": "雷击去掉梅花效果并可选自己，移除主公技黄天。",
+    "removedSkills": [
+      "黄天"
+    ],
+    "skillChanges": {
+      "leiji": {
+        "kind": "changed",
+        "text": "去掉梅花判定时自己回血1、对目标造成1雷伤的效果；判定目标由其他角色扩为任意角色，黑桃仍造成2雷伤。"
+      },
+      "guidao": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_caiwenji",
+    "baselineId": "caiwenji",
+    "status": "changed",
+    "summary": "断肠改为仅封一张武将牌的技能。",
+    "removedSkills": [],
+    "skillChanges": {
+      "beige": {
+        "kind": "same",
+        "text": "与现有身份版相同。"
+      },
+      "gz_duanchang": {
+        "kind": "changed",
+        "text": "由令凶手失去当前所有技能，改为只失去你指定的一张武将牌上的技能，另一张武将牌的技能保留。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_mateng",
+    "baselineId": null,
+    "status": "unmatched",
+    "summary": "现有身份页无同名对照，仅展示国战技能。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_mt_mashu": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      },
+      "xiongyi": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_kongrong",
+    "baselineId": null,
+    "status": "unmatched",
+    "summary": "现有身份页无同名对照，仅展示国战技能。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_mingshi": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      },
+      "lirang": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_jiling",
+    "baselineId": null,
+    "status": "unmatched",
+    "summary": "现有身份页无同名对照，仅展示国战技能。",
+    "removedSkills": [],
+    "skillChanges": {
+      "shuangren": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_tianfeng",
+    "baselineId": null,
+    "status": "unmatched",
+    "summary": "现有身份页无同名对照，仅展示国战技能。",
+    "removedSkills": [],
+    "skillChanges": {
+      "sijian": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      },
+      "gz_suishi": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_panfeng",
+    "baselineId": null,
+    "status": "unmatched",
+    "summary": "现有身份页无同名对照，仅展示国战技能。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_kuangfu": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      }
+    }
+  },
+  {
+    "characterId": "gz_zoushi",
+    "baselineId": null,
+    "status": "unmatched",
+    "summary": "现有身份页无同名对照，仅展示国战技能。",
+    "removedSkills": [],
+    "skillChanges": {
+      "gz_huoshui": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      },
+      "gz_qingcheng": {
+        "kind": "unmatched",
+        "text": "现有标准及神话身份页无该武将，未作版本比较。"
+      }
+    }
+  }
+]
