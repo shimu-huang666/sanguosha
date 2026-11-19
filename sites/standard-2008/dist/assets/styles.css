@@ -198,6 +198,16 @@ a:focus-visible {
   font-size: 13px;
 }
 
+.portrait .pack-name {
+  margin-top: 8px;
+  color: var(--faction);
+  font-size: 12px;
+}
+
+.portrait .alias {
+  font-size: 12px;
+}
+
 .skill + .skill {
   margin-top: 22px;
 }
@@ -235,6 +245,32 @@ a:focus-visible {
 
 .plain .label {
   color: var(--faction);
+}
+
+.granted-skill {
+  margin-top: 10px;
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.granted-skill summary {
+  min-height: 40px;
+  padding-block: 7px;
+  cursor: pointer;
+}
+
+.granted-skill summary:focus-visible {
+  outline: 2px solid var(--faction);
+  outline-offset: 3px;
+}
+
+.granted-skill[open] {
+  padding-bottom: 6px;
+}
+
+.granted-skill .plain {
+  font-size: 14px;
 }
 
 .glossary {
