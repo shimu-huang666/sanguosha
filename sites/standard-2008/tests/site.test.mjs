@@ -10,9 +10,10 @@ const articles = [...html.matchAll(/<article class="general" id="([^"]+)"[\s\S]*
 const characters = new Map(articles.map(match => [match[1], match[0]]));
 const gameRoot = join(root, "../..");
 
-test("页面提供标准包与神话再临两个主分类", () => {
-  assert.equal((html.match(/role="tab"/g) || []).length, 2);
-  assert.equal((html.match(/role="tabpanel"/g) || []).length, 2);
+test("页面提供标准包、神话再临和国战三个主分类", () => {
+  assert.equal((html.match(/role="tab"/g) || []).length, 3);
+  assert.equal((html.match(/role="tabpanel"/g) || []).length, 3);
+  assert.match(html, /id="category-guozhan"/);
   assert.match(html, /id="category-standard"/);
   assert.match(html, /id="category-shenhua"/);
   assert.match(html, /data-category="standard"/);
@@ -21,12 +22,14 @@ test("页面提供标准包与神话再临两个主分类", () => {
 });
 
 test("标准包与游戏当前风火林山共 57 名，按魏蜀吴群排列", () => {
-  assert.equal(articles.length, 57);
-  assert.equal(characters.size, 57);
-  assert.equal((html.match(/<section class="skill" /g) || []).length, 103);
+  const identity = articles.map(([article]) => article).filter(article => !article.includes('data-pack="guozhan"'));
+  assert.equal(identity.length, 57);
+  assert.equal(articles.length, 117);
+  assert.equal(characters.size, 117);
+  assert.equal((identity.join("").match(/<section class="skill" /g) || []).length, 103);
   assert.deepEqual(
     [...html.matchAll(/class="faction faction-(wei|shu|wu|qun)"/g)].map(match => match[1]),
-    ["wei", "shu", "wu", "qun", "wei", "shu", "wu", "qun"],
+    ["wei", "shu", "wu", "qun", "wei", "shu", "wu", "qun", "wei", "shu", "wu", "qun"],
   );
   assert.ok(!characters.has("yuanshu"), "本次范围不包含袁术");
   for (const pack of ["feng", "huo", "lin", "shan"]) {
@@ -65,13 +68,61 @@ test("觉醒和缠怨均附带对应版本的后续技能说明", () => {
   assert.doesNotMatch(html, /reguanxing|reyingzi|rejijiang|\$\{get\./);
 });
 
-test("57 张武将图均是部署目录内的相对路径", () => {
+test("武将和卡牌图片均是部署目录内的相对路径", () => {
   const images = [...html.matchAll(/<img src="([^\"]+)"/g)].map(match => match[1]);
-  assert.equal(images.length, 57);
+  assert.equal(images.filter(image => image.startsWith("./assets/portraits/")).length, 117);
+  assert.equal(images.filter(image => image.startsWith("./assets/cards/")).length, 29);
   for (const image of images) {
-    assert.ok(image.startsWith("./assets/portraits/"), image);
+    assert.match(image, /^\.\/assets\/(portraits|cards)\//);
     assert.ok(existsSync(join(root, "dist", image)), image);
   }
+});
+
+test("国战标准名单及初始技能顺序与游戏源码一致", () => {
+  const roster = readFileSync(join(gameRoot, "mode/guozhan/src/character/normal.js"), "utf8");
+  const declared = [...roster.matchAll(/^\t(gz_\w+): new Character\(\{([\s\S]*?)^\t\}\),/gm)];
+  const data = JSON.parse(readFileSync(join(root, "data/guozhan.json"), "utf8"));
+  assert.equal(data.length, 60);
+  assert.deepEqual(data.map(character => character.id), declared.map(match => match[1]));
+  assert.equal(data.flatMap(character => character.skills).length, 97);
+  for (const [index, character] of data.entries()) {
+    assert.deepEqual(character.skills.map(skill => skill.id), JSON.parse(declared[index][2].match(/skills: (\[[^\]]+\])/)[1]));
+    assert.match(characters.get(character.id), /个半阴阳鱼/);
+  }
+});
+
+test("国战差异标注覆盖全部武将，对照链接可定位", () => {
+  const data = JSON.parse(readFileSync(join(root, "data/guozhan-differences.json"), "utf8"));
+  assert.equal(data.length, 60);
+  for (const [status, count] of [["changed", 41], ["same", 10], ["unmatched", 9]]) {
+    assert.equal(data.filter(entry => entry.status === status).length, count);
+  }
+  for (const { characterId, baselineId } of data) {
+    const article = characters.get(characterId);
+    assert.match(article, /身份版对照/);
+    if (baselineId) {
+      assert.ok(characters.has(baselineId), baselineId);
+      assert.ok(article.includes(`href="#${baselineId}"`), characterId);
+    }
+  }
+  assert.match(characters.get("gz_weiyan"), /国战移除<\/strong> 奇谋/);
+  assert.match(characters.get("gz_zhouyu"), /同花色牌/);
+  assert.match(characters.get("gz_huangzhong"), /规则提示/);
+});
+
+test("国战游戏牌放在四个势力之后，包含特色、改版和衍生牌", () => {
+  const cards = JSON.parse(readFileSync(join(root, "data/guozhan-cards.json"), "utf8"));
+  const cardSection = html.slice(html.indexOf('<section class="faction card-section"'));
+  assert.ok(html.indexOf('id="guozhan-cards"') > html.indexOf('id="guozhan-qun"'));
+  assert.match(html, /href="#guozhan-cards"/);
+  for (const [kind, count] of [["exclusive", 21], ["variant", 3], ["derived", 5]]) {
+    assert.equal(cards.filter(card => card.kind === kind).length, count);
+  }
+  for (const card of cards) {
+    assert.ok(cardSection.includes(`id="card-${card.id}"`), card.id);
+    assert.ok(existsSync(join(gameRoot, card.source.split("#")[0])), card.source);
+  }
+  assert.doesNotMatch(cardSection, /&lt;(li|br)&gt;/);
 });
 
 test("新增名单、初始技能和关联技能原文均对应游戏源文件", () => {
