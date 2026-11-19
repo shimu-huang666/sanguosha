@@ -64,20 +64,42 @@ ${character.skills.map((skill, index) => renderSkill(skill, character.id, index)
         </article>`;
 }
 
-const navigation = Object.entries(factions).map(([id, name]) => {
-  const count = characters.filter(character => character.group === id).length;
-  return `      <a href="#${id}" class="nav-${id}"><span class="faction-name">${name}</span><span class="faction-count">${count} 名</span></a>`;
-}).join("\n");
+const categories = [
+  { id: "standard", name: "2008 标准包", members: characters.filter(character => character.pack === "standard") },
+  { id: "shenhua", name: "神话再临·风火林山", members: characters.filter(character => character.pack !== "standard") },
+];
 
-const sections = Object.entries(factions).map(([id, name]) => {
-  const members = characters.filter(character => character.group === id);
-  return `    <section class="faction faction-${id}" id="${id}" aria-labelledby="heading-${id}">
+const categoryTabs = categories.map((category, index) => `      <button type="button" role="tab" id="tab-${category.id}" aria-controls="category-${category.id}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}" data-category="${category.id}">
+        <span class="category-name">${category.name}</span>
+        <span class="category-size">${category.members.length} 名武将</span>
+      </button>`).join("\n");
+
+const categoryPanels = categories.map(category => {
+  const navigation = Object.entries(factions).map(([id, name]) => {
+    const count = category.members.filter(character => character.group === id).length;
+    return `        <a href="#${category.id}-${id}" class="nav-${id}"><span class="faction-name">${name}</span><span class="faction-count">${count} 名</span></a>`;
+  }).join("\n");
+  const sections = Object.entries(factions).map(([id, name]) => {
+    const members = category.members.filter(character => character.group === id);
+    const sectionId = `${category.id}-${id}`;
+    return `      <section class="faction faction-${id}" id="${sectionId}" aria-labelledby="heading-${sectionId}">
       <header class="faction-heading">
-        <h2 id="heading-${id}">${name}</h2>
+        <h2 id="heading-${sectionId}">${name}</h2>
         <p>${members.length} 名武将</p>
       </header>
       <div class="general-list">
 ${members.map(renderCharacter).join("\n")}
+      </div>
+      </section>`;
+  }).join("\n\n");
+  return `    <section class="category-panel" id="category-${category.id}" role="tabpanel" aria-labelledby="tab-${category.id}" data-category="${category.id}">
+      <nav class="faction-nav" aria-label="${category.name}势力导航">
+        <div class="wrap nav-inner">
+${navigation}
+        </div>
+      </nav>
+      <div class="wrap">
+${sections}
       </div>
     </section>`;
 }).join("\n\n");
@@ -104,6 +126,7 @@ const html = `<!doctype html>
   <meta name="theme-color" content="#ffffff">
   <title>三国杀武将技能 · 标准与风火林山</title>
   <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/categories.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#content">跳到武将技能</a>
@@ -114,15 +137,15 @@ const html = `<!doctype html>
     </div>
     <p class="totals">${characters.length} 名武将 <span>／</span> ${skillCount} 项初始技能</p>
   </header>
-  <nav class="faction-nav" aria-label="势力导航">
-    <div class="wrap nav-inner">
-${navigation}
+  <nav class="category-switcher" aria-label="武将分类">
+    <div class="wrap category-tabs" role="tablist" aria-label="选择武将分类">
+${categoryTabs}
     </div>
   </nav>
-  <main class="wrap" id="content">
-${sections}
+  <main id="content">
+${categoryPanels}
 
-    <aside class="glossary" aria-labelledby="glossary-title">
+    <aside class="glossary wrap" aria-labelledby="glossary-title">
       <h2 id="glossary-title">几个常见说法</h2>
       <dl>
 ${glossary}

@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>三国杀武将技能 · 标准与风火林山</title>
   <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/categories.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#content">跳到武将技能</a>
@@ -17,19 +18,33 @@
     </div>
     <p class="totals">57 名武将 <span>／</span> 103 项初始技能</p>
   </header>
-  <nav class="faction-nav" aria-label="势力导航">
-    <div class="wrap nav-inner">
-      <a href="#wei" class="nav-wei"><span class="faction-name">魏</span><span class="faction-count">15 名</span></a>
-      <a href="#shu" class="nav-shu"><span class="faction-name">蜀</span><span class="faction-count">15 名</span></a>
-      <a href="#wu" class="nav-wu"><span class="faction-name">吴</span><span class="faction-count">15 名</span></a>
-      <a href="#qun" class="nav-qun"><span class="faction-name">群</span><span class="faction-count">12 名</span></a>
+  <nav class="category-switcher" aria-label="武将分类">
+    <div class="wrap category-tabs" role="tablist" aria-label="选择武将分类">
+      <button type="button" role="tab" id="tab-standard" aria-controls="category-standard" aria-selected="true" tabindex="0" data-category="standard">
+        <span class="category-name">2008 标准包</span>
+        <span class="category-size">25 名武将</span>
+      </button>
+      <button type="button" role="tab" id="tab-shenhua" aria-controls="category-shenhua" aria-selected="false" tabindex="-1" data-category="shenhua">
+        <span class="category-name">神话再临·风火林山</span>
+        <span class="category-size">32 名武将</span>
+      </button>
     </div>
   </nav>
-  <main class="wrap" id="content">
-    <section class="faction faction-wei" id="wei" aria-labelledby="heading-wei">
+  <main id="content">
+    <section class="category-panel" id="category-standard" role="tabpanel" aria-labelledby="tab-standard" data-category="standard">
+      <nav class="faction-nav" aria-label="2008 标准包势力导航">
+        <div class="wrap nav-inner">
+        <a href="#standard-wei" class="nav-wei"><span class="faction-name">魏</span><span class="faction-count">7 名</span></a>
+        <a href="#standard-shu" class="nav-shu"><span class="faction-name">蜀</span><span class="faction-count">7 名</span></a>
+        <a href="#standard-wu" class="nav-wu"><span class="faction-name">吴</span><span class="faction-count">8 名</span></a>
+        <a href="#standard-qun" class="nav-qun"><span class="faction-name">群</span><span class="faction-count">3 名</span></a>
+        </div>
+      </nav>
+      <div class="wrap">
+      <section class="faction faction-wei" id="standard-wei" aria-labelledby="heading-standard-wei">
       <header class="faction-heading">
-        <h2 id="heading-wei">魏</h2>
-        <p>15 名武将</p>
+        <h2 id="heading-standard-wei">魏</h2>
+        <p>7 名武将</p>
       </header>
       <div class="general-list">
         <article class="general" id="caocao" data-pack="standard" aria-labelledby="name-caocao">
@@ -171,6 +186,415 @@
             </section>
           </div>
         </article>
+      </div>
+      </section>
+
+      <section class="faction faction-shu" id="standard-shu" aria-labelledby="heading-standard-shu">
+      <header class="faction-heading">
+        <h2 id="heading-standard-shu">蜀</h2>
+        <p>7 名武将</p>
+      </header>
+      <div class="general-list">
+        <article class="general" id="liubei" data-pack="standard" aria-labelledby="name-liubei">
+          <figure class="portrait">
+            <img src="./assets/portraits/liubei.jpg" alt="刘备" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-liubei">刘备</h3>
+              <p>蜀 · 4 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="liubei-skill-0">
+              <h4 id="liubei-skill-0">仁德</h4>
+              <p class="original"><span class="label">原文</span>出牌阶段，你可以将任意张手牌交给其他角色。当你以此法于一回合内给出第二张牌时，你回复1点体力。</p>
+              <p class="plain"><span class="label">一句话</span>出牌时可以把手牌送给别人，这回合累计送出第二张时回1点体力，之后继续送也不会再回血。</p>
+            </section>
+            <section class="skill" aria-labelledby="liubei-skill-1">
+              <h4 id="liubei-skill-1">激将</h4>
+              <p class="original"><span class="label">原文</span>主公技，当你需要使用或打出【杀】时，你可以令其他蜀势力角色依次选择是否打出一张【杀】。若有角色响应，则你视为使用或打出了此【杀】。</p>
+              <p class="plain"><span class="label">一句话</span>你当主公时，需要【杀】可以请其他蜀势力角色替你出，有人愿意出就算你出了。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="guanyu" data-pack="standard" aria-labelledby="name-guanyu">
+          <figure class="portrait">
+            <img src="./assets/portraits/guanyu.jpg" alt="关羽" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-guanyu">关羽</h3>
+              <p>蜀 · 4 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="guanyu-skill-0">
+              <h4 id="guanyu-skill-0">武圣</h4>
+              <p class="original"><span class="label">原文</span>你可以将一张红色牌当做【杀】使用或打出。</p>
+              <p class="plain"><span class="label">一句话</span>红色的手牌或装备牌，都可以当【杀】使用或打出。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="zhangfei" data-pack="standard" aria-labelledby="name-zhangfei">
+          <figure class="portrait">
+            <img src="./assets/portraits/zhangfei.jpg" alt="张飞" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-zhangfei">张飞</h3>
+              <p>蜀 · 4 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="zhangfei-skill-0">
+              <h4 id="zhangfei-skill-0">咆哮</h4>
+              <p class="original"><span class="label">原文</span>锁定技，出牌阶段，你使用【杀】没有数量限制。</p>
+              <p class="plain"><span class="label">一句话</span>你在出牌阶段用【杀】不限次数，但距离和目标等条件仍要满足。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="zhugeliang" data-pack="standard" aria-labelledby="name-zhugeliang">
+          <figure class="portrait">
+            <img src="./assets/portraits/zhugeliang.jpg" alt="诸葛亮" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-zhugeliang">诸葛亮</h3>
+              <p>蜀 · 3 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="zhugeliang-skill-0">
+              <h4 id="zhugeliang-skill-0">观星</h4>
+              <p class="original"><span class="label">原文</span>准备阶段，你可以观看牌堆顶的X张牌，并将其以任意顺序置于牌堆顶或牌堆底。（X为存活角色数且至多为5）</p>
+              <p class="plain"><span class="label">一句话</span>准备阶段看与存活人数相同、最多5张的牌，自己决定它们的顺序和放在牌堆顶还是底。</p>
+            </section>
+            <section class="skill" aria-labelledby="zhugeliang-skill-1">
+              <h4 id="zhugeliang-skill-1">空城</h4>
+              <p class="original"><span class="label">原文</span>锁定技，当你没有手牌时，你不能成为【杀】或【决斗】的目标。</p>
+              <p class="plain"><span class="label">一句话</span>只要你没有手牌，别人就不能指定你为【杀】或【决斗】的目标。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="zhaoyun" data-pack="standard" aria-labelledby="name-zhaoyun">
+          <figure class="portrait">
+            <img src="./assets/portraits/zhaoyun.jpg" alt="赵云" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-zhaoyun">赵云</h3>
+              <p>蜀 · 4 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="zhaoyun-skill-0">
+              <h4 id="zhaoyun-skill-0">龙胆</h4>
+              <p class="original"><span class="label">原文</span>你可以将【杀】当做【闪】，或将【闪】当做【杀】使用或打出。</p>
+              <p class="plain"><span class="label">一句话</span>手里的【杀】可以当【闪】，手里的【闪】也可以当【杀】。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="machao" data-pack="standard" aria-labelledby="name-machao">
+          <figure class="portrait">
+            <img src="./assets/portraits/machao.jpg" alt="马超" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-machao">马超</h3>
+              <p>蜀 · 4 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="machao-skill-0">
+              <h4 id="machao-skill-0">马术</h4>
+              <p class="original"><span class="label">原文</span>锁定技，你计算与其他角色的距离时-1。</p>
+              <p class="plain"><span class="label">一句话</span>你到其他人的距离自动减1，更容易够到目标。</p>
+            </section>
+            <section class="skill" aria-labelledby="machao-skill-1">
+              <h4 id="machao-skill-1">铁骑</h4>
+              <p class="original"><span class="label">原文</span>当你使用【杀】指定目标后，你可以进行判定。若结果为红色，则此【杀】不可被闪避。</p>
+              <p class="plain"><span class="label">一句话</span>出【杀】指定目标后可以翻牌判定，翻到红色，这个目标就不能用【闪】躲这张【杀】。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="huangyueying" data-pack="standard" aria-labelledby="name-huangyueying">
+          <figure class="portrait">
+            <img src="./assets/portraits/huangyueying.jpg" alt="黄月英" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-huangyueying">黄月英</h3>
+              <p>蜀 · 3 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="huangyueying-skill-0">
+              <h4 id="huangyueying-skill-0">集智</h4>
+              <p class="original"><span class="label">原文</span>当你使用普通锦囊牌时，你可以摸一张牌。</p>
+              <p class="plain"><span class="label">一句话</span>每用一张【过河拆桥】这类普通锦囊，就可以摸一张牌。</p>
+            </section>
+            <section class="skill" aria-labelledby="huangyueying-skill-1">
+              <h4 id="huangyueying-skill-1">奇才</h4>
+              <p class="original"><span class="label">原文</span>锁定技，你使用锦囊牌无距离限制。</p>
+              <p class="plain"><span class="label">一句话</span>用锦囊时不受距离限制，例如【顺手牵羊】也能对远处的人用。</p>
+            </section>
+          </div>
+        </article>
+      </div>
+      </section>
+
+      <section class="faction faction-wu" id="standard-wu" aria-labelledby="heading-standard-wu">
+      <header class="faction-heading">
+        <h2 id="heading-standard-wu">吴</h2>
+        <p>8 名武将</p>
+      </header>
+      <div class="general-list">
+        <article class="general" id="sunquan" data-pack="standard" aria-labelledby="name-sunquan">
+          <figure class="portrait">
+            <img src="./assets/portraits/sunquan.jpg" alt="孙权" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-sunquan">孙权</h3>
+              <p>吴 · 4 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="sunquan-skill-0">
+              <h4 id="sunquan-skill-0">制衡</h4>
+              <p class="original"><span class="label">原文</span>出牌阶段限一次，你可以弃置任意张牌，然后摸等量的牌。</p>
+              <p class="plain"><span class="label">一句话</span>每个出牌阶段一次，弃掉几张手牌或装备牌，就重新摸几张。</p>
+            </section>
+            <section class="skill" aria-labelledby="sunquan-skill-1">
+              <h4 id="sunquan-skill-1">救援</h4>
+              <p class="original"><span class="label">原文</span>主公技，锁定技，其他吴势力角色对你使用的【桃】的回复值+1。</p>
+              <p class="plain"><span class="label">一句话</span>你当主公时，其他吴势力角色用一张【桃】救你，能让你回复2点体力。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="ganning" data-pack="standard" aria-labelledby="name-ganning">
+          <figure class="portrait">
+            <img src="./assets/portraits/ganning.jpg" alt="甘宁" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-ganning">甘宁</h3>
+              <p>吴 · 4 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="ganning-skill-0">
+              <h4 id="ganning-skill-0">奇袭</h4>
+              <p class="original"><span class="label">原文</span>你可以将一张黑色牌当做【过河拆桥】使用。</p>
+              <p class="plain"><span class="label">一句话</span>黑色的手牌或装备牌可以当【过河拆桥】，用来拆别人一张手牌、装备牌或判定区的牌。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="lvmeng" data-pack="standard" aria-labelledby="name-lvmeng">
+          <figure class="portrait">
+            <img src="./assets/portraits/lvmeng.jpg" alt="吕蒙" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-lvmeng">吕蒙</h3>
+              <p>吴 · 4 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="lvmeng-skill-0">
+              <h4 id="lvmeng-skill-0">克己</h4>
+              <p class="original"><span class="label">原文</span>弃牌阶段开始时，若你于本回合的出牌阶段内没有使用或打出过【杀】，则你可以跳过此阶段。</p>
+              <p class="plain"><span class="label">一句话</span>出牌阶段没有用过【杀】，连【决斗】里打出的【杀】也没有，就可以跳过弃牌。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="huanggai" data-pack="standard" aria-labelledby="name-huanggai">
+          <figure class="portrait">
+            <img src="./assets/portraits/huanggai.jpg" alt="黄盖" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-huanggai">黄盖</h3>
+              <p>吴 · 4 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="huanggai-skill-0">
+              <h4 id="huanggai-skill-0">苦肉</h4>
+              <p class="original"><span class="label">原文</span>出牌阶段，你可以失去1点体力，然后摸两张牌。</p>
+              <p class="plain"><span class="label">一句话</span>出牌时可以反复用，每次自己先掉1点体力，再摸两张牌。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="zhouyu" data-pack="standard" aria-labelledby="name-zhouyu">
+          <figure class="portrait">
+            <img src="./assets/portraits/zhouyu.jpg" alt="周瑜" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-zhouyu">周瑜</h3>
+              <p>吴 · 3 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="zhouyu-skill-0">
+              <h4 id="zhouyu-skill-0">英姿</h4>
+              <p class="original"><span class="label">原文</span>摸牌阶段，你可以多摸一张牌。</p>
+              <p class="plain"><span class="label">一句话</span>轮到你摸牌时，可以多摸一张，通常就是摸三张。</p>
+            </section>
+            <section class="skill" aria-labelledby="zhouyu-skill-1">
+              <h4 id="zhouyu-skill-1">反间</h4>
+              <p class="original"><span class="label">原文</span>出牌阶段限一次。你可以令一名角色选择一种花色，然后其获得你的一张手牌。若其以此法选择的花色与其得到的牌花色不同，则你对其造成1点伤害。</p>
+              <p class="plain"><span class="label">一句话</span>每个出牌阶段一次，让别人先猜一种花色，再抽走你一张手牌，猜错就受到1点伤害，牌仍归他。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="daqiao" data-pack="standard" aria-labelledby="name-daqiao">
+          <figure class="portrait">
+            <img src="./assets/portraits/daqiao.jpg" alt="大乔" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-daqiao">大乔</h3>
+              <p>吴 · 3 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="daqiao-skill-0">
+              <h4 id="daqiao-skill-0">国色</h4>
+              <p class="original"><span class="label">原文</span>你可以将一张方片牌当做【乐不思蜀】使用。</p>
+              <p class="plain"><span class="label">一句话</span>方片牌可以当【乐不思蜀】用，给别人挂上后，他若判定不是红桃，就跳过出牌阶段。</p>
+            </section>
+            <section class="skill" aria-labelledby="daqiao-skill-1">
+              <h4 id="daqiao-skill-1">流离</h4>
+              <p class="original"><span class="label">原文</span>当你成为【杀】的目标时，你可以弃置一张牌并将此【杀】转移给攻击范围内的一名其他角色（不能是此【杀】的使用者）。</p>
+              <p class="plain"><span class="label">一句话</span>别人用【杀】打你时，可以弃一张手牌或装备牌，把这张【杀】转给你攻击范围内的另一人，但不能转回出杀者。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="luxun" data-pack="standard" aria-labelledby="name-luxun">
+          <figure class="portrait">
+            <img src="./assets/portraits/luxun.jpg" alt="陆逊" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-luxun">陆逊</h3>
+              <p>吴 · 3 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="luxun-skill-0">
+              <h4 id="luxun-skill-0">谦逊</h4>
+              <p class="original"><span class="label">原文</span>锁定技，你不能成为【顺手牵羊】和【乐不思蜀】的目标。</p>
+              <p class="plain"><span class="label">一句话</span>别人不能把你选为【顺手牵羊】或【乐不思蜀】的目标。</p>
+            </section>
+            <section class="skill" aria-labelledby="luxun-skill-1">
+              <h4 id="luxun-skill-1">连营</h4>
+              <p class="original"><span class="label">原文</span>当你失去最后的手牌时，你可以摸一张牌。</p>
+              <p class="plain"><span class="label">一句话</span>手牌一旦全没了，可以马上摸一张，出掉、弃掉或被拿走都算。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="sunshangxiang" data-pack="standard" aria-labelledby="name-sunshangxiang">
+          <figure class="portrait">
+            <img src="./assets/portraits/sunshangxiang.jpg" alt="孙尚香" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-sunshangxiang">孙尚香</h3>
+              <p>吴 · 3 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="sunshangxiang-skill-0">
+              <h4 id="sunshangxiang-skill-0">枭姬</h4>
+              <p class="original"><span class="label">原文</span>当你失去一张装备区内的牌后，你可以摸两张牌。</p>
+              <p class="plain"><span class="label">一句话</span>装备区每失去一张牌，就可以摸两张，换装备、被拆或被别人拿走都算。</p>
+            </section>
+            <section class="skill" aria-labelledby="sunshangxiang-skill-1">
+              <h4 id="sunshangxiang-skill-1">结姻</h4>
+              <p class="original"><span class="label">原文</span>出牌阶段限一次，你可以弃置两张手牌并选择一名已经受伤的男性角色。你与其各回复1点体力。</p>
+              <p class="plain"><span class="label">一句话</span>每个出牌阶段一次，弃两张手牌，找一个受伤的男性角色，你和他各回1点体力。</p>
+            </section>
+          </div>
+        </article>
+      </div>
+      </section>
+
+      <section class="faction faction-qun" id="standard-qun" aria-labelledby="heading-standard-qun">
+      <header class="faction-heading">
+        <h2 id="heading-standard-qun">群</h2>
+        <p>3 名武将</p>
+      </header>
+      <div class="general-list">
+        <article class="general" id="huatuo" data-pack="standard" aria-labelledby="name-huatuo">
+          <figure class="portrait">
+            <img src="./assets/portraits/huatuo.jpg" alt="华佗" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-huatuo">华佗</h3>
+              <p>群 · 3 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="huatuo-skill-0">
+              <h4 id="huatuo-skill-0">青囊</h4>
+              <p class="original"><span class="label">原文</span>出牌阶段限一次，你可以弃置一张手牌并令一名角色回复1点体力。</p>
+              <p class="plain"><span class="label">一句话</span>每个出牌阶段一次，弃一张手牌，就能给受伤的自己或别人回1点体力。</p>
+            </section>
+            <section class="skill" aria-labelledby="huatuo-skill-1">
+              <h4 id="huatuo-skill-1">急救</h4>
+              <p class="original"><span class="label">原文</span>你的回合外，你可以将一张红色牌当做【桃】使用。</p>
+              <p class="plain"><span class="label">一句话</span>你的回合外，红色的手牌或装备牌都可以当【桃】，用来救濒死的人。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="lvbu" data-pack="standard" aria-labelledby="name-lvbu">
+          <figure class="portrait">
+            <img src="./assets/portraits/lvbu.jpg" alt="吕布" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-lvbu">吕布</h3>
+              <p>群 · 4 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="lvbu-skill-0">
+              <h4 id="lvbu-skill-0">无双</h4>
+              <p class="original"><span class="label">原文</span>锁定技，①当你使用【杀】指定一名角色为目标后，其需使用两张【闪】才能抵消；②当你使用【决斗】指定其他角色为目标后，或成为其他角色使用【决斗】的目标后，其每次响应需打出两张【杀】。</p>
+              <p class="plain"><span class="label">一句话</span>别人要出两张【闪】才能躲你的【杀】，和你【决斗】时每次接招也得出两张【杀】。</p>
+            </section>
+          </div>
+        </article>
+        <article class="general" id="diaochan" data-pack="standard" aria-labelledby="name-diaochan">
+          <figure class="portrait">
+            <img src="./assets/portraits/diaochan.jpg" alt="貂蝉" width="110" height="146" loading="lazy">
+            <figcaption>
+              <h3 id="name-diaochan">貂蝉</h3>
+              <p>群 · 3 点体力</p>
+              <p class="pack-name">2008 标准包</p>
+            </figcaption>
+          </figure>
+          <div class="skill-list">
+            <section class="skill" aria-labelledby="diaochan-skill-0">
+              <h4 id="diaochan-skill-0">离间</h4>
+              <p class="original"><span class="label">原文</span>出牌阶段限一次，你可以弃置一张牌，视为一名男性角色对另一名男性角色使用一张【决斗】（不可被【无懈可击】响应）。</p>
+              <p class="plain"><span class="label">一句话</span>每个出牌阶段一次，弃一张手牌或装备牌，让一名男性对另一名男性发起【决斗】，而且这次决斗不能被【无懈可击】取消。</p>
+            </section>
+            <section class="skill" aria-labelledby="diaochan-skill-1">
+              <h4 id="diaochan-skill-1">闭月</h4>
+              <p class="original"><span class="label">原文</span>结束阶段，你可以摸一张牌。</p>
+              <p class="plain"><span class="label">一句话</span>结束阶段可以额外摸一张牌。</p>
+            </section>
+          </div>
+        </article>
+      </div>
+      </section>
+      </div>
+    </section>
+
+    <section class="category-panel" id="category-shenhua" role="tabpanel" aria-labelledby="tab-shenhua" data-category="shenhua">
+      <nav class="faction-nav" aria-label="神话再临·风火林山势力导航">
+        <div class="wrap nav-inner">
+        <a href="#shenhua-wei" class="nav-wei"><span class="faction-name">魏</span><span class="faction-count">8 名</span></a>
+        <a href="#shenhua-shu" class="nav-shu"><span class="faction-name">蜀</span><span class="faction-count">8 名</span></a>
+        <a href="#shenhua-wu" class="nav-wu"><span class="faction-name">吴</span><span class="faction-count">7 名</span></a>
+        <a href="#shenhua-qun" class="nav-qun"><span class="faction-name">群</span><span class="faction-count">9 名</span></a>
+        </div>
+      </nav>
+      <div class="wrap">
+      <section class="faction faction-wei" id="shenhua-wei" aria-labelledby="heading-shenhua-wei">
+      <header class="faction-heading">
+        <h2 id="heading-shenhua-wei">魏</h2>
+        <p>8 名武将</p>
+      </header>
+      <div class="general-list">
         <article class="general" id="old_caoren" data-pack="feng" aria-labelledby="name-old_caoren">
           <figure class="portrait">
             <img src="./assets/portraits/old_caoren.jpg" alt="曹仁" width="110" height="146" loading="lazy">
@@ -338,153 +762,14 @@
           </div>
         </article>
       </div>
-    </section>
+      </section>
 
-    <section class="faction faction-shu" id="shu" aria-labelledby="heading-shu">
+      <section class="faction faction-shu" id="shenhua-shu" aria-labelledby="heading-shenhua-shu">
       <header class="faction-heading">
-        <h2 id="heading-shu">蜀</h2>
-        <p>15 名武将</p>
+        <h2 id="heading-shenhua-shu">蜀</h2>
+        <p>8 名武将</p>
       </header>
       <div class="general-list">
-        <article class="general" id="liubei" data-pack="standard" aria-labelledby="name-liubei">
-          <figure class="portrait">
-            <img src="./assets/portraits/liubei.jpg" alt="刘备" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-liubei">刘备</h3>
-              <p>蜀 · 4 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="liubei-skill-0">
-              <h4 id="liubei-skill-0">仁德</h4>
-              <p class="original"><span class="label">原文</span>出牌阶段，你可以将任意张手牌交给其他角色。当你以此法于一回合内给出第二张牌时，你回复1点体力。</p>
-              <p class="plain"><span class="label">一句话</span>出牌时可以把手牌送给别人，这回合累计送出第二张时回1点体力，之后继续送也不会再回血。</p>
-            </section>
-            <section class="skill" aria-labelledby="liubei-skill-1">
-              <h4 id="liubei-skill-1">激将</h4>
-              <p class="original"><span class="label">原文</span>主公技，当你需要使用或打出【杀】时，你可以令其他蜀势力角色依次选择是否打出一张【杀】。若有角色响应，则你视为使用或打出了此【杀】。</p>
-              <p class="plain"><span class="label">一句话</span>你当主公时，需要【杀】可以请其他蜀势力角色替你出，有人愿意出就算你出了。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="guanyu" data-pack="standard" aria-labelledby="name-guanyu">
-          <figure class="portrait">
-            <img src="./assets/portraits/guanyu.jpg" alt="关羽" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-guanyu">关羽</h3>
-              <p>蜀 · 4 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="guanyu-skill-0">
-              <h4 id="guanyu-skill-0">武圣</h4>
-              <p class="original"><span class="label">原文</span>你可以将一张红色牌当做【杀】使用或打出。</p>
-              <p class="plain"><span class="label">一句话</span>红色的手牌或装备牌，都可以当【杀】使用或打出。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="zhangfei" data-pack="standard" aria-labelledby="name-zhangfei">
-          <figure class="portrait">
-            <img src="./assets/portraits/zhangfei.jpg" alt="张飞" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-zhangfei">张飞</h3>
-              <p>蜀 · 4 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="zhangfei-skill-0">
-              <h4 id="zhangfei-skill-0">咆哮</h4>
-              <p class="original"><span class="label">原文</span>锁定技，出牌阶段，你使用【杀】没有数量限制。</p>
-              <p class="plain"><span class="label">一句话</span>你在出牌阶段用【杀】不限次数，但距离和目标等条件仍要满足。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="zhugeliang" data-pack="standard" aria-labelledby="name-zhugeliang">
-          <figure class="portrait">
-            <img src="./assets/portraits/zhugeliang.jpg" alt="诸葛亮" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-zhugeliang">诸葛亮</h3>
-              <p>蜀 · 3 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="zhugeliang-skill-0">
-              <h4 id="zhugeliang-skill-0">观星</h4>
-              <p class="original"><span class="label">原文</span>准备阶段，你可以观看牌堆顶的X张牌，并将其以任意顺序置于牌堆顶或牌堆底。（X为存活角色数且至多为5）</p>
-              <p class="plain"><span class="label">一句话</span>准备阶段看与存活人数相同、最多5张的牌，自己决定它们的顺序和放在牌堆顶还是底。</p>
-            </section>
-            <section class="skill" aria-labelledby="zhugeliang-skill-1">
-              <h4 id="zhugeliang-skill-1">空城</h4>
-              <p class="original"><span class="label">原文</span>锁定技，当你没有手牌时，你不能成为【杀】或【决斗】的目标。</p>
-              <p class="plain"><span class="label">一句话</span>只要你没有手牌，别人就不能指定你为【杀】或【决斗】的目标。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="zhaoyun" data-pack="standard" aria-labelledby="name-zhaoyun">
-          <figure class="portrait">
-            <img src="./assets/portraits/zhaoyun.jpg" alt="赵云" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-zhaoyun">赵云</h3>
-              <p>蜀 · 4 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="zhaoyun-skill-0">
-              <h4 id="zhaoyun-skill-0">龙胆</h4>
-              <p class="original"><span class="label">原文</span>你可以将【杀】当做【闪】，或将【闪】当做【杀】使用或打出。</p>
-              <p class="plain"><span class="label">一句话</span>手里的【杀】可以当【闪】，手里的【闪】也可以当【杀】。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="machao" data-pack="standard" aria-labelledby="name-machao">
-          <figure class="portrait">
-            <img src="./assets/portraits/machao.jpg" alt="马超" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-machao">马超</h3>
-              <p>蜀 · 4 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="machao-skill-0">
-              <h4 id="machao-skill-0">马术</h4>
-              <p class="original"><span class="label">原文</span>锁定技，你计算与其他角色的距离时-1。</p>
-              <p class="plain"><span class="label">一句话</span>你到其他人的距离自动减1，更容易够到目标。</p>
-            </section>
-            <section class="skill" aria-labelledby="machao-skill-1">
-              <h4 id="machao-skill-1">铁骑</h4>
-              <p class="original"><span class="label">原文</span>当你使用【杀】指定目标后，你可以进行判定。若结果为红色，则此【杀】不可被闪避。</p>
-              <p class="plain"><span class="label">一句话</span>出【杀】指定目标后可以翻牌判定，翻到红色，这个目标就不能用【闪】躲这张【杀】。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="huangyueying" data-pack="standard" aria-labelledby="name-huangyueying">
-          <figure class="portrait">
-            <img src="./assets/portraits/huangyueying.jpg" alt="黄月英" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-huangyueying">黄月英</h3>
-              <p>蜀 · 3 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="huangyueying-skill-0">
-              <h4 id="huangyueying-skill-0">集智</h4>
-              <p class="original"><span class="label">原文</span>当你使用普通锦囊牌时，你可以摸一张牌。</p>
-              <p class="plain"><span class="label">一句话</span>每用一张【过河拆桥】这类普通锦囊，就可以摸一张牌。</p>
-            </section>
-            <section class="skill" aria-labelledby="huangyueying-skill-1">
-              <h4 id="huangyueying-skill-1">奇才</h4>
-              <p class="original"><span class="label">原文</span>锁定技，你使用锦囊牌无距离限制。</p>
-              <p class="plain"><span class="label">一句话</span>用锦囊时不受距离限制，例如【顺手牵羊】也能对远处的人用。</p>
-            </section>
-          </div>
-        </article>
         <article class="general" id="re_huangzhong" data-pack="feng" aria-labelledby="name-re_huangzhong">
           <figure class="portrait">
             <img src="./assets/portraits/re_huangzhong.jpg" alt="黄忠" width="110" height="146" loading="lazy">
@@ -683,175 +968,14 @@
           </div>
         </article>
       </div>
-    </section>
+      </section>
 
-    <section class="faction faction-wu" id="wu" aria-labelledby="heading-wu">
+      <section class="faction faction-wu" id="shenhua-wu" aria-labelledby="heading-shenhua-wu">
       <header class="faction-heading">
-        <h2 id="heading-wu">吴</h2>
-        <p>15 名武将</p>
+        <h2 id="heading-shenhua-wu">吴</h2>
+        <p>7 名武将</p>
       </header>
       <div class="general-list">
-        <article class="general" id="sunquan" data-pack="standard" aria-labelledby="name-sunquan">
-          <figure class="portrait">
-            <img src="./assets/portraits/sunquan.jpg" alt="孙权" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-sunquan">孙权</h3>
-              <p>吴 · 4 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="sunquan-skill-0">
-              <h4 id="sunquan-skill-0">制衡</h4>
-              <p class="original"><span class="label">原文</span>出牌阶段限一次，你可以弃置任意张牌，然后摸等量的牌。</p>
-              <p class="plain"><span class="label">一句话</span>每个出牌阶段一次，弃掉几张手牌或装备牌，就重新摸几张。</p>
-            </section>
-            <section class="skill" aria-labelledby="sunquan-skill-1">
-              <h4 id="sunquan-skill-1">救援</h4>
-              <p class="original"><span class="label">原文</span>主公技，锁定技，其他吴势力角色对你使用的【桃】的回复值+1。</p>
-              <p class="plain"><span class="label">一句话</span>你当主公时，其他吴势力角色用一张【桃】救你，能让你回复2点体力。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="ganning" data-pack="standard" aria-labelledby="name-ganning">
-          <figure class="portrait">
-            <img src="./assets/portraits/ganning.jpg" alt="甘宁" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-ganning">甘宁</h3>
-              <p>吴 · 4 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="ganning-skill-0">
-              <h4 id="ganning-skill-0">奇袭</h4>
-              <p class="original"><span class="label">原文</span>你可以将一张黑色牌当做【过河拆桥】使用。</p>
-              <p class="plain"><span class="label">一句话</span>黑色的手牌或装备牌可以当【过河拆桥】，用来拆别人一张手牌、装备牌或判定区的牌。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="lvmeng" data-pack="standard" aria-labelledby="name-lvmeng">
-          <figure class="portrait">
-            <img src="./assets/portraits/lvmeng.jpg" alt="吕蒙" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-lvmeng">吕蒙</h3>
-              <p>吴 · 4 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="lvmeng-skill-0">
-              <h4 id="lvmeng-skill-0">克己</h4>
-              <p class="original"><span class="label">原文</span>弃牌阶段开始时，若你于本回合的出牌阶段内没有使用或打出过【杀】，则你可以跳过此阶段。</p>
-              <p class="plain"><span class="label">一句话</span>出牌阶段没有用过【杀】，连【决斗】里打出的【杀】也没有，就可以跳过弃牌。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="huanggai" data-pack="standard" aria-labelledby="name-huanggai">
-          <figure class="portrait">
-            <img src="./assets/portraits/huanggai.jpg" alt="黄盖" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-huanggai">黄盖</h3>
-              <p>吴 · 4 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="huanggai-skill-0">
-              <h4 id="huanggai-skill-0">苦肉</h4>
-              <p class="original"><span class="label">原文</span>出牌阶段，你可以失去1点体力，然后摸两张牌。</p>
-              <p class="plain"><span class="label">一句话</span>出牌时可以反复用，每次自己先掉1点体力，再摸两张牌。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="zhouyu" data-pack="standard" aria-labelledby="name-zhouyu">
-          <figure class="portrait">
-            <img src="./assets/portraits/zhouyu.jpg" alt="周瑜" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-zhouyu">周瑜</h3>
-              <p>吴 · 3 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="zhouyu-skill-0">
-              <h4 id="zhouyu-skill-0">英姿</h4>
-              <p class="original"><span class="label">原文</span>摸牌阶段，你可以多摸一张牌。</p>
-              <p class="plain"><span class="label">一句话</span>轮到你摸牌时，可以多摸一张，通常就是摸三张。</p>
-            </section>
-            <section class="skill" aria-labelledby="zhouyu-skill-1">
-              <h4 id="zhouyu-skill-1">反间</h4>
-              <p class="original"><span class="label">原文</span>出牌阶段限一次。你可以令一名角色选择一种花色，然后其获得你的一张手牌。若其以此法选择的花色与其得到的牌花色不同，则你对其造成1点伤害。</p>
-              <p class="plain"><span class="label">一句话</span>每个出牌阶段一次，让别人先猜一种花色，再抽走你一张手牌，猜错就受到1点伤害，牌仍归他。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="daqiao" data-pack="standard" aria-labelledby="name-daqiao">
-          <figure class="portrait">
-            <img src="./assets/portraits/daqiao.jpg" alt="大乔" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-daqiao">大乔</h3>
-              <p>吴 · 3 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="daqiao-skill-0">
-              <h4 id="daqiao-skill-0">国色</h4>
-              <p class="original"><span class="label">原文</span>你可以将一张方片牌当做【乐不思蜀】使用。</p>
-              <p class="plain"><span class="label">一句话</span>方片牌可以当【乐不思蜀】用，给别人挂上后，他若判定不是红桃，就跳过出牌阶段。</p>
-            </section>
-            <section class="skill" aria-labelledby="daqiao-skill-1">
-              <h4 id="daqiao-skill-1">流离</h4>
-              <p class="original"><span class="label">原文</span>当你成为【杀】的目标时，你可以弃置一张牌并将此【杀】转移给攻击范围内的一名其他角色（不能是此【杀】的使用者）。</p>
-              <p class="plain"><span class="label">一句话</span>别人用【杀】打你时，可以弃一张手牌或装备牌，把这张【杀】转给你攻击范围内的另一人，但不能转回出杀者。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="luxun" data-pack="standard" aria-labelledby="name-luxun">
-          <figure class="portrait">
-            <img src="./assets/portraits/luxun.jpg" alt="陆逊" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-luxun">陆逊</h3>
-              <p>吴 · 3 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="luxun-skill-0">
-              <h4 id="luxun-skill-0">谦逊</h4>
-              <p class="original"><span class="label">原文</span>锁定技，你不能成为【顺手牵羊】和【乐不思蜀】的目标。</p>
-              <p class="plain"><span class="label">一句话</span>别人不能把你选为【顺手牵羊】或【乐不思蜀】的目标。</p>
-            </section>
-            <section class="skill" aria-labelledby="luxun-skill-1">
-              <h4 id="luxun-skill-1">连营</h4>
-              <p class="original"><span class="label">原文</span>当你失去最后的手牌时，你可以摸一张牌。</p>
-              <p class="plain"><span class="label">一句话</span>手牌一旦全没了，可以马上摸一张，出掉、弃掉或被拿走都算。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="sunshangxiang" data-pack="standard" aria-labelledby="name-sunshangxiang">
-          <figure class="portrait">
-            <img src="./assets/portraits/sunshangxiang.jpg" alt="孙尚香" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-sunshangxiang">孙尚香</h3>
-              <p>吴 · 3 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="sunshangxiang-skill-0">
-              <h4 id="sunshangxiang-skill-0">枭姬</h4>
-              <p class="original"><span class="label">原文</span>当你失去一张装备区内的牌后，你可以摸两张牌。</p>
-              <p class="plain"><span class="label">一句话</span>装备区每失去一张牌，就可以摸两张，换装备、被拆或被别人拿走都算。</p>
-            </section>
-            <section class="skill" aria-labelledby="sunshangxiang-skill-1">
-              <h4 id="sunshangxiang-skill-1">结姻</h4>
-              <p class="original"><span class="label">原文</span>出牌阶段限一次，你可以弃置两张手牌并选择一名已经受伤的男性角色。你与其各回复1点体力。</p>
-              <p class="plain"><span class="label">一句话</span>每个出牌阶段一次，弃两张手牌，找一个受伤的男性角色，你和他各回1点体力。</p>
-            </section>
-          </div>
-        </article>
         <article class="general" id="old_zhoutai" data-pack="feng" aria-labelledby="name-old_zhoutai">
           <figure class="portrait">
             <img src="./assets/portraits/old_zhoutai.jpg" alt="周泰" width="110" height="146" loading="lazy">
@@ -1007,75 +1131,14 @@
           </div>
         </article>
       </div>
-    </section>
+      </section>
 
-    <section class="faction faction-qun" id="qun" aria-labelledby="heading-qun">
+      <section class="faction faction-qun" id="shenhua-qun" aria-labelledby="heading-shenhua-qun">
       <header class="faction-heading">
-        <h2 id="heading-qun">群</h2>
-        <p>12 名武将</p>
+        <h2 id="heading-shenhua-qun">群</h2>
+        <p>9 名武将</p>
       </header>
       <div class="general-list">
-        <article class="general" id="huatuo" data-pack="standard" aria-labelledby="name-huatuo">
-          <figure class="portrait">
-            <img src="./assets/portraits/huatuo.jpg" alt="华佗" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-huatuo">华佗</h3>
-              <p>群 · 3 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="huatuo-skill-0">
-              <h4 id="huatuo-skill-0">青囊</h4>
-              <p class="original"><span class="label">原文</span>出牌阶段限一次，你可以弃置一张手牌并令一名角色回复1点体力。</p>
-              <p class="plain"><span class="label">一句话</span>每个出牌阶段一次，弃一张手牌，就能给受伤的自己或别人回1点体力。</p>
-            </section>
-            <section class="skill" aria-labelledby="huatuo-skill-1">
-              <h4 id="huatuo-skill-1">急救</h4>
-              <p class="original"><span class="label">原文</span>你的回合外，你可以将一张红色牌当做【桃】使用。</p>
-              <p class="plain"><span class="label">一句话</span>你的回合外，红色的手牌或装备牌都可以当【桃】，用来救濒死的人。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="lvbu" data-pack="standard" aria-labelledby="name-lvbu">
-          <figure class="portrait">
-            <img src="./assets/portraits/lvbu.jpg" alt="吕布" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-lvbu">吕布</h3>
-              <p>群 · 4 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="lvbu-skill-0">
-              <h4 id="lvbu-skill-0">无双</h4>
-              <p class="original"><span class="label">原文</span>锁定技，①当你使用【杀】指定一名角色为目标后，其需使用两张【闪】才能抵消；②当你使用【决斗】指定其他角色为目标后，或成为其他角色使用【决斗】的目标后，其每次响应需打出两张【杀】。</p>
-              <p class="plain"><span class="label">一句话</span>别人要出两张【闪】才能躲你的【杀】，和你【决斗】时每次接招也得出两张【杀】。</p>
-            </section>
-          </div>
-        </article>
-        <article class="general" id="diaochan" data-pack="standard" aria-labelledby="name-diaochan">
-          <figure class="portrait">
-            <img src="./assets/portraits/diaochan.jpg" alt="貂蝉" width="110" height="146" loading="lazy">
-            <figcaption>
-              <h3 id="name-diaochan">貂蝉</h3>
-              <p>群 · 3 点体力</p>
-              <p class="pack-name">2008 标准包</p>
-            </figcaption>
-          </figure>
-          <div class="skill-list">
-            <section class="skill" aria-labelledby="diaochan-skill-0">
-              <h4 id="diaochan-skill-0">离间</h4>
-              <p class="original"><span class="label">原文</span>出牌阶段限一次，你可以弃置一张牌，视为一名男性角色对另一名男性角色使用一张【决斗】（不可被【无懈可击】响应）。</p>
-              <p class="plain"><span class="label">一句话</span>每个出牌阶段一次，弃一张手牌或装备牌，让一名男性对另一名男性发起【决斗】，而且这次决斗不能被【无懈可击】取消。</p>
-            </section>
-            <section class="skill" aria-labelledby="diaochan-skill-1">
-              <h4 id="diaochan-skill-1">闭月</h4>
-              <p class="original"><span class="label">原文</span>结束阶段，你可以摸一张牌。</p>
-              <p class="plain"><span class="label">一句话</span>结束阶段可以额外摸一张牌。</p>
-            </section>
-          </div>
-        </article>
         <article class="general" id="sp_zhangjiao" data-pack="feng" aria-labelledby="name-sp_zhangjiao">
           <figure class="portrait">
             <img src="./assets/portraits/sp_zhangjiao.jpg" alt="张角" width="110" height="146" loading="lazy">
@@ -1291,9 +1354,11 @@
           </div>
         </article>
       </div>
+      </section>
+      </div>
     </section>
 
-    <aside class="glossary" aria-labelledby="glossary-title">
+    <aside class="glossary wrap" aria-labelledby="glossary-title">
       <h2 id="glossary-title">几个常见说法</h2>
       <dl>
         <div><dt>判定</dt><dd>翻开牌堆顶一张牌，按这张牌的花色、颜色等决定结果。</dd></div>
