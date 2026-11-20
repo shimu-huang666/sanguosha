@@ -1456,7 +1456,7 @@ class Game {
       ui.pause.show();
     }
     if (
-      _status.connectMode && _status.gameStarted && !_status.over && !game.observe &&
+      _status.connectMode && (_status.gameStarted || lib.configOL?.gameStarted) && !_status.over && !game.observe &&
       (game.online ? game.onlinezhu : !window.isNonameServer)
     ) {
       ui.discussionTime ??= ui.create.system("讨论延时", game.toggleDiscussionTime);
