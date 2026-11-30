@@ -405,7 +405,12 @@ function createServer(options = {}) {
     start() {
       if (wss) return Promise.resolve();
       return new Promise((resolve2, reject) => {
-        const server2 = new import_ws.WebSocketServer({ port: port2 });
+        const server2 = new import_ws.WebSocketServer({
+          port: port2,
+          perMessageDeflate: {
+            threshold: 1024
+          }
+        });
         const handleError = (error) => {
           server2.off("listening", handleListening);
           server2.off("connection", handleConnection);

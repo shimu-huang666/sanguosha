@@ -420,7 +420,12 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			if (wss) return Promise.resolve();
 
 			return new Promise<void>((resolve, reject) => {
-				const server = new WebSocketServer({ port });
+				const server = new WebSocketServer({
+					port,
+					perMessageDeflate: {
+						threshold: 1024,
+					},
+				});
 
 				const handleError = (error: Error) => {
 					server.off("listening", handleListening);
