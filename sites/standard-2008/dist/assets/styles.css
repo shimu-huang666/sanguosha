@@ -7,6 +7,8 @@
   --shu: #507448;
   --wu: #a04e3d;
   --qun: #79637c;
+  --category-bar-height: 74px;
+  --faction-bar-height: 62px;
 }
 
 * {
@@ -90,10 +92,67 @@ a:focus-visible {
 
 .faction-nav {
   position: sticky;
-  top: 0;
+  top: var(--category-bar-height);
   z-index: 10;
   border-block: 1px solid var(--rule);
   background: #fff;
+}
+
+.category-switcher {
+  position: sticky;
+  top: 0;
+  z-index: 11;
+  height: var(--category-bar-height);
+  border-block: 1px solid var(--rule);
+  background: #fff;
+}
+
+.category-tabs {
+  display: flex;
+  height: calc(var(--category-bar-height) - 2px);
+  gap: 24px;
+}
+
+.category-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  padding: 6px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.category-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+}
+
+.category-tabs button:focus-visible {
+  outline: 2px solid var(--wei);
+  outline-offset: -4px;
+}
+
+.category-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.category-size {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.category-panel {
+  scroll-margin-top: var(--category-bar-height);
 }
 
 .nav-inner {
@@ -138,7 +197,7 @@ a:focus-visible {
 
 .faction {
   margin-top: 36px;
-  scroll-margin-top: 82px;
+  scroll-margin-top: calc(var(--category-bar-height) + var(--faction-bar-height) + 18px);
 }
 
 .faction-heading {
@@ -168,7 +227,7 @@ a:focus-visible {
   gap: 28px;
   padding-block: 26px;
   border-bottom: 1px solid var(--rule);
-  scroll-margin-top: 82px;
+  scroll-margin-top: calc(var(--category-bar-height) + var(--faction-bar-height) + 18px);
 }
 
 .portrait {
@@ -198,8 +257,59 @@ a:focus-visible {
   font-size: 13px;
 }
 
+.portrait .pack-name {
+  margin-top: 8px;
+  color: var(--faction);
+  font-size: 12px;
+}
+
+.portrait .alias {
+  font-size: 12px;
+}
+
 .skill + .skill {
   margin-top: 22px;
+}
+
+.mode-note,
+.card-group > p,
+.card-type {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.comparison {
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  font-size: 14px;
+}
+
+.comparison p,
+.card-type {
+  margin: 0;
+}
+
+.comparison[data-status="changed"] {
+  border-left: 3px solid #a66a25;
+}
+
+.rule-note {
+  margin: 5px 0;
+  color: #774a1e;
+  font-size: 13px;
+}
+
+.card-section {
+  --faction: #66503d;
+}
+
+.card-group > h3 {
+  margin: 24px 0 0;
+}
+
+.game-card .original {
+  white-space: pre-line;
 }
 
 .skill h4 {
@@ -235,6 +345,32 @@ a:focus-visible {
 
 .plain .label {
   color: var(--faction);
+}
+
+.granted-skill {
+  margin-top: 10px;
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.granted-skill summary {
+  min-height: 40px;
+  padding-block: 7px;
+  cursor: pointer;
+}
+
+.granted-skill summary:focus-visible {
+  outline: 2px solid var(--faction);
+  outline-offset: 3px;
+}
+
+.granted-skill[open] {
+  padding-bottom: 6px;
+}
+
+.granted-skill .plain {
+  font-size: 14px;
 }
 
 .glossary {
@@ -284,6 +420,10 @@ a:focus-visible {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --faction-bar-height: 56px;
+  }
+
   .wrap {
     width: calc(100% - 28px);
   }
@@ -307,6 +447,19 @@ a:focus-visible {
     gap: 0;
   }
 
+  .category-tabs {
+    gap: 0;
+  }
+
+  .category-tabs button {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .category-name {
+    font-size: 14px;
+  }
+
   .nav-inner a {
     flex: 1;
     gap: 7px;
@@ -324,14 +477,14 @@ a:focus-visible {
 
   .faction {
     margin-top: 26px;
-    scroll-margin-top: 72px;
+    scroll-margin-top: calc(var(--category-bar-height) + var(--faction-bar-height) + 18px);
   }
 
   .general {
     grid-template-columns: 84px minmax(0, 1fr);
     gap: 14px;
     padding-block: 20px;
-    scroll-margin-top: 72px;
+    scroll-margin-top: calc(var(--category-bar-height) + var(--faction-bar-height) + 18px);
   }
 
   .portrait img {

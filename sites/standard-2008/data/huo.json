@@ -1,0 +1,181 @@
+[
+  {
+    "id": "dianwei",
+    "name": "典韦",
+    "group": "wei",
+    "hp": 4,
+    "pack": "huo",
+    "portrait": "dianwei.jpg",
+    "skills": [
+      {
+        "id": "qiangxix",
+        "name": "强袭",
+        "original": "出牌阶段限两次，你可以失去1点体力或弃置一张武器牌，然后对一名本阶段内未成为过〖强袭〗的目标的其他角色造成1点伤害。",
+        "plain": "每个出牌阶段能用两次，每次掉1血或弃1张武器，直接让另一人受1点伤害，但同一阶段不能重复打同一人。",
+        "source": "character/shenhua.js#qiangxix_info"
+      }
+    ]
+  },
+  {
+    "id": "xunyu",
+    "name": "荀彧",
+    "group": "wei",
+    "hp": 3,
+    "pack": "huo",
+    "portrait": "xunyu.jpg",
+    "skills": [
+      {
+        "id": "quhu",
+        "name": "驱虎",
+        "original": "出牌阶段限一次，你可以与一名体力值大于你的角色拼点，若你赢，则该角色对其攻击范围内另一名由你指定的角色造成1点伤害。若你没赢，该角色对你造成1点伤害。",
+        "plain": "每个出牌阶段一次，和比你血多的人拼点，赢了让他打你指定的、在他攻击范围内的另一人1点伤害，没赢就由他打你1点。",
+        "source": "character/shenhua.js#quhu_info"
+      },
+      {
+        "id": "jieming",
+        "name": "节命",
+        "original": "当你受到1点伤害后，你可令一名角色将手牌摸至X张（X为其体力上限且至多为5）。",
+        "plain": "每受到1点伤害，可以让自己或别人把手牌补到其体力上限的张数，最多补到5张。",
+        "source": "character/shenhua.js#jieming_info"
+      }
+    ]
+  },
+  {
+    "id": "pangtong",
+    "name": "庞统",
+    "group": "shu",
+    "hp": 3,
+    "pack": "huo",
+    "portrait": "pangtong.jpg",
+    "skills": [
+      {
+        "id": "lianhuan",
+        "name": "连环",
+        "original": "你可以将♣手牌当作【铁索连环】使用或重铸。",
+        "plain": "梅花手牌可以当【铁索连环】使用，也可以重铸，弃掉它再摸一张。",
+        "source": "character/shenhua.js#lianhuan_info"
+      },
+      {
+        "id": "oldniepan",
+        "name": "涅槃",
+        "original": "限定技，当你处于濒死状态时，你可以弃置你区域内的所有牌并复原你的武将牌，然后摸三张牌并将体力回复至3点。",
+        "plain": "一局限一次，濒死时可以丢掉自己区域内所有牌、解除横置和翻面，再摸3张牌并把体力回到3点。",
+        "source": "character/shenhua.js#oldniepan_info"
+      }
+    ]
+  },
+  {
+    "id": "sp_zhugeliang",
+    "name": "卧龙",
+    "group": "shu",
+    "hp": 3,
+    "pack": "huo",
+    "portrait": "sp_zhugeliang.jpg",
+    "skills": [
+      {
+        "id": "bazhen",
+        "name": "八阵",
+        "original": "锁定技，若你的防具栏内没有牌且没有被废除，则你视为装备着【八卦阵】。",
+        "plain": "防具栏空着且没有被废除时，自带【八卦阵】效果，需要【闪】时可以判定，红色就相当于出了一张【闪】。",
+        "source": "character/shenhua.js#bazhen_info"
+      },
+      {
+        "id": "huoji",
+        "name": "火计",
+        "original": "你可以将一张红色手牌当作【火攻】使用。",
+        "plain": "红色手牌可以当【火攻】，让对方展示一张手牌，再由你弃同花色手牌来造成1点火焰伤害。",
+        "source": "character/shenhua.js#huoji_info"
+      },
+      {
+        "id": "kanpo",
+        "name": "看破",
+        "original": "你可以将你的任意一张黑色手牌当做【无懈可击】使用。",
+        "plain": "黑色手牌可以当【无懈可击】，抵消一张锦囊对某个目标的一次效果。",
+        "source": "character/shenhua.js#kanpo_info"
+      }
+    ],
+    "alias": "诸葛亮"
+  },
+  {
+    "id": "taishici",
+    "name": "太史慈",
+    "group": "wu",
+    "hp": 4,
+    "pack": "huo",
+    "portrait": "taishici.jpg",
+    "skills": [
+      {
+        "id": "tianyi",
+        "name": "天义",
+        "original": "出牌阶段限一次，你可以和一名其他角色拼点。若你赢，你获得以下技能效果直到回合结束：你使用【杀】没有距离限制；可额外使用一张【杀】；使用【杀】时可额外指定一个目标。若你没赢，你不能使用【杀】直到回合结束。",
+        "plain": "每个出牌阶段一次，和人拼点，赢了本回合【杀】不限距离、可多用一张且每张多选一人，没赢则本回合不能使用【杀】。",
+        "source": "character/shenhua.js#tianyi_info"
+      }
+    ]
+  },
+  {
+    "id": "yanwen",
+    "name": "颜良文丑",
+    "group": "qun",
+    "hp": 4,
+    "pack": "huo",
+    "portrait": "yanwen.jpg",
+    "skills": [
+      {
+        "id": "shuangxiong",
+        "name": "双雄",
+        "original": "摸牌阶段，你可以改为进行一次判定：你获得此判定牌，且你可以于此回合内将任意一张与此判定牌不同颜色的手牌当做【决斗】使用。",
+        "plain": "摸牌时可以改为翻一张判定牌并拿走，本回合另一种颜色的手牌都能当【决斗】使用。",
+        "source": "character/shenhua.js#shuangxiong_info"
+      }
+    ]
+  },
+  {
+    "id": "re_yuanshao",
+    "name": "袁绍",
+    "group": "qun",
+    "hp": 4,
+    "pack": "huo",
+    "portrait": "re_yuanshao.jpg",
+    "skills": [
+      {
+        "id": "luanji",
+        "name": "乱击",
+        "original": "出牌阶段，你可以将任意两张相同花色的手牌当做【万箭齐发】使用。",
+        "plain": "出牌时，两张相同花色的手牌就能当一张【万箭齐发】使用。",
+        "source": "character/shenhua.js#luanji_info"
+      },
+      {
+        "id": "xueyi",
+        "name": "血裔",
+        "original": "主公技，锁定技，场上每有一名其他群雄角色存活，你的手牌上限便+2。",
+        "plain": "你当主公时，每有一名其他群势力角色存活，你的手牌上限就加2。",
+        "source": "character/shenhua.js#xueyi_info"
+      }
+    ]
+  },
+  {
+    "id": "re_pangde",
+    "name": "庞德",
+    "group": "qun",
+    "hp": 4,
+    "pack": "huo",
+    "portrait": "re_pangde.jpg",
+    "skills": [
+      {
+        "id": "mashu",
+        "name": "马术",
+        "original": "锁定技，你计算与其他角色的距离时-1。",
+        "plain": "你到其他人的距离自动减1，更容易够到目标。",
+        "source": "character/standard.js#mashu_info"
+      },
+      {
+        "id": "jianchu",
+        "name": "鞬出",
+        "original": "当你使用【杀】指定一名角色为目标后，你可以弃置其一张牌，若以此法弃置的牌为装备牌，此【杀】不可被【闪】响应，若不为装备牌，该角色获得此【杀】。",
+        "plain": "你用【杀】指定目标后可拆他1张牌，拆到装备则他不能用【闪】，否则他拿走这张【杀】，攻击继续结算。",
+        "source": "character/shenhua.js#jianchu_info"
+      }
+    ]
+  }
+]
