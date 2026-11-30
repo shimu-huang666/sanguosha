@@ -12499,17 +12499,26 @@ class Library {
         _status.enteringroom = false;
         ui.create.connecting(true);
       },
-      roomsettingssaved: function(result) {
+      roomsettings: function(snapshot) {
+        game.applyCloudRoomSettings(snapshot);
+      },
+      roomsettingssaved: function(result, revision) {
+        if (result === "ok" && typeof revision === "number") {
+          game.saveConfig("cloud_room_settings_rev", revision);
+        }
         const message = {
-          ok: "已保存到云端，新建房间将使用这些设置",
+          ok: "已保存到云端，其他设备进入大厅将自动加载这些设置",
           forbidden: "请回到联机大厅后保存设置",
           invalid: "联机设置格式无效，云端设置未更新",
           storage: "大厅保存失败，云端设置未更新"
         };
         alert(message[result] || "大厅保存失败");
       },
-      roomlist: function(list, events, clients, wsid, canSaveRoomSettings) {
+      roomlist: function(list, events, clients, wsid, canSaveRoomSettings, cloudRoomSettings) {
         game.ws.canSaveRoomSettings = canSaveRoomSettings === true;
+        if (cloudRoomSettings) {
+          game.applyCloudRoomSettings(cloudRoomSettings);
+        }
         game.send("server", "key", [game.onlineKey, lib.version]);
         game.online = true;
         game.onlinehall = true;
@@ -12636,7 +12645,7 @@ class Library {
               ui.create.connecting();
               if (game.roomId == game.onlineKey) {
                 const mode = lib.configOL.mode || lib.config.connect_mode;
-                game.send("server", "create", game.roomId, get.connectNickname(), lib.config.connect_avatar, null, mode, 1);
+                game.send("server", "create", game.roomId, get.connectNickname(), lib.config.connect_avatar, null, mode, 2);
               } else {
                 game.send("server", "enter", game.roomId, get.connectNickname(), lib.config.connect_avatar);
               }

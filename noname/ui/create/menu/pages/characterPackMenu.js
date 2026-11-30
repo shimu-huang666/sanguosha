@@ -1,4 +1,4 @@
-import { menux, menuxpages, updateActive, setUpdateActive, createConfig } from "../index.js";
+import { menux, menuxpages, updateActive, setUpdateActive, menuUpdates, createConfig } from "../index.js";
 import "../../../../../noname.js";
 import { game } from "../../../../game/index.js";
 import { lib } from "../../../../library/index.js";
@@ -82,6 +82,9 @@ const characterPackMenu = function(connectMenu) {
             if (node.link) {
               node.link.firstChild.classList.remove("on");
             }
+          }
+          if (node.forbidaiToggle) {
+            node.forbidaiToggle.classList.toggle("on", Boolean(lib.config[`forbidai_user_${node.mode}`]));
           }
         } else {
           if (lib.config.characters.includes(node.mode)) {
@@ -187,6 +190,7 @@ const characterPackMenu = function(connectMenu) {
           game.saveConfig(`forbidai_user_${mode}`, bool);
         }
       });
+      node.forbidaiToggle = cfgnodeAI;
       if (!mode.startsWith("mode_")) {
         cfgnodeAI.style.marginTop = "0px";
         page.appendChild(cfgnode);
@@ -466,6 +470,12 @@ const characterPackMenu = function(connectMenu) {
     node2.style.marginTop = "2px";
   }
   updateNodes();
+  if (connectMenu) {
+    menuUpdates.push(() => {
+      updateNodes();
+      updateActive();
+    });
+  }
   return function(packName) {
     if ([...start.firstChild.children].map((node) => node.mode).includes(packName)) {
       return;

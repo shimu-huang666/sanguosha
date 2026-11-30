@@ -1,4 +1,4 @@
-import { menux, menuxpages, updateActiveCard, setUpdateActiveCard, createConfig, clickToggle } from "../index.js";
+import { menux, menuxpages, menuUpdates, updateActiveCard, setUpdateActiveCard, createConfig, clickToggle } from "../index.js";
 import "../../../../../noname.js";
 import { lib } from "../../../../library/index.js";
 import { game } from "../../../../game/index.js";
@@ -644,6 +644,12 @@ const cardPackMenu = function(connectMenu) {
     node2.style.marginTop = "2px";
   }
   updateNodes();
+  if (connectMenu) {
+    menuUpdates.push(() => {
+      updateNodes();
+      updateActiveCard();
+    });
+  }
   return function(packName) {
     if ([...start.firstChild.children].map((node) => node.mode).includes(packName)) {
       return;

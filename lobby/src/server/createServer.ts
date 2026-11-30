@@ -155,9 +155,14 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			if (typeof key !== "string" || client.onlineKey !== key) return;
 
 			const settings = roomSettings.get(mode);
+			const useServerSettings = cloudSettingsVersion === 1;
 			if (roomSettings.isConfigured) {
-				if (cloudSettingsVersion !== 1) return util.sendl(client, "enterroomfailed", "cloud-client-outdated");
-				if (!settings) return util.sendl(client, "enterroomfailed", "cloud-mode-missing");
+				if (cloudSettingsVersion !== 1 && cloudSettingsVersion !== 2) {
+					return util.sendl(client, "enterroomfailed", "cloud-client-outdated");
+				}
+				if (useServerSettings && !settings) {
+					return util.sendl(client, "enterroomfailed", "cloud-mode-missing");
+				}
 			}
 
 			client.nickname = util.nickname(nickname);
@@ -169,7 +174,7 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			client.room = room;
 			delete client.status;
 
-			if (settings) {
+			if (useServerSettings && settings) {
 				util.sendl(client, "createroom", key, settings, mode, true);
 			} else {
 				util.sendl(client, "createroom", key);
@@ -183,7 +188,16 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			}
 			// Older clients send a credential before the settings.
 			const config = typeof settings === "string" ? legacySettings : settings;
-			util.sendl(client, "roomsettingssaved", roomSettings.save(config));
+			const result = roomSettings.save(config);
+			if (result.status !== "ok") {
+				return util.sendl(client, "roomsettingssaved", result.status);
+			}
+			util.sendl(client, "roomsettingssaved", "ok", result.snapshot.revision);
+			clients.forEach(c => {
+				if (!c.room && c !== client) {
+					util.sendl(c, "roomsettings", result.snapshot);
+				}
+			});
 		},
 
 		enter(client: Client, key: string, nickname: string, avatar: string) {
@@ -326,7 +340,7 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			setTimeout(() => client.close(), 500);
 		}, 2000);
 
-		util.sendl(client, "roomlist", util.buildRoomList(), util.checkEvents(), util.buildClientList(), client.wsid, true);
+		util.sendl(client, "roomlist", util.buildRoomList(), util.checkEvents(), util.buildClientList(), client.wsid, true, roomSettings.snapshot());
 
 		// heartbeat
 		client.heartbeat = setInterval(() => {

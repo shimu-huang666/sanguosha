@@ -7457,6 +7457,17 @@ ${error}`);
     }
     return promise;
   }
+  getConnectForbidai() {
+    const forbidai = new Set([...lib.baseForbidai, ...(lib.config.forbidai_user || [])]);
+    for (const pack of lib.connectCharacterPack) {
+      if (lib.config["forbidai_user_" + pack]) {
+        for (const name of Object.keys(lib.characterPack[pack] || {})) {
+          forbidai.add(name);
+        }
+      }
+    }
+    return [...forbidai];
+  }
   getRoomConfig(mode) {
     const options = lib.mode[mode].connect;
     const config = {
@@ -7464,7 +7475,8 @@ ${error}`);
       characterPack: lib.connectCharacterPack.filter(pack => !lib.config.connect_characters.includes(pack)),
       cardPack: lib.connectCardPack.filter(pack => !lib.config.connect_cards.includes(pack)),
       banned: lib.config["connect_" + mode + "_banned"] || [],
-      bannedcards: lib.config["connect_" + mode + "_bannedcards"] || []
+      bannedcards: lib.config["connect_" + mode + "_bannedcards"] || [],
+      forbidai: this.getConnectForbidai()
     };
     for (const key in options) {
       if (key !== "update") {
@@ -7472,6 +7484,88 @@ ${error}`);
       }
     }
     return config;
+  }
+  applyCloudRoomSettings(snapshot) {
+    if (!snapshot || typeof snapshot !== "object" || typeof snapshot.revision !== "number" || !snapshot.settings || typeof snapshot.settings !== "object") {
+      return false;
+    }
+    if (lib.config.cloud_room_settings_rev === snapshot.revision) {
+      return false;
+    }
+
+    const commonRoomKeys = ["connect_choose_timeout", "connect_observe", "connect_observe_handcard", "connect_mount_combine"];
+    let sharedSample = null;
+
+    for (const [mode, cfg] of Object.entries(snapshot.settings)) {
+      if (!cfg || typeof cfg !== "object" || !lib.mode[mode]?.connect) {
+        continue;
+      }
+      if (!sharedSample) {
+        sharedSample = cfg;
+      }
+
+      const modeKeys = new Set([...Object.keys(lib.mode[mode].connect), ...commonRoomKeys]);
+      for (const key of modeKeys) {
+        if (key === "update" || !key.startsWith("connect_")) {
+          continue;
+        }
+        const shortKey = key.slice(8);
+        if (Object.hasOwn(cfg, shortKey)) {
+          game.saveConfig(key, get.copy(cfg[shortKey]), mode);
+        }
+      }
+
+      if (Array.isArray(cfg.banned)) {
+        game.saveConfig("connect_" + mode + "_banned", cfg.banned.slice());
+      }
+      if (Array.isArray(cfg.bannedcards)) {
+        game.saveConfig("connect_" + mode + "_bannedcards", cfg.bannedcards.slice());
+      }
+      if (mode === "doudizhu" && Object.hasOwn(cfg, "character_online")) {
+        game.saveConfig("character_online", cfg.character_online === null ? void 0 : get.copy(cfg.character_online), "doudizhu");
+      }
+    }
+
+    if (sharedSample) {
+      if (Array.isArray(sharedSample.characterPack)) {
+        const enabled = new Set(sharedSample.characterPack);
+        const disabled = lib.connectCharacterPack.filter(pack => !enabled.has(pack));
+        game.saveConfig("connect_characters", disabled);
+      }
+      if (Array.isArray(sharedSample.cardPack)) {
+        const enabled = new Set(sharedSample.cardPack);
+        const disabled = lib.connectCardPack.filter(pack => !enabled.has(pack));
+        game.saveConfig("connect_cards", disabled);
+      }
+      if (Array.isArray(sharedSample.zhinang_tricks)) {
+        game.saveConfig("connect_zhinang_tricks", sharedSample.zhinang_tricks.slice());
+      }
+      if (Array.isArray(sharedSample.forbidai)) {
+        const cloudForbidai = new Set(sharedSample.forbidai);
+        const baseForbidai = new Set(lib.baseForbidai || []);
+        const coveredByPack = new Set();
+        for (const pack of lib.connectCharacterPack) {
+          const names = Object.keys(lib.characterPack[pack] || {});
+          const packAllForbidden = names.length > 0 && names.every(name => cloudForbidai.has(name)) && names.some(name => !baseForbidai.has(name));
+          game.saveConfig("forbidai_user_" + pack, packAllForbidden);
+          if (packAllForbidden) {
+            for (const name of names) {
+              coveredByPack.add(name);
+            }
+          }
+        }
+        const userForbidai = sharedSample.forbidai.filter(name => !baseForbidai.has(name) && !coveredByPack.has(name));
+        game.saveConfig("forbidai_user", userForbidai);
+        if (Array.isArray(lib.config.forbidai)) {
+          lib.config.forbidai.length = 0;
+          lib.config.forbidai.push(...sharedSample.forbidai);
+        }
+      }
+    }
+
+    game.saveConfig("cloud_room_settings_rev", snapshot.revision);
+    ui.syncConnectMenu?.();
+    return true;
   }
   /**
    * @param { string } name

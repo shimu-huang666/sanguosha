@@ -48,7 +48,12 @@ const startMenu = function(connectMenu) {
 
     menuUpdates.push(() => {
       roomConfigChanges = null;
-      if (!_status.waitingForPlayer || !lib.configOL.roomSettingsFromCloud) return;
+      if (!_status.waitingForPlayer || !lib.configOL.roomSettingsFromCloud) {
+        for (const modeNode of start.firstChild.childNodes) {
+          modeNode.loadLocalConfig?.();
+        }
+        return;
+      }
 
       const activeMode = start.firstChild.querySelector(".active");
       if (!activeMode) return;
@@ -113,7 +118,7 @@ const startMenu = function(connectMenu) {
           if (_status.enteringroomserver) {
             game.saveConfig("connect_mode", mode);
           }
-          game.send("server", "create", game.onlineKey, get.connectNickname(), lib.config.connect_avatar, legacyConfig, mode, 1);
+          game.send("server", "create", game.onlineKey, get.connectNickname(), lib.config.connect_avatar, legacyConfig, mode, 2);
         } else {
           localStorage.setItem(lib.configprefix + "directstart", true);
           game.saveConfig("directstartmode", active2.mode);
@@ -199,16 +204,8 @@ const startMenu = function(connectMenu) {
         const saveSettings = ui.create.div(".config.pointerspan", "<span>保存联机设置到云端</span>", page, function() {
           if (game.ws?.readyState !== WebSocket.OPEN || !_status.creatingroom) return;
 
-          const forbidai = new Set([...lib.baseForbidai, ...lib.config.forbidai_user]);
-          for (const pack of lib.connectCharacterPack) {
-            if (lib.config["forbidai_user_" + pack]) {
-              for (const name of Object.keys(lib.characterPack[pack])) forbidai.add(name);
-            }
-          }
-
-          const aiBans = [...forbidai];
           const settings = Object.fromEntries(
-            Object.keys(lib.mode).filter(mode => lib.mode[mode].connect).map(mode => [mode, { ...game.getRoomConfig(mode), forbidai: aiBans }])
+            Object.keys(lib.mode).filter(mode => lib.mode[mode].connect).map(mode => [mode, game.getRoomConfig(mode)])
           );
           if (settings.doudizhu) {
             settings.doudizhu.character_online = get.config("character_online", "doudizhu") ?? null;
@@ -375,11 +372,15 @@ const startMenu = function(connectMenu) {
         }
       }
       if (connectMenu) {
-        node.loadRoomConfig = () => {
-          config = {};
+        const applyDisplay = (source, isRoomConfig) => {
+          config = isRoomConfig ? {} : (lib.config.mode_config[mode] || {});
           for (const [key, field] of Object.entries(map)) {
-            const value = lib.configOL[key.slice(8)] ?? infoconfig[key].init;
-            config[key] = value;
+            const value = isRoomConfig
+              ? (lib.configOL[key.slice(8)] ?? infoconfig[key].init)
+              : (key in source ? source[key] : infoconfig[key].init);
+            if (isRoomConfig) {
+              config[key] = value;
+            }
             const { choosing, config: definition } = field._link;
             if (choosing) {
               field._link.current = value;
@@ -393,6 +394,8 @@ const startMenu = function(connectMenu) {
           node.update?.();
           updateConnectDisplayMap();
         };
+        node.loadRoomConfig = () => applyDisplay(lib.configOL, true);
+        node.loadLocalConfig = () => applyDisplay(lib.config.mode_config[mode] || {}, false);
         connectDisplayMap.connect_player_number = map.connect_player_number;
         connectDisplayMap.connect_versus_mode = map.connect_versus_mode;
         updateConnectDisplayMap();

@@ -42,14 +42,20 @@ function isRoomSettings(value) {
 function openRoomSettings() {
   const file = (0, import_node_path.resolve)(process.env.NONAME_ROOM_SETTINGS_FILE || "room-settings.json");
   let settings;
+  let revision = 0;
   try {
     const saved = (0, import_node_fs.readFileSync)(file);
     if (saved.byteLength > maxFileSize) throw new Error("Room settings file is too large: " + file);
     const parsed = JSON.parse(saved.toString("utf8"));
-    if (!isRoomSettings(parsed)) {
+    if (isRecord(parsed) && typeof parsed.revision === "number" && Number.isSafeInteger(parsed.revision) && parsed.revision > 0 && isRoomSettings(parsed.settings)) {
+      settings = parsed.settings;
+      revision = parsed.revision;
+    } else if (isRoomSettings(parsed)) {
+      settings = parsed;
+      revision = Math.max(1, Math.floor((0, import_node_fs.statSync)(file).mtimeMs));
+    } else {
       throw new Error("Invalid room settings file: " + file);
     }
-    settings = parsed;
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
@@ -60,19 +66,28 @@ function openRoomSettings() {
     get(mode) {
       return typeof mode === "string" && settings && Object.hasOwn(settings, mode) ? settings[mode] : void 0;
     },
+    snapshot() {
+      return settings ? { revision, settings } : null;
+    },
     save(value) {
-      const data = JSON.stringify(value);
-      if (!data || Buffer.byteLength(data) > maxFileSize || !isRoomSettings(value)) {
-        return "invalid";
+      if (!isRoomSettings(value)) {
+        return { status: "invalid" };
+      }
+      const nextRevision = Math.max(Date.now(), revision + 1);
+      const nextSnapshot = { revision: nextRevision, settings: value };
+      const data = JSON.stringify(nextSnapshot);
+      if (!data || Buffer.byteLength(data) > maxFileSize) {
+        return { status: "invalid" };
       }
       try {
         (0, import_node_fs.writeFileSync)(file + ".tmp", data, { mode: 384 });
         (0, import_node_fs.renameSync)(file + ".tmp", file);
         settings = value;
-        return "ok";
+        revision = nextRevision;
+        return { status: "ok", snapshot: nextSnapshot };
       } catch (error) {
         console.error("Unable to save room settings:", error);
-        return "storage";
+        return { status: "storage" };
       }
     }
   };
@@ -173,9 +188,14 @@ function createServer(options = {}) {
     create(client, key, nickname, avatar, _config, mode, cloudSettingsVersion) {
       if (typeof key !== "string" || client.onlineKey !== key) return;
       const settings = roomSettings.get(mode);
+      const useServerSettings = cloudSettingsVersion === 1;
       if (roomSettings.isConfigured) {
-        if (cloudSettingsVersion !== 1) return util.sendl(client, "enterroomfailed", "cloud-client-outdated");
-        if (!settings) return util.sendl(client, "enterroomfailed", "cloud-mode-missing");
+        if (cloudSettingsVersion !== 1 && cloudSettingsVersion !== 2) {
+          return util.sendl(client, "enterroomfailed", "cloud-client-outdated");
+        }
+        if (useServerSettings && !settings) {
+          return util.sendl(client, "enterroomfailed", "cloud-mode-missing");
+        }
       }
       client.nickname = util.nickname(nickname);
       client.avatar = avatar;
@@ -183,7 +203,7 @@ function createServer(options = {}) {
       rooms.set(key, room);
       client.room = room;
       delete client.status;
-      if (settings) {
+      if (useServerSettings && settings) {
         util.sendl(client, "createroom", key, settings, mode, true);
       } else {
         util.sendl(client, "createroom", key);
@@ -195,7 +215,16 @@ function createServer(options = {}) {
         return util.sendl(client, "roomsettingssaved", "forbidden");
       }
       const config = typeof settings === "string" ? legacySettings : settings;
-      util.sendl(client, "roomsettingssaved", roomSettings.save(config));
+      const result = roomSettings.save(config);
+      if (result.status !== "ok") {
+        return util.sendl(client, "roomsettingssaved", result.status);
+      }
+      util.sendl(client, "roomsettingssaved", "ok", result.snapshot.revision);
+      clients.forEach((c) => {
+        if (!c.room && c !== client) {
+          util.sendl(c, "roomsettings", result.snapshot);
+        }
+      });
     },
     enter(client, key, nickname, avatar) {
       const room = rooms.get(key);
@@ -317,7 +346,7 @@ function createServer(options = {}) {
       util.sendl(client, "denied", "key");
       setTimeout(() => client.close(), 500);
     }, 2e3);
-    util.sendl(client, "roomlist", util.buildRoomList(), util.checkEvents(), util.buildClientList(), client.wsid, true);
+    util.sendl(client, "roomlist", util.buildRoomList(), util.checkEvents(), util.buildClientList(), client.wsid, true, roomSettings.snapshot());
     client.heartbeat = setInterval(() => {
       if (client.beat) {
         client.close();

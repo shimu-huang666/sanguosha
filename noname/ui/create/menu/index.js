@@ -403,6 +403,11 @@ function menu(connectMenu) {
     });
   } else {
     ui.connectMenuContainer = cacheMenuContainer;
+    ui.syncConnectMenu = () => {
+      for (let i = 0; i < menuUpdates.length; i++) {
+        menuUpdates[i]();
+      }
+    };
     ui.click.connectMenu = function() {
       if (cacheMenuContainer.classList.contains("hidden")) {
         if (_status.waitingForPlayer) {

@@ -89,6 +89,9 @@ export const characterPackMenu = function (connectMenu) {
 							node.link.firstChild.classList.remove("on");
 						}
 					}
+					if (node.forbidaiToggle) {
+						node.forbidaiToggle.classList.toggle("on", Boolean(lib.config[`forbidai_user_${node.mode}`]));
+					}
 				} else {
 					if (lib.config.characters.includes(node.mode)) {
 						node.classList.remove("off");
@@ -207,6 +210,7 @@ export const characterPackMenu = function (connectMenu) {
 					// game.saveConfig("forbidai_user", lib.config.forbidai_user);
 				},
 			});
+			node.forbidaiToggle = cfgnodeAI;
 			if (!mode.startsWith("mode_")) {
 				cfgnodeAI.style.marginTop = "0px";
 				page.appendChild(cfgnode);
@@ -492,6 +496,12 @@ export const characterPackMenu = function (connectMenu) {
 	}
 
 	updateNodes();
+	if (connectMenu) {
+		menuUpdates.push(() => {
+			updateNodes();
+			updateActive();
+		});
+	}
 
 	/**
 	 * 在菜单栏初始化完成后，如果又加载了武将包，进行刷新

@@ -667,6 +667,12 @@ export const cardPackMenu = function (connectMenu) {
 	}
 
 	updateNodes();
+	if (connectMenu) {
+		menuUpdates.push(() => {
+			updateNodes();
+			updateActiveCard();
+		});
+	}
 
 	/**
 	 * 在菜单栏初始化完成后，如果又加载了武将包，进行刷新

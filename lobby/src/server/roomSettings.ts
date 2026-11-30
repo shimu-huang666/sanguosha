@@ -1,7 +1,16 @@
-import { readFileSync, renameSync, writeFileSync } from "node:fs";
+import { readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 type RoomSettings = Record<string, Record<string, unknown>>;
+
+export interface RoomSettingsSnapshot {
+	revision: number;
+	settings: RoomSettings;
+}
+
+type SaveRoomSettingsResult =
+	| { status: "ok"; snapshot: RoomSettingsSnapshot }
+	| { status: "invalid" | "storage" };
 
 const maxFileSize = 1024 * 1024;
 // Exclude live room fields and the client's special object marker.
@@ -52,15 +61,28 @@ function isRoomSettings(value: unknown): value is RoomSettings {
 export function openRoomSettings() {
 	const file = resolve(process.env.NONAME_ROOM_SETTINGS_FILE || "room-settings.json");
 	let settings: RoomSettings | undefined;
+	let revision = 0;
 
 	try {
 		const saved = readFileSync(file);
 		if (saved.byteLength > maxFileSize) throw new Error("Room settings file is too large: " + file);
 		const parsed: unknown = JSON.parse(saved.toString("utf8"));
-		if (!isRoomSettings(parsed)) {
+		if (
+			isRecord(parsed) &&
+			typeof parsed.revision === "number" &&
+			Number.isSafeInteger(parsed.revision) &&
+			parsed.revision > 0 &&
+			isRoomSettings(parsed.settings)
+		) {
+			settings = parsed.settings;
+			revision = parsed.revision;
+		} else if (isRoomSettings(parsed)) {
+			// Compatible with legacy room-settings.json that stored settings at top level.
+			settings = parsed;
+			revision = Math.max(1, Math.floor(statSync(file).mtimeMs));
+		} else {
 			throw new Error("Invalid room settings file: " + file);
 		}
-		settings = parsed;
 	} catch (error) {
 		if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
 	}
@@ -72,20 +94,29 @@ export function openRoomSettings() {
 		get(mode: unknown) {
 			return typeof mode === "string" && settings && Object.hasOwn(settings, mode) ? settings[mode] : undefined;
 		},
-		save(value: unknown) {
-			const data = JSON.stringify(value);
-			if (!data || Buffer.byteLength(data) > maxFileSize || !isRoomSettings(value)) {
-				return "invalid";
+		snapshot(): RoomSettingsSnapshot | null {
+			return settings ? { revision, settings } : null;
+		},
+		save(value: unknown): SaveRoomSettingsResult {
+			if (!isRoomSettings(value)) {
+				return { status: "invalid" };
+			}
+			const nextRevision = Math.max(Date.now(), revision + 1);
+			const nextSnapshot: RoomSettingsSnapshot = { revision: nextRevision, settings: value };
+			const data = JSON.stringify(nextSnapshot);
+			if (!data || Buffer.byteLength(data) > maxFileSize) {
+				return { status: "invalid" };
 			}
 
 			try {
 				writeFileSync(file + ".tmp", data, { mode: 0o600 });
 				renameSync(file + ".tmp", file);
 				settings = value;
-				return "ok";
+				revision = nextRevision;
+				return { status: "ok", snapshot: nextSnapshot };
 			} catch (error) {
 				console.error("Unable to save room settings:", error);
-				return "storage";
+				return { status: "storage" };
 			}
 		},
 	};
