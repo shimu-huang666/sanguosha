@@ -3464,12 +3464,19 @@ div.select-all:not(.card):not(.player) {
 #window.menupaused > .player.connect {
 	opacity: 0.5;
 }
+#window > .connect-room-bar {
+	z-index: 1;
+	pointer-events: none;
+}
+#window > .connect-room-bar > .shadowed {
+	pointer-events: auto;
+}
 #window > .connect-room-bar::before {
 	content: "时慕独家";
 	position: fixed;
 	top: 50%;
 	left: 50%;
-	z-index: -1;
+	z-index: 1;
 	transform: translate(-50%, -50%) rotate(-12deg);
 	color: white;
 	opacity: 0.3;
