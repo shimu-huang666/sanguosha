@@ -7,6 +7,8 @@ export default () => {
 	return {
 		name: "connect",
 		start() {
+			// 固定联机大厅地址：点击“联机”后直接进入该大厅
+			var hallAddress = "wss://sanguosha.shimuhuangkq.cn/ws";
 			var directstartmode = lib.config.directstartmode;
 			ui.create.menu(true);
 			event.textnode = ui.create.div("", "输入联机地址");
@@ -49,19 +51,19 @@ export default () => {
 				node.style.left = "calc(50% - 210px)";
 				node.style.top = "calc(50% - 20px)";
 				node.style.whiteSpace = "nowrap";
-				node.textContent = lib.config.last_ip || lib.hallURL;
+				node.textContent = hallAddress;
 				node.contentEditable = true;
 				node.style.webkitUserSelect = "text";
 				node.style.textAlign = "center";
 				node.style.overflow = "hidden";
 
-				var connect = function (e) {
+				var connect = function (e, address) {
 					event.textnode.textContent = "正在连接...";
 					clearTimeout(event.timeout);
 					if (e) {
 						e.preventDefault();
 					}
-					const ip = node.textContent;
+					const ip = typeof address == "string" && address.length > 0 ? address : node.textContent;
 					game.requireSandboxOn(ip);
 					game.saveConfig("last_ip", ip);
 					game.connect(ip, function (success) {
@@ -112,7 +114,7 @@ export default () => {
 				ui.hall_button = ui.create.system(
 					"联机大厅",
 					function () {
-						node.textContent = get.config("hall_ip") || lib.hallURL;
+						node.textContent = get.config("hall_ip") || hallAddress;
 						connect();
 					},
 					true
@@ -152,55 +154,7 @@ export default () => {
 					},
 					220
 				);
-				if (get.config("read_clipboard", "connect")) {
-					var ced = false;
-					var read = text => {
-						try {
-							var text2 = text.split("\n")[2];
-							var ip = text2.slice(5);
-							if (ip.length > 0 && text2.startsWith("联机地址:") && (ced || confirm("是否根据剪贴板的邀请链接以进入联机地址和房间？"))) {
-								node.innerHTML = ip;
-								event.textnode.innerHTML = "正在连接...";
-								clearTimeout(event.timeout);
-								game.saveConfig("last_ip", node.innerHTML);
-								game.connect(node.innerHTML, function (success) {
-									if (!success && event.textnode) {
-										alert("邀请链接解析失败");
-										event.textnode.innerHTML = "输入联机地址";
-									}
-									if (success) {
-										_status.read_clipboard_text = text;
-									}
-								});
-							}
-						} catch (e) {
-							console.log(e);
-						}
-					};
-					window.focus();
-					if (navigator.clipboard && lib.node) {
-						navigator.clipboard
-							.readText()
-							.then(read)
-							.catch(_ => {});
-					} else {
-						var input = ui.create.node("textarea", ui.window, { opacity: "0" });
-						input.select();
-						var result = document.execCommand("paste");
-						input.blur();
-						ui.window.removeChild(input);
-						if (result || input.value.length > 0) {
-							read(input.value);
-						} else if (confirm("是否输入邀请链接以进入联机地址和房间？")) {
-							ced = true;
-							game.prompt("请输入邀请链接", text => {
-								if (typeof text === "string" && text.length > 0) {
-									read(text);
-								}
-							});
-						}
-					}
-				}
+				event.connect = connect;
 				lib.init.onfree();
 			};
 			createNode();
@@ -213,6 +167,9 @@ export default () => {
 			}
 			_status.connectDenied = createNode;
 			setTimeout(lib.init.onfree, 1000);
+			if (event.connect) {
+				event.connect(null, hallAddress);
+			}
 		},
 	};
 };
