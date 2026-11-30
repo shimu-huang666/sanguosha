@@ -118,7 +118,7 @@ const characters = {
 		sex: "male",
 		group: "shu",
 		hp: 4,
-		skills: ["huoshou", "zaiqixx", "twqiushou"],
+		skills: ["huoshou", "zaiqi", "twqiushou"],
 		isZhugong: true,
 		doubleGroup: ["shu", "qun"],
 	},
