@@ -2757,25 +2757,54 @@ class Click {
       }
       if (this.playerid) {
         if (this.ws) {
-          if (confirm("是否踢出" + this.nickname + "？")) {
-            var onlineKey = this.ws.onlineKey;
-            if (onlineKey) {
-              if (confirm("是否永久踢出(加入黑名单)？")) {
-                var banBlacklist = lib.config.banBlacklist === void 0 ? [] : lib.config.banBlacklist;
-                banBlacklist.push(onlineKey);
-                game.saveConfig("banBlacklist", banBlacklist);
-              }
+          const client = this.ws;
+          const isInRoom = () => _status.waitingForPlayer && this.ws === client && !client.closed;
+          const popup = ui.create.div(".popup-container", ui.window, () => popup.remove());
+          const container = ui.create.div(".prompt-container", popup);
+          const dialog = ui.create.div(".menubg", ui.create.div(container), (event) => event.stopPropagation());
+          ui.create.div("", "联机昵称", dialog);
+          const input = ui.create.node("input", ui.create.div(dialog));
+          input.value = this.node.name.textContent;
+          input.maxLength = 12;
+          const controls = ui.create.div(dialog);
+          ui.create.div(".menubutton.large", "改昵称", controls, () => {
+            if (!isInRoom()) {
+              popup.remove();
+              return;
             }
-            var id = get.id();
-            this.ws.send(function(id2) {
-              if (game.ws) {
-                game.ws.close();
-                game.saveConfig("reconnect_info");
-                game.saveConfig("banned_info", id2);
+            const nickname = get.verticalStr(input.value).trim().slice(0, 12);
+            if (!nickname || /[<>&]/.test(nickname) || get.is.banWords(nickname)) {
+              game.alert("昵称不能为空，也不能包含尖括号、&amp; 或屏蔽词");
+              return;
+            }
+            client.nickname = nickname;
+            this.initOL(nickname, this.avatar);
+            game.updateWaiting();
+            popup.remove();
+          });
+          ui.create.div(".menubutton.large", "踢出", controls, () => {
+            popup.remove();
+            if (isInRoom() && confirm("是否踢出" + this.nickname + "？")) {
+              var onlineKey = client.onlineKey;
+              if (onlineKey) {
+                if (confirm("是否永久踢出(加入黑名单)？")) {
+                  var banBlacklist = lib.config.banBlacklist === void 0 ? [] : lib.config.banBlacklist;
+                  banBlacklist.push(onlineKey);
+                  game.saveConfig("banBlacklist", banBlacklist);
+                }
               }
-            }, id);
-            lib.node.banned.push(id);
-          }
+              var id = get.id();
+              client.send(function(id2) {
+                if (game.ws) {
+                  game.ws.close();
+                  game.saveConfig("reconnect_info");
+                  game.saveConfig("banned_info", id2);
+                }
+              }, id);
+              lib.node.banned.push(id);
+            }
+          });
+          ui.create.div(".menubutton.large", "取消", controls, () => popup.remove());
         }
       } else {
         if (lib.configOL.mode == "versus" || lib.configOL.mode == "doudizhu" || lib.configOL.mode == "single") {
