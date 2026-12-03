@@ -324,6 +324,92 @@ class Click {
       };
     }
   }
+  connectReplays() {
+    var button = this;
+    var layer = ui.create.div(".poplayer", ui.window);
+    var uiintro = ui.create.dialog("hidden", "notouchscroll");
+    this.classList.add("active");
+    if (lib.config.touchscreen) {
+      lib.setScroll(uiintro.contentContainer);
+    }
+    var closeDialog = function() {
+      button.classList.remove("active");
+      uiintro.delete();
+      layer.delete();
+      delete _status.connectReplaysCallback;
+    };
+    layer.listen(function() {
+      if (this.clicked) {
+        this.clicked = false;
+        return;
+      }
+      closeDialog();
+    });
+    uiintro.listen(function() {
+      _status.clicked = true;
+    });
+    uiintro.style.zIndex = "21";
+    uiintro.classList.add("popped");
+    uiintro.classList.add("static");
+    uiintro.classList.add("onlineevent");
+    uiintro.style.width = "300px";
+    uiintro.style.height = "380px";
+    uiintro.style.left = "auto";
+    uiintro.style.right = "20px";
+    uiintro.style.top = "auto";
+    uiintro.style.bottom = "75px";
+    var formatTime = function(timestamp) {
+      var date = new Date(timestamp);
+      var minutes = date.getMinutes();
+      return date.getFullYear() + "." + (date.getMonth() + 1) + "." + date.getDate() + " " + date.getHours() + ":" + (minutes < 10 ? "0" : "") + minutes;
+    };
+    uiintro.refresh = function() {
+      uiintro.content.innerHTML = "";
+      var list = Array.isArray(button.info) ? button.info : [];
+      uiintro.addText("对局记录（点击即可播放）");
+      if (!list.length) {
+        uiintro.addText("暂无服务器对局录像");
+        return;
+      }
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        var node = ui.create.div(
+          ".menubutton.videotext.onlineevent.pointerdiv",
+          function() {
+            var replay = this.info;
+            if (!replay || !replay.id) {
+              return;
+            }
+            if (_status.loadingServerReplayId) {
+              ui.create.toast("正在加载录像，请稍候");
+              return;
+            }
+            _status.loadingServerReplayId = replay.id;
+            ui.create.toast("正在加载录像...");
+            game.send("server", "getReplay", replay.id);
+          },
+          uiintro.content
+        );
+        node.info = item;
+        var titleText = (Array.isArray(item.name) && item.name[0] ? item.name[0] : "联机对局") + (item.unfinished ? " · 未完局" : "");
+        var modeText = Array.isArray(item.name) && item.name[1] ? item.name[1] : get.translation(item.mode) || item.mode;
+        ui.create.div(".title", titleText, node);
+        ui.create.div("", modeText, node);
+        ui.create.div("", "房主：" + (item.host || "无名玩家") + " · " + formatTime(item.time), node);
+        if (Array.isArray(item.players) && item.players.length) {
+          ui.create.div("", "玩家：" + item.players.join("、"), node);
+        }
+      }
+    };
+    uiintro.refresh();
+    ui.window.appendChild(uiintro);
+    _status.connectReplaysCallback = function() {
+      if (uiintro.parentNode == ui.window) {
+        uiintro.refresh();
+      }
+    };
+    game.send("server", "getReplays");
+  }
   connectClients() {
     if (this.info) {
       var button = this;

@@ -12907,6 +12907,14 @@ export class Library {
 								}
 							}
 						);
+						ui.connectReplays = ui.create.div(
+							".forceopaque.menubutton.large.connectevents.pointerdiv.left3",
+							"对局记录",
+							ui.window,
+							ui.click.connectReplays
+						);
+						ui.connectReplays.info = [];
+						game.send("server", "getReplays");
 						if (events.length) {
 							ui.connectEventsCount.innerHTML = events.filter(function (evt) {
 								return evt.creator == game.onlineKey || !get.is.banWords(evt.content);
@@ -13116,6 +13124,36 @@ export class Library {
 					str += "，请注意文明发言";
 				}
 				alert(str);
+			},
+			replayslist: function (list) {
+				if (Array.isArray(list) && ui.connectReplays) {
+					ui.connectReplays.info = list;
+					if (_status.connectReplaysCallback) {
+						_status.connectReplaysCallback();
+					}
+				}
+			},
+			updatereplays: function (list) {
+				if (Array.isArray(list) && ui.connectReplays) {
+					ui.connectReplays.info = list;
+					if (_status.connectReplaysCallback) {
+						_status.connectReplaysCallback();
+					}
+				}
+			},
+			replaydata: function (replayId, record) {
+				if (_status.loadingServerReplayId && _status.loadingServerReplayId !== replayId) {
+					return;
+				}
+				delete _status.loadingServerReplayId;
+				if (!record) {
+					ui.create.toast("录像不存在或已过期");
+					return;
+				}
+				game.playServerReplay(record).catch(error => {
+					console.error("playServerReplay failed:", error);
+					ui.create.toast("录像加载失败");
+				});
 			},
 			init: function (id, config, ip, servermode, roomId) {
 				game.online = true;
