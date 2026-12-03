@@ -1,5 +1,7 @@
 export interface ServerOptions {
 	port?: number;
+	replayDir?: string;
+	replayLimit?: number;
 }
 
 export interface ServerInstance {

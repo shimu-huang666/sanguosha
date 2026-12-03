@@ -3,13 +3,278 @@
 // lobby/src/server/createServer.ts
 var import_ws = require("ws");
 
-// lobby/src/server/roomSettings.ts
+// lobby/src/server/replays.ts
 var import_node_fs = require("node:fs");
 var import_node_path = require("node:path");
+var import_node_zlib = require("node:zlib");
+var DEFAULT_REPLAY_LIMIT = 50;
+var MAX_REPLAY_LIMIT = 1e4;
+var MAX_EVENTS_PER_MATCH = 5e4;
+var MAX_BYTES_PER_MATCH = 16 * 1024 * 1024;
+var MAX_PLAYERS = 20;
+function parseLimit(raw) {
+  const value = typeof raw === "number" ? raw : Number.parseInt(String(raw ?? ""), 10);
+  if (!Number.isSafeInteger(value) || value < 1) {
+    return DEFAULT_REPLAY_LIMIT;
+  }
+  return Math.min(value, MAX_REPLAY_LIMIT);
+}
+function sanitizeText(value, fallback, maxLength = 64) {
+  if (typeof value !== "string") return fallback;
+  const trimmed = value.trim();
+  return trimmed ? trimmed.slice(0, maxLength) : fallback;
+}
+function sanitizeIdPart(value) {
+  if (typeof value !== "string") return "";
+  return value.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
+}
+function sanitizeNamePair(value, fallbackMode) {
+  if (Array.isArray(value) && value.length >= 2) {
+    return [sanitizeText(value[0], "\u8054\u673A\u5BF9\u5C40", 64), sanitizeText(value[1], fallbackMode, 80)];
+  }
+  return ["\u8054\u673A\u5BF9\u5C40", fallbackMode];
+}
+function sanitizePlayers(value) {
+  if (!Array.isArray(value)) return [];
+  const out = [];
+  for (const item of value) {
+    if (out.length >= MAX_PLAYERS) break;
+    const name = sanitizeText(item, "", 24);
+    if (name) out.push(name);
+  }
+  return out;
+}
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function isReplayMeta(value) {
+  if (!isRecord(value)) return false;
+  return typeof value.id === "string" && typeof value.matchId === "string" && typeof value.time === "number" && Number.isSafeInteger(value.time) && typeof value.mode === "string" && Array.isArray(value.name) && value.name.length === 2 && typeof value.name[0] === "string" && typeof value.name[1] === "string" && typeof value.name1 === "string" && typeof value.host === "string" && Array.isArray(value.players) && typeof value.win === "boolean" && typeof value.unfinished === "boolean";
+}
+function estimateEventBytes(event) {
+  try {
+    return Buffer.byteLength(JSON.stringify(event) ?? "");
+  } catch {
+    return 0;
+  }
+}
+function openReplays(options = {}) {
+  const dir = (0, import_node_path.resolve)(options.dir || process.env.NONAME_REPLAY_DIR || "replays");
+  const limit = parseLimit(options.limit ?? process.env.NONAME_REPLAY_LIMIT);
+  const indexFile = (0, import_node_path.join)(dir, "index.json");
+  let index = [];
+  const activeByOwner = /* @__PURE__ */ new Map();
+  const ensureDir = () => {
+    if (!(0, import_node_fs.existsSync)(dir)) {
+      (0, import_node_fs.mkdirSync)(dir, { recursive: true });
+    }
+  };
+  const replayFilePath = (id) => (0, import_node_path.join)(dir, `${id}.json.gz`);
+  const saveIndex = () => {
+    ensureDir();
+    const data = JSON.stringify(index);
+    (0, import_node_fs.writeFileSync)(indexFile + ".tmp", data, { mode: 384 });
+    (0, import_node_fs.renameSync)(indexFile + ".tmp", indexFile);
+  };
+  const removeReplayFile = (id) => {
+    const file = replayFilePath(id);
+    try {
+      if ((0, import_node_fs.existsSync)(file)) {
+        (0, import_node_fs.unlinkSync)(file);
+      }
+    } catch (error) {
+      console.error("Unable to delete expired replay file:", file, error);
+    }
+  };
+  const loadIndex = () => {
+    try {
+      if (!(0, import_node_fs.existsSync)(indexFile)) return;
+      const raw = (0, import_node_fs.readFileSync)(indexFile, "utf8");
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return;
+      index = parsed.filter(isReplayMeta).filter((item) => (0, import_node_fs.existsSync)(replayFilePath(item.id))).sort((a, b) => b.time - a.time);
+      if (index.length > limit) {
+        const expired = index.splice(limit);
+        for (const item of expired) {
+          removeReplayFile(item.id);
+        }
+        saveIndex();
+      }
+    } catch (error) {
+      console.error("Unable to load replay index:", error);
+      index = [];
+    }
+  };
+  const nextUniqueTime = (preferred) => {
+    let time = typeof preferred === "number" && Number.isSafeInteger(preferred) && preferred > 0 ? preferred : Date.now();
+    const used = new Set(index.map((item) => item.time));
+    while (used.has(time)) {
+      time++;
+    }
+    return time;
+  };
+  const appendValidEvents = (active, events) => {
+    if (!Array.isArray(events) || events.length === 0) return;
+    for (const item of events) {
+      if (active.video.length >= MAX_EVENTS_PER_MATCH) break;
+      if (!isRecord(item) || typeof item.type !== "string") continue;
+      const bytes = estimateEventBytes(item);
+      if (bytes === 0 || active.approxBytes + bytes > MAX_BYTES_PER_MATCH) break;
+      active.video.push(item);
+      active.approxBytes += bytes;
+    }
+  };
+  const persistActive = (ownerKey, unfinished, win, metaPatch) => {
+    const active = activeByOwner.get(ownerKey);
+    if (!active) return null;
+    activeByOwner.delete(ownerKey);
+    if (active.video.length === 0) {
+      return null;
+    }
+    if (isRecord(metaPatch)) {
+      if (metaPatch.name) active.name = sanitizeNamePair(metaPatch.name, active.mode);
+      if (metaPatch.name1) active.name1 = sanitizeText(metaPatch.name1, active.name1, 64);
+      if (typeof metaPatch.name2 === "string") {
+        active.name2 = sanitizeText(metaPatch.name2, "", 64) || void 0;
+      }
+      if (metaPatch.players) {
+        const players = sanitizePlayers(metaPatch.players);
+        if (players.length) active.players = players;
+      }
+    }
+    const time = nextUniqueTime(active.time);
+    const safeMatchId = sanitizeIdPart(active.matchId) || "match";
+    const id = `${time}_${safeMatchId}`;
+    const record = {
+      name: active.name,
+      mode: active.mode,
+      video: active.video,
+      win: win === true,
+      unfinished,
+      name1: active.name1,
+      ...active.name2 ? { name2: active.name2 } : {},
+      time
+    };
+    const meta = {
+      id,
+      matchId: active.matchId,
+      time,
+      mode: active.mode,
+      name: active.name,
+      name1: active.name1,
+      ...active.name2 ? { name2: active.name2 } : {},
+      host: active.host,
+      players: active.players,
+      win: win === true,
+      unfinished,
+      eventCount: active.video.length
+    };
+    try {
+      ensureDir();
+      const compressed = (0, import_node_zlib.gzipSync)(Buffer.from(JSON.stringify(record), "utf8"));
+      const file = replayFilePath(id);
+      (0, import_node_fs.writeFileSync)(file + ".tmp", compressed, { mode: 384 });
+      (0, import_node_fs.renameSync)(file + ".tmp", file);
+      index.unshift(meta);
+      index.sort((a, b) => b.time - a.time);
+      if (index.length > limit) {
+        const expired = index.splice(limit);
+        for (const item of expired) {
+          removeReplayFile(item.id);
+        }
+      }
+      saveIndex();
+      return meta;
+    } catch (error) {
+      console.error("Unable to persist replay:", error);
+      return null;
+    }
+  };
+  loadIndex();
+  return {
+    get limit() {
+      return limit;
+    },
+    get dir() {
+      return dir;
+    },
+    list() {
+      return index.slice();
+    },
+    get(id) {
+      if (typeof id !== "string") return null;
+      const entry = index.find((item) => item.id === id);
+      if (!entry) return null;
+      try {
+        const compressed = (0, import_node_fs.readFileSync)(replayFilePath(entry.id));
+        const parsed = JSON.parse((0, import_node_zlib.gunzipSync)(compressed).toString("utf8"));
+        return isRecord(parsed) && Array.isArray(parsed.video) ? parsed : null;
+      } catch (error) {
+        console.error("Unable to read replay file:", entry.id, error);
+        return null;
+      }
+    },
+    startMatch(ownerKey, matchId, rawMeta, initialEvents, hostNickname) {
+      const cleanMatchId = sanitizeIdPart(matchId);
+      if (!cleanMatchId) return null;
+      let finalizedPrevious = null;
+      const existing = activeByOwner.get(ownerKey);
+      if (existing && existing.matchId !== cleanMatchId) {
+        finalizedPrevious = persistActive(ownerKey, true, false);
+      }
+      if (existing && existing.matchId === cleanMatchId) {
+        appendValidEvents(existing, initialEvents);
+        return finalizedPrevious;
+      }
+      const metaObj = isRecord(rawMeta) ? rawMeta : {};
+      const mode = sanitizeText(metaObj.mode, "identity", 32);
+      const active = {
+        matchId: cleanMatchId,
+        time: typeof metaObj.time === "number" && Number.isSafeInteger(metaObj.time) && metaObj.time > 0 ? metaObj.time : Date.now(),
+        mode,
+        name: sanitizeNamePair(metaObj.name, mode),
+        name1: sanitizeText(metaObj.name1, "caocao", 64),
+        name2: sanitizeText(metaObj.name2, "", 64) || void 0,
+        host: sanitizeText(hostNickname, "\u65E0\u540D\u73A9\u5BB6", 24),
+        players: sanitizePlayers(metaObj.players),
+        video: [],
+        approxBytes: 0
+      };
+      appendValidEvents(active, initialEvents);
+      activeByOwner.set(ownerKey, active);
+      return finalizedPrevious;
+    },
+    appendEvents(ownerKey, matchId, events) {
+      const cleanMatchId = sanitizeIdPart(matchId);
+      const active = activeByOwner.get(ownerKey);
+      if (!active || !cleanMatchId || active.matchId !== cleanMatchId) {
+        return false;
+      }
+      appendValidEvents(active, events);
+      return true;
+    },
+    finishMatch(ownerKey, matchId, finalEvents, win, metaPatch) {
+      const cleanMatchId = sanitizeIdPart(matchId);
+      const active = activeByOwner.get(ownerKey);
+      if (!active || !cleanMatchId || active.matchId !== cleanMatchId) {
+        return null;
+      }
+      appendValidEvents(active, finalEvents);
+      return persistActive(ownerKey, false, win === true, metaPatch);
+    },
+    finalizeOwnerMatch(ownerKey) {
+      return persistActive(ownerKey, true, false);
+    }
+  };
+}
+
+// lobby/src/server/roomSettings.ts
+var import_node_fs2 = require("node:fs");
+var import_node_path2 = require("node:path");
 var maxFileSize = 1024 * 1024;
 var reservedFields = /* @__PURE__ */ new Set(["mode", "version", "number", "gameStarted", "observeReady", "roomSettingsFromCloud", "a60e024487f63a67c634d782aaaf1127"]);
 var listFields = ["characterPack", "cardPack", "banned", "bannedcards", "zhinang_tricks", "forbidai"];
-function isRecord(value) {
+function isRecord2(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 function isSettingName(name) {
@@ -22,16 +287,16 @@ function isStringList(value) {
   return Array.isArray(value) && value.every(isSettingText);
 }
 function isRoomSettings(value) {
-  if (!isRecord(value) || !Object.keys(value).length) return false;
+  if (!isRecord2(value) || !Object.keys(value).length) return false;
   return Object.entries(value).every(([mode, config]) => {
-    if (!isSettingName(mode) || !isRecord(config) || !listFields.every((key) => isStringList(config[key]))) {
+    if (!isSettingName(mode) || !isRecord2(config) || !listFields.every((key) => isStringList(config[key]))) {
       return false;
     }
     return Object.entries(config).every(([key, setting]) => {
       if (!isSettingName(key) || reservedFields.has(key)) return false;
       if (key === "character_online" && mode === "doudizhu") {
         if (setting === null) return true;
-        if (!isRecord(setting)) return false;
+        if (!isRecord2(setting)) return false;
         const groups = Object.entries(setting);
         return groups.every(([group, characters]) => isSettingName(group) && isStringList(characters)) && groups.filter(([, characters]) => Array.isArray(characters) && characters.length >= 3).length >= 3;
       }
@@ -40,19 +305,19 @@ function isRoomSettings(value) {
   });
 }
 function openRoomSettings() {
-  const file = (0, import_node_path.resolve)(process.env.NONAME_ROOM_SETTINGS_FILE || "room-settings.json");
+  const file = (0, import_node_path2.resolve)(process.env.NONAME_ROOM_SETTINGS_FILE || "room-settings.json");
   let settings;
   let revision = 0;
   try {
-    const saved = (0, import_node_fs.readFileSync)(file);
+    const saved = (0, import_node_fs2.readFileSync)(file);
     if (saved.byteLength > maxFileSize) throw new Error("Room settings file is too large: " + file);
     const parsed = JSON.parse(saved.toString("utf8"));
-    if (isRecord(parsed) && typeof parsed.revision === "number" && Number.isSafeInteger(parsed.revision) && parsed.revision > 0 && isRoomSettings(parsed.settings)) {
+    if (isRecord2(parsed) && typeof parsed.revision === "number" && Number.isSafeInteger(parsed.revision) && parsed.revision > 0 && isRoomSettings(parsed.settings)) {
       settings = parsed.settings;
       revision = parsed.revision;
     } else if (isRoomSettings(parsed)) {
       settings = parsed;
-      revision = Math.max(1, Math.floor((0, import_node_fs.statSync)(file).mtimeMs));
+      revision = Math.max(1, Math.floor((0, import_node_fs2.statSync)(file).mtimeMs));
     } else {
       throw new Error("Invalid room settings file: " + file);
     }
@@ -80,8 +345,8 @@ function openRoomSettings() {
         return { status: "invalid" };
       }
       try {
-        (0, import_node_fs.writeFileSync)(file + ".tmp", data, { mode: 384 });
-        (0, import_node_fs.renameSync)(file + ".tmp", file);
+        (0, import_node_fs2.writeFileSync)(file + ".tmp", data, { mode: 384 });
+        (0, import_node_fs2.renameSync)(file + ".tmp", file);
         settings = value;
         revision = nextRevision;
         return { status: "ok", snapshot: nextSnapshot };
@@ -97,6 +362,10 @@ function openRoomSettings() {
 function createServer(options = {}) {
   const port2 = options.port ?? 8082;
   const roomSettings = openRoomSettings();
+  const replays = openReplays({
+    dir: options.replayDir,
+    limit: options.replayLimit
+  });
   const clients = /* @__PURE__ */ new Map();
   const rooms = /* @__PURE__ */ new Map();
   const events = [];
@@ -182,6 +451,12 @@ function createServer(options = {}) {
       clients.forEach((c) => {
         if (!c.room) util.sendl(c, "updateevents", events);
       });
+    },
+    updateReplays() {
+      const list = replays.list();
+      clients.forEach((c) => {
+        if (!c.room) util.sendl(c, "updatereplays", list);
+      });
     }
   };
   const handlers = {
@@ -196,6 +471,9 @@ function createServer(options = {}) {
         if (useServerSettings && !settings) {
           return util.sendl(client, "enterroomfailed", "cloud-mode-missing");
         }
+      }
+      if (replays.finalizeOwnerMatch(client.wsid)) {
+        util.updateReplays();
       }
       client.nickname = util.nickname(nickname);
       client.avatar = avatar;
@@ -330,6 +608,31 @@ function createServer(options = {}) {
     close(client, id) {
       const target = clients.get(id);
       if (target && target.owner === client) target.close();
+    },
+    replayStart(client, matchId, meta, initialEvents) {
+      const room = client.room;
+      if (!room || room.owner !== client) return;
+      if (replays.startMatch(client.wsid, matchId, meta, initialEvents, client.nickname)) {
+        util.updateReplays();
+      }
+    },
+    replayChunk(client, matchId, events2) {
+      const room = client.room;
+      if (!room || room.owner !== client) return;
+      replays.appendEvents(client.wsid, matchId, events2);
+    },
+    replayFinish(client, matchId, finalEvents, win, metaPatch) {
+      const room = client.room;
+      if (!room || room.owner !== client) return;
+      if (replays.finishMatch(client.wsid, matchId, finalEvents, win, metaPatch)) {
+        util.updateReplays();
+      }
+    },
+    getReplays(client) {
+      util.sendl(client, "replayslist", replays.list());
+    },
+    getReplay(client, replayId) {
+      util.sendl(client, "replaydata", replayId, replays.get(replayId));
     }
   };
   const handleConnection = (ws, req) => {
@@ -385,6 +688,7 @@ function createServer(options = {}) {
     });
     client.on("close", () => {
       clearClientTimers(client);
+      const finalizedReplay = replays.finalizeOwnerMatch(client.wsid);
       rooms.forEach((room, key) => {
         if (room.owner === client) {
           clients.forEach((c) => {
@@ -397,6 +701,7 @@ function createServer(options = {}) {
       });
       if (client.owner) util.sendl(client.owner, "onclose", client.wsid);
       clients.delete(client.wsid);
+      if (finalizedReplay) util.updateReplays();
       if (client.room) util.updateRooms();
       else util.updateClients();
     });
@@ -404,7 +709,7 @@ function createServer(options = {}) {
   return {
     start() {
       if (wss) return Promise.resolve();
-      return new Promise((resolve2, reject) => {
+      return new Promise((resolve3, reject) => {
         const server2 = new import_ws.WebSocketServer({
           port: port2,
           perMessageDeflate: {
@@ -419,7 +724,7 @@ function createServer(options = {}) {
         };
         const handleListening = () => {
           server2.off("error", handleError);
-          resolve2();
+          resolve3();
         };
         server2.once("error", handleError);
         server2.once("listening", handleListening);
@@ -432,14 +737,15 @@ function createServer(options = {}) {
       const server2 = wss;
       wss = void 0;
       const curClients = [...clients];
-      for (const [_, client] of curClients) {
+      for (const [wsid, client] of curClients) {
+        replays.finalizeOwnerMatch(wsid);
         clearClientTimers(client);
         client.close();
       }
-      return new Promise((resolve2, reject) => {
+      return new Promise((resolve3, reject) => {
         server2.close((error) => {
           if (error) reject(error);
-          else resolve2();
+          else resolve3();
         });
       });
     }

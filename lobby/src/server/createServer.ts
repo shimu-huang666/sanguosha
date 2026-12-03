@@ -2,6 +2,7 @@ import type { IncomingMessage } from "node:http";
 import { WebSocket, WebSocketServer } from "ws";
 
 import type { ServerInstance, ServerOptions } from "../types";
+import { openReplays } from "./replays";
 import { openRoomSettings } from "./roomSettings";
 
 interface Client extends WebSocket {
@@ -41,6 +42,10 @@ interface EventItem {
 export function createServer(options: ServerOptions = {}): ServerInstance {
 	const port = options.port ?? 8082;
 	const roomSettings = openRoomSettings();
+	const replays = openReplays({
+		dir: options.replayDir,
+		limit: options.replayLimit,
+	});
 
 	const clients = new Map<string, Client>();
 	const rooms = new Map<string, Room>();
@@ -148,6 +153,13 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 				if (!c.room) util.sendl(c, "updateevents", events);
 			});
 		},
+
+		updateReplays() {
+			const list = replays.list();
+			clients.forEach(c => {
+				if (!c.room) util.sendl(c, "updatereplays", list);
+			});
+		},
 	};
 
 	const handlers: Record<string, (client: Client, ...args: any[]) => void> = {
@@ -163,6 +175,10 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 				if (useServerSettings && !settings) {
 					return util.sendl(client, "enterroomfailed", "cloud-mode-missing");
 				}
+			}
+
+			if (replays.finalizeOwnerMatch(client.wsid)) {
+				util.updateReplays();
 			}
 
 			client.nickname = util.nickname(nickname);
@@ -319,6 +335,36 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			const target = clients.get(id);
 			if (target && target.owner === client) target.close();
 		},
+
+		replayStart(client: Client, matchId: string, meta: unknown, initialEvents: unknown) {
+			const room = client.room;
+			if (!room || room.owner !== client) return;
+			if (replays.startMatch(client.wsid, matchId, meta, initialEvents, client.nickname)) {
+				util.updateReplays();
+			}
+		},
+
+		replayChunk(client: Client, matchId: string, events: unknown) {
+			const room = client.room;
+			if (!room || room.owner !== client) return;
+			replays.appendEvents(client.wsid, matchId, events);
+		},
+
+		replayFinish(client: Client, matchId: string, finalEvents: unknown, win: unknown, metaPatch?: unknown) {
+			const room = client.room;
+			if (!room || room.owner !== client) return;
+			if (replays.finishMatch(client.wsid, matchId, finalEvents, win, metaPatch)) {
+				util.updateReplays();
+			}
+		},
+
+		getReplays(client: Client) {
+			util.sendl(client, "replayslist", replays.list());
+		},
+
+		getReplay(client: Client, replayId: unknown) {
+			util.sendl(client, "replaydata", replayId, replays.get(replayId));
+		},
 	};
 
 	const handleConnection = (ws: WebSocket, req: IncomingMessage) => {
@@ -391,6 +437,7 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 		// disconnect handler
 		client.on("close", () => {
 			clearClientTimers(client);
+			const finalizedReplay = replays.finalizeOwnerMatch(client.wsid);
 
 			// remove rooms owned by this client
 			rooms.forEach((room, key) => {
@@ -410,6 +457,7 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 
 			clients.delete(client.wsid);
 
+			if (finalizedReplay) util.updateReplays();
 			if (client.room) util.updateRooms();
 			else util.updateClients();
 		});
@@ -452,7 +500,8 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			wss = undefined;
 
 			const curClients = [...clients];
-			for (const [_, client] of curClients) {
+			for (const [wsid, client] of curClients) {
+				replays.finalizeOwnerMatch(wsid);
 				clearClientTimers(client);
 				client.close();
 			}
