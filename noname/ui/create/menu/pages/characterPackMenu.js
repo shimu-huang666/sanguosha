@@ -229,32 +229,29 @@ const characterPackMenu = function(connectMenu) {
         _status.clicked = false;
         delete this._banning;
       };
-      var updateBanned = function() {
-        var _list;
+      var getBannedList = function() {
         if (connectMenu) {
           var mode2 = cacheMenux.pages[0].firstChild.querySelector(".active");
           if (mode2 && mode2.mode) {
-            _list = lib.config["connect_" + mode2.mode + "_banned"];
+            return lib.config["connect_" + mode2.mode + "_banned"] || [];
           }
-        } else {
-          _list = lib.config[get.mode() + "_banned"];
+          return [];
         }
-        if (_list && _list.includes(this.link)) {
+        return lib.config[get.mode() + "_banned"] || [];
+      };
+      var updateBanned = function() {
+        var _list = getBannedList();
+        if (_list.includes(this.link)) {
           this.classList.add("banned");
         } else {
           this.classList.remove("banned");
         }
+        if (this._packToggle && this._packToggle.updateBanned) {
+          this._packToggle.updateBanned();
+        }
       };
       if (lib.characterSort[mode]) {
-        var listb = [];
-        if (!connectMenu) {
-          listb = lib.config[get.mode() + "_banned"] || [];
-        } else {
-          var modex = cacheMenux.pages[0].firstChild.querySelector(".active");
-          if (modex && modex.mode) {
-            listb = lib.config["connect_" + modex.mode + "_banned"];
-          }
-        }
+        var listb = getBannedList();
         for (var pak in lib.characterSort[mode]) {
           var info = lib.characterSort[mode][pak];
           var listx = [];
@@ -279,7 +276,7 @@ const characterPackMenu = function(connectMenu) {
                 if (connectMenu) {
                   var modex2 = cacheMenux.pages[0].firstChild.querySelector(".active");
                   if (modex2 && modex2.mode) {
-                    banned2 = lib.config["connect_" + modex2.mode + "_banned"];
+                    banned2 = lib.config["connect_" + modex2.mode + "_banned"] || [];
                   }
                 } else if (_status.connectMode) {
                   return;
@@ -305,6 +302,14 @@ const characterPackMenu = function(connectMenu) {
               delete cfgnodeY.onclick;
             }
             var cfgnodeX = createConfig(cfgnodeY);
+            if (!cfgnodeY.clear) {
+              const packCharacters = listx.slice();
+              cfgnodeX.updateBanned = function() {
+                const bannedList = getBannedList();
+                const enabled = packCharacters.some((name) => !bannedList.includes(name));
+                this.classList.toggle("on", enabled);
+              };
+            }
             page.appendChild(cfgnodeX);
             var buttons = ui.create.buttons(listx, "character", page);
             for (var i2 = 0; i2 < buttons.length; i2++) {
@@ -315,6 +320,9 @@ const characterPackMenu = function(connectMenu) {
               buttons[i2].node.hp._innerHTML = buttons[i2].node.hp.innerHTML;
               if (mode != "mode_banned") {
                 buttons[i2].updateBanned = updateBanned;
+                if (!cfgnodeY.clear) {
+                  buttons[i2]._packToggle = cfgnodeX;
+                }
               }
             }
           }
