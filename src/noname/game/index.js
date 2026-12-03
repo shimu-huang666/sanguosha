@@ -5096,6 +5096,7 @@ ${e instanceof Error ? e.stack : String(e)}`);
 		}
 		if (type === "init") {
 			game.addVideo("cardtag", null, _status.cardtag);
+			game.startOnlineReplaySync();
 			if (!ui.saveVideoButton && ui.system2 && !window.isNonameServer && !_status.over && game.canSaveVideo()) {
 				let saving = false;
 				ui.saveVideoButton = ui.create.system("保存录像", async () => {
@@ -5114,11 +5115,157 @@ ${e instanceof Error ? e.stack : String(e)}`);
 					}
 				}, true);
 			}
+		} else if (this._onlineReplaySync && !this._onlineReplaySync.finished) {
+			if (type === "phaseChange" || lib.video.length - this._onlineReplaySync.sentCount >= 40) {
+				game.flushOnlineReplay();
+			}
 		}
 	}
 	activeOnlineReplayTimes = new Set();
+	_onlineReplaySync = null;
 	canSaveVideo() {
 		return Boolean(window.indexedDB && !window.nodb && lib.db && game.getVideoName && _status.videoInited && !_status.video && !game.online);
+	}
+	canSyncOnlineReplay() {
+		return Boolean(_status.connectMode && !game.online && !window.isNonameServer && !_status.video && _status.videoInited && game.ws && game.ws.readyState === 1);
+	}
+	buildVideoMeta() {
+		const me = game.me || game.players?.[0] || game.dead?.[0];
+		let name1 = me ? me.name1 || me.name || "caocao" : "caocao";
+		let name2 = me?.name2;
+		const modecharacters = lib.characterPack["mode_" + get.mode()];
+		if (modecharacters) {
+			if (get.mode() == "guozhan") {
+				if (modecharacters[name1]) {
+					name1 = name1.startsWith("gz_shibing") ? name1.slice(3, 11) : name1.slice(3);
+				}
+				if (name2 && modecharacters[name2]) {
+					name2 = name2.startsWith("gz_shibing") ? name2.slice(3, 11) : name2.slice(3);
+				}
+			} else {
+				if (modecharacters[name1]) {
+					name1 = get.mode() + "::" + name1;
+				}
+				if (name2 && modecharacters[name2]) {
+					name2 = get.mode() + "::" + name2;
+				}
+			}
+		}
+		if (name1 && name1.startsWith("subplayer_")) {
+			name1 = name1.slice(10, name1.lastIndexOf("_"));
+		}
+		if (name2 && name2.startsWith("subplayer_")) {
+			name2 = name2.slice(10, name2.lastIndexOf("_"));
+		}
+		let videoName = [get.translation(name1) || "联机对局", get.translation(lib.config.mode) || lib.config.mode];
+		if (game.getVideoName) {
+			try {
+				const generated = game.getVideoName();
+				if (Array.isArray(generated) && generated.length >= 2) {
+					videoName = [String(generated[0] ?? videoName[0]), String(generated[1] ?? videoName[1])];
+				}
+			} catch (error) {
+				console.error("getVideoName failed:", error);
+			}
+		}
+		const allPlayers = [...(game.players || []), ...(game.dead || [])];
+		const players = allPlayers
+			.map(p => (p?.nickname || p?.node?.nameol?.innerText || get.translation(p?.name) || "").trim())
+			.filter(Boolean);
+		return {
+			name: videoName,
+			mode: lib.config.mode,
+			name1,
+			...(name2 ? { name2 } : {}),
+			players,
+			time: lib.getUTC(new Date()),
+		};
+	}
+	sendOnlineReplayMessage(type, ...args) {
+		if (!game.ws || game.ws.readyState !== 1) {
+			return false;
+		}
+		try {
+			game.ws.send(JSON.stringify(["server", type, ...args]));
+			return true;
+		} catch (error) {
+			console.error("Failed to send online replay message:", type, error);
+			return false;
+		}
+	}
+	startOnlineReplaySync() {
+		if (!game.canSyncOnlineReplay()) {
+			return;
+		}
+		if (this._onlineReplaySync?.timer) {
+			clearInterval(this._onlineReplaySync.timer);
+		}
+		const matchId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+		const meta = game.buildVideoMeta();
+		const initialEvents = lib.video.slice(0);
+		if (!game.sendOnlineReplayMessage("replayStart", matchId, meta, initialEvents)) {
+			return;
+		}
+		const sync = {
+			matchId,
+			sentCount: initialEvents.length,
+			finished: false,
+			timer: setInterval(() => {
+				game.flushOnlineReplay();
+			}, 5000),
+		};
+		this._onlineReplaySync = sync;
+	}
+	flushOnlineReplay() {
+		const sync = this._onlineReplaySync;
+		if (!sync || sync.finished || !game.ws || game.ws.readyState !== 1) {
+			return;
+		}
+		if (lib.video.length <= sync.sentCount) {
+			return;
+		}
+		const chunk = lib.video.slice(sync.sentCount);
+		if (game.sendOnlineReplayMessage("replayChunk", sync.matchId, chunk)) {
+			sync.sentCount += chunk.length;
+		}
+	}
+	finishOnlineReplay(win) {
+		const sync = this._onlineReplaySync;
+		if (!sync || sync.finished) {
+			return;
+		}
+		sync.finished = true;
+		if (sync.timer) {
+			clearInterval(sync.timer);
+			sync.timer = null;
+		}
+		const finalEvents = lib.video.slice(sync.sentCount);
+		const meta = game.buildVideoMeta();
+		if (game.sendOnlineReplayMessage("replayFinish", sync.matchId, finalEvents, win === true, meta)) {
+			sync.sentCount += finalEvents.length;
+		}
+	}
+	async playServerReplay(record) {
+		if (!record || !Array.isArray(record.video) || !record.mode) {
+			ui.create.toast("录像数据无效，无法播放");
+			return;
+		}
+		if (!window.indexedDB || window.nodb || !lib.db) {
+			ui.create.toast("当前环境不支持本地录像播放");
+			return;
+		}
+		const normalized = {
+			...record,
+			time: Number.isSafeInteger(Number(record.time)) && Number(record.time) > 0 ? Number(record.time) : Date.now(),
+		};
+		await new Promise((resolve, reject) => {
+			const transaction = lib.db.transaction(["video"], "readwrite");
+			transaction.oncomplete = resolve;
+			transaction.onabort = () => reject(transaction.error ?? new DOMException("录像缓存已中止", "AbortError"));
+			transaction.onerror = () => reject(transaction.error);
+			transaction.objectStore("video").put(normalized);
+		});
+		game.playVideo(normalized.time, normalized.mode);
 	}
 	/**
 	 * @param {boolean} [win] 省略时保存未完局。
@@ -5174,7 +5321,7 @@ ${e instanceof Error ? e.stack : String(e)}`);
 			record.name1 = record.name1.slice(10, record.name1.lastIndexOf("_"));
 		}
 		if (record.name2 && record.name2.startsWith("subplayer_")) {
-			record.name1 = record.name2.slice(10, record.name1.lastIndexOf("_"));
+			record.name2 = record.name2.slice(10, record.name2.lastIndexOf("_"));
 		}
 		const transaction = lib.db.transaction(["video"], "readwrite");
 		const store = transaction.objectStore("video");
@@ -7264,6 +7411,7 @@ ${e instanceof Error ? e.stack : String(e)}`);
 		dialog.add(ui.create.div(".placeholder"));
 		dialog.add(ui.create.div(".placeholder.slim"));
 		game.addVideo("over", null, dialog.content.innerHTML);
+		game.finishOnlineReplay(result == "战斗胜利");
 		game.saveVideo(result == "战斗胜利").catch(console.error);
 		// _status.auto=false;
 		if (ui.auto) {
@@ -9325,9 +9473,11 @@ ${e instanceof Error ? e.stack : String(e)}`);
 		ui.connectClients.remove();
 		ui.connectClientsCount.remove();
 		ui.createRoomButton.remove();
+		ui.connectReplays?.remove();
 		delete ui.connectEvents;
 		delete ui.connectEventsCount;
 		delete ui.connectClients;
+		delete ui.connectReplays;
 		delete ui.connectClientsCount;
 		delete ui.createRoomButton;
 	}
