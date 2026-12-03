@@ -12913,6 +12913,7 @@ export class Library {
 							ui.window,
 							ui.click.connectReplays
 						);
+						ui.connectReplays.style.transform = "translateX(-325px)";
 						ui.connectReplays.info = [];
 						game.send("server", "getReplays");
 						if (events.length) {
