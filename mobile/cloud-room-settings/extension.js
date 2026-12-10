@@ -52,6 +52,8 @@ const versionBadgeCss = `
 :root[data-app-version] #splash:not(.removing)::after,
 :root[data-app-version] #window > .connect-room-bar::after {
 	position: fixed;
+	top: auto;
+	right: auto;
 	left: 16px;
 	bottom: 14px;
 	z-index: 5;

@@ -36,6 +36,13 @@ export class Library {
 		if (typeof document !== "undefined" && document.documentElement && this.appVersion) {
 			document.documentElement.dataset.appVersion = this.appVersion;
 			document.documentElement.style.setProperty("--app-version", JSON.stringify(this.appVersion));
+			const styleId = "app-version-badge-style";
+			if (!document.getElementById(styleId)) {
+				const style = document.createElement("style");
+				style.id = styleId;
+				style.textContent = `.app-version-badge,:root[data-app-version] #splash:not(.removing)::after,:root[data-app-version] #window > .connect-room-bar::after{position:fixed;top:auto;right:auto;left:16px;bottom:14px;z-index:5;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,0.35);color:rgba(255,255,255,0.85);text-shadow:0 1px 2px rgba(0,0,0,0.7);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.4;letter-spacing:0.4px;white-space:nowrap;pointer-events:none;user-select:none;}:root[data-app-version] #splash:not(.removing)::after,:root[data-app-version] #window > .connect-room-bar::after{content:var(--app-version);}@media (max-height:480px){.app-version-badge,:root[data-app-version] #splash:not(.removing)::after,:root[data-app-version] #window > .connect-room-bar::after{left:12px;bottom:10px;font-size:11px;}}`;
+				(document.head || document.documentElement).appendChild(style);
+			}
 		}
 	}
 	updateURLS = updateURLs;
