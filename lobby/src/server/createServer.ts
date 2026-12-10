@@ -336,6 +336,16 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			if (target && target.owner === client) target.close();
 		},
 
+		renameClient(client: Client, id: string, nickname: string) {
+			if (typeof id !== "string" || typeof nickname !== "string") return;
+			const target = clients.get(id);
+			if (!target || target.owner !== client) return;
+			const clean = util.nickname(nickname.trim());
+			if (!clean || /[<>&]/.test(clean) || util.isBanned(clean)) return;
+			target.nickname = clean;
+			util.updateClients();
+		},
+
 		replayStart(client: Client, matchId: string, meta: unknown, initialEvents: unknown) {
 			const room = client.room;
 			if (!room || room.owner !== client) return;

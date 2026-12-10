@@ -609,6 +609,15 @@ function createServer(options = {}) {
       const target = clients.get(id);
       if (target && target.owner === client) target.close();
     },
+    renameClient(client, id, nickname) {
+      if (typeof id !== "string" || typeof nickname !== "string") return;
+      const target = clients.get(id);
+      if (!target || target.owner !== client) return;
+      const clean = util.nickname(nickname.trim());
+      if (!clean || /[<>&]/.test(clean) || util.isBanned(clean)) return;
+      target.nickname = clean;
+      util.updateClients();
+    },
     replayStart(client, matchId, meta, initialEvents) {
       const room = client.room;
       if (!room || room.owner !== client) return;
