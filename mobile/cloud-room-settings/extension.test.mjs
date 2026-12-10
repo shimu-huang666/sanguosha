@@ -590,14 +590,27 @@ assert.equal(activeNicknameInput.textContent, "新昵称");
 assert.equal(cachedNicknameInput.textContent, "新昵称");
 assert.equal(otherInput.textContent, "保持不变");
 
-// 7. 等待界面“时慕独家”水印
+// 7. 等待界面“时慕独家”水印与左下角版本角标
 ui.create.connectPlayers("wss://example/ws");
 assert.ok(ui.connectStartBar.classList.contains("connect-room-bar"));
 assert.ok(sheets.some(css => css.includes("时慕独家")));
 assert.ok(sheets.some(css => css.includes(".connectevents.left3")));
+assert.equal(lib.appVersion, "v3.0.1");
+assert.ok(sheets.some(css => css.includes(".app-version-badge") && css.includes("#splash:not(.removing)::after") && css.includes(".connect-room-bar::after")));
+lib.message.client.roomlist([], [], [], "1", true, { revision: 11, settings });
+assert.ok(ui.connectVersionBadge, "进入联机大厅后应显示左下角版本角标");
+assert.equal(ui.connectVersionBadge.innerHTML, "v3.0.1");
+game.clearConnect();
+assert.equal(ui.connectVersionBadge, undefined, "离开联机大厅后应清理大厅版本角标");
+ui.createRoomButton = createFakeElement("div", "createroom");
+lib.message.client.updateevents([]);
+assert.ok(ui.connectVersionBadge, "异步进入联机大厅后 updateevents 应补建版本角标");
+game.clearConnect();
+assert.equal(ui.connectVersionBadge, undefined);
 
 // 8. 新版客户端已内置全部功能时，扩展应保持无副作用
 const modernEnv = createNativeEnv();
+modernEnv.lib.appVersion = "v3.0.1";
 modernEnv.game.getRoomConfig = () => ({});
 modernEnv.game.canSaveVideo = () => true;
 modernEnv.game.saveVideo = async () => null;
