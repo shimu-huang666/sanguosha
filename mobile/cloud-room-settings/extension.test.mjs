@@ -499,15 +499,25 @@ assert.equal(ui.saveVideoButton, undefined);
 assert.equal(ui.discussionTime, undefined);
 assert.equal(game.activeOnlineReplayTimes.size, 0);
 
-// 6. 房主在等待房间修改玩家昵称
+// 6. 房主在等待房间修改玩家昵称（等价于玩家自己修改：落盘 + 刷新菜单 + 通知大厅）
 _status.waitingForPlayer = true;
+game.onlineroom = true;
+const sentToClient = [];
 const waitingPlayer = {
 	classList: { contains: name => name === "connect" },
 	playerid: "p2",
 	nickname: "旧昵称",
 	avatar: "liubei",
 	node: { name: { textContent: "旧昵称" } },
-	ws: { closed: false, nickname: "旧昵称", send() {} },
+	ws: {
+		id: "p2",
+		ws: { wsid: "ws-p2" },
+		closed: false,
+		nickname: "旧昵称",
+		send(...args) {
+			sentToClient.push(args);
+		},
+	},
 	initOL(name) {
 		this.nickname = name;
 		this.node.name.textContent = name;
@@ -524,6 +534,61 @@ controlsNode.children[0].click(); // 点“改昵称”
 assert.equal(waitingPlayer.ws.nickname, "新昵称");
 assert.equal(waitingPlayer.nickname, "新昵称");
 assert.equal(game._waitingUpdated, 1);
+assert.deepEqual(sent.at(-1), ["server", "renameClient", "ws-p2", "新昵称"]);
+
+// 模拟远端客户端收到 exec 函数后独立反序列化执行（确认无闭包依赖）
+assert.equal(sentToClient.length, 1);
+const [remoteFn, remoteArg] = sentToClient[0];
+assert.equal(typeof remoteFn, "function");
+assert.equal(remoteArg, "新昵称");
+const remoteSavedConfigs = [];
+const activeNicknameInput = { textContent: "旧昵称" };
+const cachedNicknameInput = { textContent: "旧昵称" };
+const otherInput = { textContent: "保持不变" };
+const makeConfigSwitcher = (label, inputEl) => ({
+	firstChild: { textContent: label },
+	querySelector: selector => (selector === "[contenteditable]" ? inputEl : null),
+});
+const remoteDocument = {
+	querySelectorAll: selector =>
+		selector === ".config.switcher"
+			? [makeConfigSwitcher("联机昵称", activeNicknameInput), makeConfigSwitcher("联机大厅", otherInput)]
+			: [],
+};
+const remoteUi = {
+	menuContainer: {
+		querySelectorAll: selector =>
+			selector === ".left.pane .menubutton"
+				? [
+						{
+							mode: "connect",
+							link: {
+								querySelectorAll: inner =>
+									inner === ".config.switcher" ? [makeConfigSwitcher("联机昵称", cachedNicknameInput)] : [],
+							},
+						},
+					]
+				: [],
+	},
+};
+const remoteGame = {
+	saveConfig(...args) {
+		remoteSavedConfigs.push(args);
+	},
+};
+const runRemoteFn = new Function("game", "document", "ui", `return (${remoteFn.toString()});`)(
+	remoteGame,
+	remoteDocument,
+	remoteUi
+);
+runRemoteFn(remoteArg);
+assert.deepEqual(remoteSavedConfigs, [
+	["connect_nickname", "新昵称"],
+	["connect_nickname", "新昵称", "connect"],
+]);
+assert.equal(activeNicknameInput.textContent, "新昵称");
+assert.equal(cachedNicknameInput.textContent, "新昵称");
+assert.equal(otherInput.textContent, "保持不变");
 
 // 7. 等待界面“时慕独家”水印
 ui.create.connectPlayers("wss://example/ws");
