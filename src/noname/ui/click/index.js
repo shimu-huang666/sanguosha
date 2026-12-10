@@ -2993,6 +2993,46 @@ export class Click {
 						}
 						client.nickname = nickname;
 						this.initOL(nickname, this.avatar);
+						client.send(function (name) {
+							if (typeof name !== "string" || !name || typeof game === "undefined" || typeof game.saveConfig !== "function") {
+								return;
+							}
+							game.saveConfig("connect_nickname", name);
+							game.saveConfig("connect_nickname", name, "connect");
+							const syncNicknameInput = root => {
+								if (!root || typeof root.querySelectorAll !== "function") {
+									return;
+								}
+								const configs = root.querySelectorAll(".config.switcher");
+								for (let i = 0; i < configs.length; i++) {
+									const node = configs[i];
+									const label = node.firstChild && node.firstChild.textContent ? node.firstChild.textContent.trim() : "";
+									if (label === "联机昵称") {
+										const input = node.querySelector("[contenteditable]");
+										if (input) {
+											input.textContent = name;
+										}
+									}
+								}
+							};
+							if (typeof document !== "undefined") {
+								syncNicknameInput(document);
+							}
+							if (typeof ui !== "undefined" && ui.menuContainer && typeof ui.menuContainer.querySelectorAll === "function") {
+								const modeNodes = ui.menuContainer.querySelectorAll(".left.pane .menubutton");
+								for (let i = 0; i < modeNodes.length; i++) {
+									if (modeNodes[i].mode === "connect" && modeNodes[i].link) {
+										syncNicknameInput(modeNodes[i].link);
+									}
+								}
+							}
+						}, nickname);
+						if (game.onlineroom) {
+							const targetId = client.ws?.wsid || client.id;
+							if (targetId) {
+								game.send("server", "renameClient", targetId, nickname);
+							}
+						}
 						game.updateWaiting();
 						popup.remove();
 					});
