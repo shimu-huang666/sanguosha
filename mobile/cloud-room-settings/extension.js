@@ -45,6 +45,44 @@ const waitingWatermarkCss = `
 }
 `;
 
+const APP_VERSION = "v3.0.1";
+
+const versionBadgeCss = `
+.app-version-badge,
+:root[data-app-version] #splash:not(.removing)::after,
+:root[data-app-version] #window > .connect-room-bar::after {
+	position: fixed;
+	left: 16px;
+	bottom: 14px;
+	z-index: 5;
+	padding: 2px 8px;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.35);
+	color: rgba(255, 255, 255, 0.85);
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 12px;
+	line-height: 1.4;
+	letter-spacing: 0.4px;
+	white-space: nowrap;
+	pointer-events: none;
+	user-select: none;
+}
+:root[data-app-version] #splash:not(.removing)::after,
+:root[data-app-version] #window > .connect-room-bar::after {
+	content: var(--app-version);
+}
+@media (max-height: 480px) {
+	.app-version-badge,
+	:root[data-app-version] #splash:not(.removing)::after,
+	:root[data-app-version] #window > .connect-room-bar::after {
+		left: 12px;
+		bottom: 10px;
+		font-size: 11px;
+	}
+}
+`;
+
 function notify(message) {
 	if (typeof ui?.create?.toast === "function") {
 		ui.create.toast(message);
@@ -1061,6 +1099,52 @@ function installWaitingWatermark() {
 	};
 }
 
+/** 8. 主页、联机大厅与房间等待界面左下角版本角标。 */
+function installVersionBadge() {
+	if (lib.appVersion) return;
+
+	lib.appVersion = APP_VERSION;
+	if (typeof document !== "undefined" && document.documentElement) {
+		document.documentElement.dataset.appVersion = APP_VERSION;
+		document.documentElement.style.setProperty("--app-version", JSON.stringify(APP_VERSION));
+	}
+	injectSheet(versionBadgeCss);
+
+	const origClearConnect = game.clearConnect;
+	if (typeof origClearConnect === "function") {
+		game.clearConnect = function () {
+			if (ui.connectVersionBadge) {
+				ui.connectVersionBadge.remove();
+				delete ui.connectVersionBadge;
+			}
+			return origClearConnect.apply(this, arguments);
+		};
+	}
+
+	const ensureConnectVersionBadge = () => {
+		if (ui.connectVersionBadge || !(ui.createRoomButton || ui.roombase) || !ui.window || typeof ui.create?.div !== "function") return;
+		ui.connectVersionBadge = ui.create.div(".app-version-badge", lib.appVersion, ui.window);
+	};
+
+	const clientMessages = lib.message?.client;
+	const origRoomlist = clientMessages?.roomlist;
+	if (typeof origRoomlist === "function") {
+		clientMessages.roomlist = function () {
+			const result = origRoomlist.apply(this, arguments);
+			ensureConnectVersionBadge();
+			return result;
+		};
+	}
+	const origUpdateevents = clientMessages?.updateevents;
+	if (typeof origUpdateevents === "function") {
+		clientMessages.updateevents = function () {
+			const result = origUpdateevents.apply(this, arguments);
+			ensureConnectVersionBadge();
+			return result;
+		};
+	}
+}
+
 export default {
 	name: "云端建房",
 	editable: false,
@@ -1077,6 +1161,7 @@ export default {
 		installDiscussionTimer();
 		installHostRenamePlayer();
 		installWaitingWatermark();
+		installVersionBadge();
 	},
 
 	content() {

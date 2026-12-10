@@ -31,6 +31,13 @@ const html = dedent;
 export class Library {
 	configprefix = "noname_0.9_";
 	versionOL = 27;
+	appVersion = "v3.0.1";
+	constructor() {
+		if (typeof document !== "undefined" && document.documentElement && this.appVersion) {
+			document.documentElement.dataset.appVersion = this.appVersion;
+			document.documentElement.style.setProperty("--app-version", JSON.stringify(this.appVersion));
+		}
+	}
 	updateURLS = updateURLs;
 	updateURL = updateURLs.github;
 	mirrorURL = updateURLs.coding;
@@ -12881,6 +12888,9 @@ export class Library {
 				var proceed = function () {
 					game.ip = get.trimip(_status.ip);
 					ui.create.connectRooms(list);
+					if (lib.appVersion) {
+						ui.connectVersionBadge = ui.create.div(".app-version-badge", lib.appVersion, ui.window);
+					}
 					if (events) {
 						ui.connectEvents = ui.create.div(
 							".forceopaque.menubutton.large.connectevents.pointerdiv",

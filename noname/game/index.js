@@ -8946,6 +8946,10 @@ ${error}`);
       ui.roombase.remove();
       delete ui.roombase;
     }
+    if (ui.connectVersionBadge) {
+      ui.connectVersionBadge.remove();
+      delete ui.connectVersionBadge;
+    }
     if (!ui.connectEvents) {
       return;
     }
