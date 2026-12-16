@@ -1114,6 +1114,7 @@ export class Click {
 		ui.system2.classList.add("shown");
 
 		var uiintro = ui.create.dialog("hidden");
+		uiintro.classList.add("noleave");
 		uiintro.listen(function (e) {
 			e.stopPropagation();
 		});
@@ -1127,6 +1128,17 @@ export class Click {
 		list.style.overflow = "scroll";
 		lib.setScroll(list);
 		uiintro.contentContainer.style.overflow = "hidden";
+		var updateChatHeight = function () {
+			var maxHeight = ui.window && ui.window.offsetHeight ? Math.max(160, ui.window.offsetHeight - 60) : Infinity;
+			var contentHeight = uiintro.content.scrollHeight;
+			if (contentHeight > maxHeight) {
+				uiintro.style.height = maxHeight + "px";
+				uiintro.contentContainer.style.overflowY = "auto";
+			} else {
+				uiintro.style.height = contentHeight + "px";
+				uiintro.contentContainer.style.overflowY = "hidden";
+			}
+		};
 
 		var input;
 		var addEntry = function (info, clear) {
@@ -1138,7 +1150,7 @@ export class Click {
 			node.innerHTML = info[0] + ": " + info[1];
 			list.appendChild(node);
 			list.scrollTop = list.scrollHeight;
-			uiintro.style.height = uiintro.content.scrollHeight + "px";
+			updateChatHeight();
 		};
 		_status.addChatEntry = addEntry;
 		_status.addChatEntry._origin = uiintro;
@@ -1157,16 +1169,41 @@ export class Click {
 		if (!_status.chatValue) {
 			_status.chatValue = "";
 		}
-		var node = uiintro.add('<input type="text" value="' + _status.chatValue + '">');
+		var node = uiintro.add('<input type="text">');
 		node.style.paddingTop = 0;
 		node.style.marginBottom = "16px";
 		input = node.firstChild;
+		input.value = _status.chatValue;
 		input.style.width = "calc(100% - 20px)";
+		input.style.userSelect = "text";
+		input.style.webkitUserSelect = "text";
+		var isComposing = false;
+		input.addEventListener("compositionstart", function () {
+			isComposing = true;
+		});
+		input.addEventListener("compositionend", function () {
+			isComposing = false;
+			_status.chatValue = input.value;
+		});
+		input.onmousedown = function (e) {
+			e.stopPropagation();
+		};
+		input.oninput = function () {
+			_status.chatValue = input.value;
+		};
 		input.onchange = function () {
 			_status.chatValue = input.value;
 		};
 		input.onkeydown = function (e) {
-			if (e.key == "Enter" && input.value) {
+			e.stopPropagation();
+			if (isComposing || e.isComposing || e.keyCode === 229) {
+				return;
+			}
+			if (e.key == "Escape") {
+				game.closePopped();
+				return;
+			}
+			if (e.key == "Enter" && input.value.trim()) {
 				var player = game.me;
 				var str = input.value;
 				if (!player) {
@@ -1186,8 +1223,8 @@ export class Click {
 				if (!player) {
 					return;
 				}
-				if (get.is.banWords(input.value)) {
-					player.say(input.value);
+				if (get.is.banWords(str)) {
+					player.say(str);
 					input.value = "";
 					_status.chatValue = "";
 				} else {
@@ -1200,9 +1237,9 @@ export class Click {
 					_status.chatValue = "";
 				}
 			}
-			e.stopPropagation();
 		};
 		uiintro._onopen = function () {
+			updateChatHeight();
 			input.focus();
 			list.scrollTop = list.scrollHeight;
 		};
@@ -1222,6 +1259,7 @@ export class Click {
 				list2.remove();
 				uiintro.add(list3);
 			}
+			updateChatHeight();
 		});
 		uiintro.add(emotionTitle);
 		var list1 = ui.create.div("");
@@ -1286,6 +1324,7 @@ export class Click {
 				createEmotion(this.pack);
 				list1.remove();
 				uiintro.add(list2);
+				updateChatHeight();
 			});
 			emotionPack.pack = folder;
 			emotionPack.style.height = "50px";
@@ -1293,7 +1332,7 @@ export class Click {
 			list1.appendChild(emotionPack);
 		}
 		list1.scrollTop = list1.scrollHeight;
-		uiintro.style.height = uiintro.content.scrollHeight + "px";
+		updateChatHeight();
 		var list3 = ui.create.div(".caption");
 		if (get.is.phoneLayout()) {
 			list3.style.height = "110px";
@@ -1409,7 +1448,20 @@ export class Click {
 		}
 		e.stopPropagation();
 	}
-	hoverpopped() {
+	hoverpopped(e) {
+		if (
+			e &&
+			e.type === "mouseenter" &&
+			ui.chatButton &&
+			ui.currentpopped === ui.chatButton &&
+			ui.chatButton._uiintro &&
+			this !== ui.chatButton &&
+			typeof document !== "undefined" &&
+			document.activeElement &&
+			ui.chatButton._uiintro.contains(document.activeElement)
+		) {
+			return;
+		}
 		if (this._uiintro) {
 			return;
 		}
