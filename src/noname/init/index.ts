@@ -967,6 +967,17 @@ function setWindowListener() {
 				lib.node.debug();
 			}
 		} else {
+			const target = e.target;
+			if (target instanceof HTMLElement && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+				return;
+			}
+			const isReloadKey = e.key === "F5" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r");
+			if (ui.chatButton && ui.currentpopped === ui.chatButton && ui.chatButton._uiintro && !isReloadKey) {
+				if (e.key === "Escape") {
+					game.closePopped();
+				}
+				return;
+			}
 			game.closePopped();
 			const dialogs = document.querySelectorAll("#window>.dialog.popped:not(.static)");
 			for (let i = 0; i < dialogs.length; i++) {

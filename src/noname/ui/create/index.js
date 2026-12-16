@@ -784,9 +784,23 @@ export class Create {
 		}
 	}
 	chat() {
-		var chat = ui.create.system("聊天", null, true);
+		var chat = ui.create.system(
+			"聊天",
+			function (e) {
+				if (e) {
+					e.stopPropagation();
+				}
+				if (this._uiintro) {
+					game.closePopped();
+					return;
+				}
+				ui.click.hoverpopped.call(this);
+			},
+			true
+		);
 		ui.chatButton = chat;
-		lib.setPopped(chat, ui.click.chat, 220);
+		chat._poppedfunc = ui.click.chat;
+		chat._poppedwidth = 220;
 	}
 	exit() {
 		if (!ui.exit) {
