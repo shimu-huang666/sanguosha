@@ -651,6 +651,9 @@ class Click {
     }
   }
   exit() {
+    if (game.onlineroom && !_status.over && !confirm("你是当前房间的房主，退出将解散房间，确定退出吗？")) {
+      return;
+    }
     if (game.servermode && lib.config.reconnect_info && _status.over) {
       if (!_status.roomtimeout) {
         lib.config.reconnect_info[2] = game.roomId;

@@ -5,6 +5,7 @@ html {
 	font-size: 16px;
 	cursor: default;
 	overflow: hidden;
+	overscroll-behavior: none;
 	user-select: none;
 	-ms-user-select: none;
 	-moz-user-select: none;
@@ -23,6 +24,7 @@ body {
 	top: 0;
 	position: absolute;
 	overflow: hidden;
+	overscroll-behavior: none;
 	text-rendering: optimizeLegibility;
 	transform-origin: top left;
 	font-family: "STHeiti", "SimHei", "Microsoft JhengHei", "Microsoft YaHei", "WenQuanYi Micro Hei", "Suits", Helvetica, Arial, sans-serif;
