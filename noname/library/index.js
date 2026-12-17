@@ -12528,7 +12528,14 @@ class Library {
         if (cloudRoomSettings) {
           game.applyCloudRoomSettings(cloudRoomSettings);
         }
-        game.send("server", "key", [game.onlineKey, lib.version]);
+        // onlineKey 会出现在大厅名单里，重连凭据只发给当前大厅。
+        const storageKey = lib.configprefix + "reconnectKey:" + _status.ip;
+        let reconnectKey = localStorage.getItem(storageKey);
+        if (!reconnectKey) {
+          reconnectKey = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join("");
+          localStorage.setItem(storageKey, reconnectKey);
+        }
+        game.send("server", "key", [game.onlineKey, lib.version, reconnectKey, game.onlineID]);
         game.online = true;
         game.onlinehall = true;
         lib.config.recentIP.remove(_status.ip);
