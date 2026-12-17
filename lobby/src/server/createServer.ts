@@ -11,6 +11,10 @@ interface Client extends WebSocket {
 	avatar: string;
 	clientIp: string;
 	onlineKey?: string;
+	reconnectKey?: string;
+	previousId?: string;
+	joinTimeout?: NodeJS.Timeout;
+	expectedAck?: "inited" | "reinited";
 	status?: string;
 	owner?: Client;
 	room?: Room;
@@ -22,6 +26,7 @@ interface Client extends WebSocket {
 
 interface Room {
 	key: string;
+	seatKeys: Map<string, string>;
 	owner?: Client;
 	config?: any;
 	servermode?: boolean;
@@ -59,6 +64,7 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 
 	const clearClientTimers = (client: Client) => {
 		clearTimeout(client.keyCheck);
+		clearTimeout(client.joinTimeout);
 		clearInterval(client.heartbeat);
 	};
 
@@ -92,7 +98,7 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 
 			// count clients per room
 			clients.forEach(c => {
-				if (c.room && !c.servermode) {
+				if (c.room && !c.servermode && !c.joinTimeout && rooms.get(c.room.key) === c.room) {
 					const key = c.room.key;
 					clientCount.set(key, (clientCount.get(key) || 0) + 1);
 				}
@@ -184,7 +190,7 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			client.nickname = util.nickname(nickname);
 			client.avatar = avatar;
 
-			const room: Room = { key, owner: client };
+			const room: Room = { key, owner: client, seatKeys: new Map() };
 			rooms.set(key, room);
 
 			client.room = room;
@@ -218,8 +224,24 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 
 		enter(client: Client, key: string, nickname: string, avatar: string) {
 			const room = rooms.get(key);
-			if (!room?.owner || !room.config || (room.config.gameStarted && (!room.config.observe || !room.config.observeReady))) {
+			if (!room?.owner || !room.config) return util.sendl(client, "enterroomfailed");
+			const previousId = client.previousId;
+			const returning = previousId && client.reconnectKey && room.seatKeys.get(previousId) === client.reconnectKey;
+			if (room.config.gameStarted && !returning && (!room.config.observe || !room.config.observeReady)) {
 				return util.sendl(client, "enterroomfailed");
+			}
+
+			// 换网时旧连接可能仍未断开。先通知房主释放旧座位，再转发新连接。
+			if (!room.config.gameStarted && returning) {
+				const old = clients.get(previousId);
+				if (old?.room === room && old.owner === room.owner) {
+					util.sendl(room.owner, "onclose", old.wsid);
+					room.seatKeys.delete(old.wsid);
+					delete old.owner;
+					delete old.room;
+					util.sendl(old, "selfclose");
+					old.close();
+				}
 			}
 
 			client.nickname = util.nickname(nickname);
@@ -228,6 +250,8 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			delete client.status;
 
 			client.owner = room.owner;
+			// 心跳正常也可能卡在入房握手。断开后客户端会按原有流程重新连接大厅。
+			client.joinTimeout = setTimeout(() => client.terminate(), 30000);
 			util.sendl(room.owner, "onconnection", client.wsid);
 			util.updateRooms();
 		},
@@ -248,6 +272,8 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 				return client.close();
 			}
 			client.onlineKey = id[0];
+			if (typeof id[2] === "string" && id[2].length === 32) client.reconnectKey = id[2];
+			if (typeof id[3] === "string") client.previousId = id[3];
 			clearTimeout(client.keyCheck);
 		},
 
@@ -324,6 +350,16 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			const target = clients.get(id);
 			if (target && target.owner === client) {
 				try {
+					// 只有房主发出入座或恢复消息后，才接受对应的客户端确认。
+					if (target.joinTimeout && !target.expectedAck) {
+						const type = JSON.parse(message)[0];
+						if (type === "init") {
+							target.expectedAck = "inited";
+							if (target.reconnectKey) target.room?.seatKeys.set(target.wsid, target.reconnectKey);
+						} else if (type === "reinit") {
+							target.expectedAck = "reinited";
+						}
+					}
 					target.send(message);
 				} catch {
 					target.close();
@@ -423,6 +459,28 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 
 			// forward from slave to owner
 			if (client.owner) {
+				if (client.joinTimeout && client.room) {
+					let message;
+					try {
+						message = JSON.parse(raw);
+					} catch {
+						return;
+					}
+					if (!Array.isArray(message)) return;
+					if (message[0] === "init" && client.room.config.gameStarted) {
+						const id = message[2]?.id;
+						if (id != null && typeof id !== "string") return client.terminate();
+						const seatKey = client.room.seatKeys.get(id);
+						if (seatKey && seatKey !== client.reconnectKey) return client.terminate();
+					}
+					if (message[0] === "inited" || message[0] === "reinited") {
+						if (message[0] !== client.expectedAck) return;
+						clearTimeout(client.joinTimeout);
+						delete client.joinTimeout;
+						delete client.expectedAck;
+						util.updateRooms();
+					}
+				}
 				util.sendl(client.owner, "onmessage", client.wsid, raw);
 				return;
 			}
@@ -463,7 +521,10 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
 			});
 
 			// notify owner if client was slave
-			if (client.owner) util.sendl(client.owner, "onclose", client.wsid);
+			if (client.owner) {
+				if (client.room && !client.room.config?.gameStarted) client.room.seatKeys.delete(client.wsid);
+				util.sendl(client.owner, "onclose", client.wsid);
+			}
 
 			clients.delete(client.wsid);
 

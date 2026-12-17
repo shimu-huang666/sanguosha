@@ -375,6 +375,7 @@ function createServer(options = {}) {
   let wss;
   const clearClientTimers = (client) => {
     clearTimeout(client.keyCheck);
+    clearTimeout(client.joinTimeout);
     clearInterval(client.heartbeat);
   };
   const util = {
@@ -399,7 +400,7 @@ function createServer(options = {}) {
       const clientCount = /* @__PURE__ */ new Map();
       rooms.forEach((room, key) => clientCount.set(key, 0));
       clients.forEach((c) => {
-        if (c.room && !c.servermode) {
+        if (c.room && !c.servermode && !c.joinTimeout && rooms.get(c.room.key) === c.room) {
           const key = c.room.key;
           clientCount.set(key, (clientCount.get(key) || 0) + 1);
         }
@@ -477,7 +478,7 @@ function createServer(options = {}) {
       }
       client.nickname = util.nickname(nickname);
       client.avatar = avatar;
-      const room = { key, owner: client };
+      const room = { key, owner: client, seatKeys: /* @__PURE__ */ new Map() };
       rooms.set(key, room);
       client.room = room;
       delete client.status;
@@ -506,14 +507,29 @@ function createServer(options = {}) {
     },
     enter(client, key, nickname, avatar) {
       const room = rooms.get(key);
-      if (!room?.owner || !room.config || room.config.gameStarted && (!room.config.observe || !room.config.observeReady)) {
+      if (!room?.owner || !room.config) return util.sendl(client, "enterroomfailed");
+      const previousId = client.previousId;
+      const returning = previousId && client.reconnectKey && room.seatKeys.get(previousId) === client.reconnectKey;
+      if (room.config.gameStarted && !returning && (!room.config.observe || !room.config.observeReady)) {
         return util.sendl(client, "enterroomfailed");
+      }
+      if (!room.config.gameStarted && returning) {
+        const old = clients.get(previousId);
+        if (old?.room === room && old.owner === room.owner) {
+          util.sendl(room.owner, "onclose", old.wsid);
+          room.seatKeys.delete(old.wsid);
+          delete old.owner;
+          delete old.room;
+          util.sendl(old, "selfclose");
+          old.close();
+        }
       }
       client.nickname = util.nickname(nickname);
       client.avatar = avatar;
       client.room = room;
       delete client.status;
       client.owner = room.owner;
+      client.joinTimeout = setTimeout(() => client.terminate(), 3e4);
       util.sendl(room.owner, "onconnection", client.wsid);
       util.updateRooms();
     },
@@ -532,6 +548,8 @@ function createServer(options = {}) {
         return client.close();
       }
       client.onlineKey = id[0];
+      if (typeof id[2] === "string" && id[2].length === 32) client.reconnectKey = id[2];
+      if (typeof id[3] === "string") client.previousId = id[3];
       clearTimeout(client.keyCheck);
     },
     events(client, cfg, id, type) {
@@ -599,6 +617,15 @@ function createServer(options = {}) {
       const target = clients.get(id);
       if (target && target.owner === client) {
         try {
+          if (target.joinTimeout && !target.expectedAck) {
+            const type = JSON.parse(message)[0];
+            if (type === "init") {
+              target.expectedAck = "inited";
+              if (target.reconnectKey) target.room?.seatKeys.set(target.wsid, target.reconnectKey);
+            } else if (type === "reinit") {
+              target.expectedAck = "reinited";
+            }
+          }
           target.send(message);
         } catch {
           target.close();
@@ -679,6 +706,28 @@ function createServer(options = {}) {
         return;
       }
       if (client.owner) {
+        if (client.joinTimeout && client.room) {
+          let message;
+          try {
+            message = JSON.parse(raw);
+          } catch {
+            return;
+          }
+          if (!Array.isArray(message)) return;
+          if (message[0] === "init" && client.room.config.gameStarted) {
+            const id = message[2]?.id;
+            if (id != null && typeof id !== "string") return client.terminate();
+            const seatKey = client.room.seatKeys.get(id);
+            if (seatKey && seatKey !== client.reconnectKey) return client.terminate();
+          }
+          if (message[0] === "inited" || message[0] === "reinited") {
+            if (message[0] !== client.expectedAck) return;
+            clearTimeout(client.joinTimeout);
+            delete client.joinTimeout;
+            delete client.expectedAck;
+            util.updateRooms();
+          }
+        }
         util.sendl(client.owner, "onmessage", client.wsid, raw);
         return;
       }
@@ -708,7 +757,10 @@ function createServer(options = {}) {
           rooms.delete(key);
         }
       });
-      if (client.owner) util.sendl(client.owner, "onclose", client.wsid);
+      if (client.owner) {
+        if (client.room && !client.room.config?.gameStarted) client.room.seatKeys.delete(client.wsid);
+        util.sendl(client.owner, "onclose", client.wsid);
+      }
       clients.delete(client.wsid);
       if (finalizedReplay) util.updateReplays();
       if (client.room) util.updateRooms();
