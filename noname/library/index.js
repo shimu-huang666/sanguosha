@@ -12606,6 +12606,9 @@ class Library {
           ui.exitroom = ui.create.system(
             "退出房间",
             function() {
+              if (game.onlineroom && !_status.over && !confirm("你是当前房间的房主，退出将解散房间，确定退出吗？")) {
+                return;
+              }
               game.saveConfig("tmp_owner_roomId");
               game.saveConfig("tmp_user_roomId");
               if (ui.rooms) {

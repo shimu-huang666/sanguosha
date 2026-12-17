@@ -825,11 +825,19 @@ function setBackground() {
   }
 }
 function setWindowListener() {
+  const confirmHostLeave = action => {
+    if (game.onlineroom && !_status.over) {
+      return confirm(`你是当前房间的房主，${action}将解散房间，确定继续吗？`);
+    }
+    return true;
+  };
   window.onkeydown = function(e) {
     if (typeof ui.menuContainer == "undefined" || !ui.menuContainer.classList.contains("hidden")) {
       if (e.key === "F5" || (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r") {
+        e.preventDefault?.();
         if (e.shiftKey) {
-          if (confirm("是否重置游戏？")) {
+          const resetPrompt = game.onlineroom && !_status.over ? "你是当前房间的房主，重置游戏将解散房间，是否继续重置？" : "是否重置游戏？";
+          if (confirm(resetPrompt)) {
             const noname_inited = localStorage.getItem("noname_inited");
             const onlineKey = localStorage.getItem(lib.configprefix + "key");
             localStorage.clear();
@@ -846,6 +854,9 @@ function setWindowListener() {
             return;
           }
         } else {
+          if (!confirmHostLeave("刷新页面")) {
+            return;
+          }
           game.reload();
         }
       } else if (e.key.toLowerCase() === "s" && (e.ctrlKey || e.metaKey)) {
@@ -893,8 +904,10 @@ function setWindowListener() {
           ui.tempnowuxie.classList.toggle("glow");
         }
       } else if (e.key === "F5" || (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r") {
+        e.preventDefault?.();
         if (e.shiftKey) {
-          if (confirm("是否重置游戏？")) {
+          const resetPrompt = game.onlineroom && !_status.over ? "你是当前房间的房主，重置游戏将解散房间，是否继续重置？" : "是否重置游戏？";
+          if (confirm(resetPrompt)) {
             const noname_inited = localStorage.getItem("noname_inited");
             const onlineKey = localStorage.getItem(lib.configprefix + "key");
             localStorage.clear();
@@ -911,6 +924,9 @@ function setWindowListener() {
             return;
           }
         } else {
+          if (!confirmHostLeave("刷新页面")) {
+            return;
+          }
           game.reload();
         }
       } else if (e.key.toLowerCase() === "s" && (e.ctrlKey || e.metaKey)) {
@@ -923,7 +939,7 @@ function setWindowListener() {
     }
   };
   window.onbeforeunload = function(e) {
-    if (get$1("confirm_exit") && !_status.reloading) {
+    if ((get$1("confirm_exit") || (game.onlineroom && !_status.over)) && !_status.reloading) {
       e.preventDefault();
       e.returnValue = "";
     }
