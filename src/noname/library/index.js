@@ -12342,14 +12342,27 @@ export class Library {
 						ui.deckMonitor.style.display = "none";
 					}
 				}, show_deckMonitor);*/
+				if (lib.node.clients.includes(this)) return;
+				const deny = reason => {
+					this.send("denied", reason);
+					this.closed = true;
+					this.ws.close();
+				};
 				this.onlineKey = config.onlineKey;
 				var banBlacklist = lib.config.banBlacklist === undefined ? [] : lib.config.banBlacklist;
 				if (lib.node.banned.includes(banned_info) || banBlacklist.includes(config.onlineKey)) {
-					this.send("denied", "banned");
+					deny("banned");
 				} else if (config.id && lib.playerOL && lib.playerOL[config.id]) {
 					var player = lib.playerOL[config.id];
+					const previous = player.ws;
+					lib.node.clients.push(this);
 					player.setNickname();
 					player.ws = this;
+					if (previous && !previous.closed) {
+						previous.send("selfclose");
+						previous.closed = true;
+						previous.ws.close();
+					}
 					player.isAuto = false;
 					this.id = config.id;
 					game.broadcast(function (player) {
@@ -12368,21 +12381,16 @@ export class Library {
 					this.id === game.onlinezhu
 					);
 				} else if (version != lib.versionOL) {
-					this.send("denied", "version");
-					lib.node.clients.remove(this);
-					this.closed = true;
+					deny("version");
 				} else if (get.config("check_versionLocal", "connect") && config.versionLocal != lib.version) {
-					this.send("denied", "version");
-					lib.node.clients.remove(this);
-					this.closed = true;
+					deny("version");
 				} else if (get.config("check_extension", "connect") && config.extension) {
-					this.send("denied", "extension");
+					deny("extension");
 				} else if (!_status.waitingForPlayer) {
 					if (!config.nickname) {
-						this.send("denied", "banned");
-						lib.node.clients.remove(this);
-						this.closed = true;
+						deny("banned");
 					} else if (game.phaseNumber && lib.configOL.observe) {
+						lib.node.clients.push(this);
 						lib.node.observing.push(this);
 						this.send(
 							"reinit",
@@ -12419,30 +12427,17 @@ export class Library {
 							);
 						}
 					} else {
-						this.send("denied", "gaming");
-						lib.node.clients.remove(this);
-						this.closed = true;
+						deny("gaming");
 					}
-				} else if (lib.node.clients.length >= parseInt(lib.configOL.number)) {
-					this.send("denied", "number");
-					lib.node.clients.remove(this);
-					this.closed = true;
 				} else {
-					if (config) {
-						this.avatar = config.avatar;
-						this.nickname = config.nickname;
-					}
-					for (var i = 0; i < game.connectPlayers.length; i++) {
-						if (game.connectPlayers[i].classList.contains("unselectable2")) {
-							continue;
-						}
-						if (game.connectPlayers[i] != game.me && !game.connectPlayers[i].playerid) {
-							game.connectPlayers[i].playerid = this.id;
-							game.connectPlayers[i].initOL(this.nickname, this.avatar);
-							game.connectPlayers[i].ws = this;
-							break;
-						}
-					}
+					const seat = game.connectPlayers.find(player => player !== game.me && !player.playerid && !player.classList.contains("unselectable2"));
+					if (!seat || game.connectPlayers.filter(player => player.playerid).length >= parseInt(lib.configOL.number)) return deny("number");
+					this.avatar = config.avatar;
+					this.nickname = config.nickname;
+					seat.playerid = this.id;
+					seat.initOL(this.nickname, this.avatar);
+					seat.ws = this;
+					lib.node.clients.push(this);
 					this.send("init", this.id, lib.configOL, game.ip, false, game.roomId);
 				}
 			},
@@ -12872,7 +12867,14 @@ export class Library {
 				if (cloudRoomSettings) {
 					game.applyCloudRoomSettings(cloudRoomSettings);
 				}
-				game.send("server", "key", [game.onlineKey, lib.version]);
+				// onlineKey 会出现在大厅名单里，重连凭据只发给当前大厅。
+				const storageKey = lib.configprefix + "reconnectKey:" + _status.ip;
+				let reconnectKey = localStorage.getItem(storageKey);
+				if (!reconnectKey) {
+					reconnectKey = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join("");
+					localStorage.setItem(storageKey, reconnectKey);
+				}
+				game.send("server", "key", [game.onlineKey, lib.version, reconnectKey, game.onlineID]);
 				game.online = true;
 				game.onlinehall = true;
 				lib.config.recentIP.remove(_status.ip);

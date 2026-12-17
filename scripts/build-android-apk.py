@@ -25,15 +25,17 @@ from cryptography.x509.oid import NameOID
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# 与原版母包 assets/public/ 基准字节完全一致的 14 个运行时文件，直接替换为仓库最新内容。
+# 直接替换母包 assets/public/ 下的对应运行文件。
 DIRECT_REPLACE_FILES = [
     "character/shenhua.js",
     "layout/default/layout.css",
     "mode/connect.js",
     "mode/doudizhu.js",
     "noname/game/index.js",
+    "noname/library/element/client.js",
     "noname/library/element/player.js",
     "noname/library/index.js",
+    "noname/library/init/index.js",
     "noname/ui/click/index.js",
     "noname/ui/create/menu/index.js",
     "noname/ui/create/menu/pages/cardPackMenu.js",

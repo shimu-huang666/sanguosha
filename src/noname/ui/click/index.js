@@ -2962,7 +2962,7 @@ export class Click {
 		if (ui.intro) {
 			return;
 		}
-		if (this.roomfull) {
+		if (this.roomfull && !game.onlineID) {
 			alert("房间已满");
 		} else if (this.roomgaming && !game.onlineID) {
 			if (this.config && this.config.observe) {

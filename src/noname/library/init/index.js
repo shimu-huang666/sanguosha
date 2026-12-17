@@ -126,7 +126,6 @@ export class LibInit {
 
 	connection(ws) {
 		const client = new lib.element.Client(ws);
-		lib.node.clients.push(client);
 		ws.on("message", function (messagestr) {
 			var message;
 			try {
@@ -151,6 +150,7 @@ export class LibInit {
 				console.log("invalid message: " + messagestr);
 				return;
 			}
+			if (client.closed || (message[0] !== "init" && !lib.node.clients.includes(client))) return;
 			lib.message.server[message.shift()].apply(client, message);
 		});
 		ws.on("close", function () {

@@ -78,7 +78,7 @@ class Client {
         game.onlinezhu = null;
       }
       game.updateWaiting();
-    } else if (lib.playerOL[this.id]) {
+    } else if (lib.playerOL[this.id]?.ws === this) {
       var player = lib.playerOL[this.id];
       player.setNickname(player.nickname + " - 离线");
       game.broadcast(function(player2) {
